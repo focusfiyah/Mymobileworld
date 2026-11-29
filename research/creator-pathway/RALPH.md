@@ -10,7 +10,7 @@ Short version: the course is built for TikTok Shop sellers, but most of its grow
 2. **Money claims are a trap unless shown.** Members' results flagged lines like "Let me teach you how to make $20K/month" as credibility traps when no result is on screen. Keep AI on Autopilot claims to what you can show. (prompt thread)
 3. **A true, short authority line early.** "Viewers cannot give you credit for experience they do not know you have." One line in the first seconds, for example that you run AI video work for a TikTok Shop creator. (prompt thread)
 4. **Creator gear is a natural lane for you.** Several members' results listed phone mounts, tripods, lights, mics and "creator workflow" tools as a fit for working creators; you use these daily. (prompt thread)
-5. **One audience per account.** "If your views are dying and you think you're shadowbanned, look at how many random products you've been posting." Keep one For You audience; off-topic posts go on a separate account. (TikTok Shop course, Stage 3; call 9/29)
+5. **One audience per account.** "If your views are dying and you think you're shadowbanned, look at how many random products you've been posting." Keep one For You audience; off-topic posts go on a separate account. (Founding Modules, Product Selection / Five Stages; call 9/29. Round 3: not in the rebuilt TikTok Shop Stage 3)
 
 ## 2. Hooks and captions
 

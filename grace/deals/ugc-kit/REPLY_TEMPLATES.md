@@ -25,3 +25,6 @@ Quick question: where did you find me? (log the answer in LEADS.md)
 
 Every reply is checked for CAN-SPAM basics when sent by email (real sender, honest subject) and goes out only after
 Ralph's OK.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+More scenarios (ambassador or affiliate offer, free sample to paid, usage rights, Spark or whitelisting, raw footage, scope grew, keep the rate and cut the scope, brand used the ad without pay) and the 7 reply rules: `PITCH_TEMPLATES.md` section 5. Send each reply on Telegram alone in a `<pre>` block.

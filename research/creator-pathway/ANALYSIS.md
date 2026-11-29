@@ -71,3 +71,7 @@ For your own content (@azariah2244, @realgoodhustles):
 ## Sources
 
 Every quote above is from the pulled material in Drive "Creator Pathway (Skool course)": Docs (word for word) 1 to 7, Files, Community attachments. Captions are auto-generated, so a few quotes were cleaned of obvious caption errors only where the meaning was clear; garbled lines were left out.
+
+## Round 3 (2026-11-29, second full pull)
+
+Round 3 is in `ROUND3.md` (the new items, ranked, with 19 corrections to this page), with `GRACE-R3.md`, `RALPH-R3.md`, `DECISIONS-R3.md` (12 rule questions waiting for Ralph) and `WIRING-R3.md` (every item and the file it went into; what was used is in `round2/USED.md`). Round 1 numbers above that round 3 corrects: product screen (900,000 units not 800,000; no star or 10,000 floor in the rebuilt course), "about 36M" Big Fish, product timing (the balloon rule), Grace's roadmap (Stage 2 niche testing, three lanes), account name (no "UGC" in the Shop name).

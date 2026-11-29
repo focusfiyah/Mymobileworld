@@ -15,3 +15,6 @@ no images in git); restore it with `tools/media/media.py` before use.
 | Bathroom | not picked yet | | | | |
 | Living room | not picked yet | | | | |
 | Other (add a row per new kind) | | | | | |
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+New kind of setting for car-interior hooks (Creator Pathway car videos): "car interior", real Pexels/Pixabay photo, not all-white (use `free-assets` `rooms.py`, search "car interior"); one saved room, reused by every car video.
