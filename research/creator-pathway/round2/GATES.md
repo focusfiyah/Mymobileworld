@@ -44,5 +44,6 @@ Scope (Ralph 2026-11-29): pull everything from skool.com/creator-pathway-9391 (a
   EXPECT: USED_OK
 
   EVIDENCE: 2026-11-29 re-run printed USED_OK
-- [ ] G9: Brain note updated, tools/brain/check.py prints BRAIN_OK, push + email + Telegram sent to Ralph with the links
-  EVIDENCE: (fill)
+- [x] G9: Brain note updated, tools/brain/check.py prints BRAIN_OK, push + email + Telegram sent to Ralph with the links
+  EVIDENCE:
+  EVIDENCE: 2026-11-29 BRAIN_OK (526 notes); vault merged to main 584cc32; Mymobileworld b6aeb54 and Dayone-ai 067d873 merged to main; review page https://claude.ai/artifact/SsB2zpvdHzSAAujiDSmrwr ; Drive https://drive.google.com/drive/folders/1Hn9BE7g3Y7CZgMmWsjXNl2ZJEQ1DZU9e ; push + email + Telegram sent (no done/checkmark: waiting on Ralph)
