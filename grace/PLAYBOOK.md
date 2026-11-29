@@ -403,7 +403,7 @@ Source: Dayone-ai `research/audience-tiktok-affiliates-2026-11-16/` (42 Reddit p
 - **"Unoriginal / reproduced / repetitive content" bans froze earned commissions for some affiliates.** Hard rule 6 (every video different, never the same footage with a new VO) is the protection: never bend it.
 - **Shop-linked videos often get far fewer views, and clicks without sales are common.** When a Grace video has views but no sales, compare it with her unlinked videos before blaming the script.
 
-## Creator Pathway round 3 (2026-11-29; additive reference, nothing here changes a rule until Ralph taps `research/creator-pathway/DECISIONS-R3.md`)
+## Creator Pathway round 3 (2026-11-29; IN FORCE from 2026-11-30 as gate step `creator_pathway`, Ralph: "make sure that it's a rule ... that it's being used". Every Grace job writes `research/creator_pathway.md` (Lane, Product screen, Template #N, Authority, Pre-script checklist, Violation check). Rule changes in `research/creator-pathway/DECISIONS-R3.md` still wait for his tap)
 
 Read before planning a Grace job: `research/creator-pathway/ROUND3.md`, `grace/AVATAR.md` (her three lanes and numbers), `grace/research/PRODUCT_SCREEN.md`, `PRE_SCRIPT_CHECKLIST.md`, `TEMPLATE_PICKER.md` (body formula for the plan; the hook still comes from the library, word for word), `VIOLATION_WORDS.md` (warning list for the line audit), `DIAGNOSIS_LADDER.md`.
 - **Hook options per plan (§3):** one negative-frame option (say what it saves: time, money, effort), plus pain, identity and dream-outcome hooks; stadium test on every line, not only the hook. Course hooks are candidates only (`grace/hooks/HOOK_CANDIDATES.md`).

@@ -38,6 +38,7 @@ STEPS = {   # key: what proof it needs (PLAYBOOK §4 "Every script uses ALL of t
     "research":        "research/RESEARCH.md in Grace's research workflow (grace/research/TEMPLATE.md): 7 sections, overall verdict, the 4 selling roles with hook options per role, library ids first (Ralph + Grace 2026-11-02)",
     "line_sources":    "file showing the source of every script line (coach data / playbook / psychology / research)",
     "public_data":     "research/public_data.md from `python3 tools/public_apis/lookup.py job <JOB> \"<product words>\"`: Open Food/Beauty Facts lookup + openFDA recall check, read before the script; only when product_type is food, supplement or skincare (Ralph 2026-11-10)",
+    "creator_pathway": "research/creator_pathway.md: Creator Pathway round 3 used on this job (Ralph 2026-11-30: 'make sure it's a rule ... especially for Grace's videos, that it's being used'): Lane, Product screen, Template (#N name from grace/research/TEMPLATE_PICKER.md, not BLOCKED), Authority, Pre-script checklist, Violation check (every risky word the gate finds in the script listed with what was done); see check_creator_pathway",
     "line_audit":      "research/line_audit.md: Grace script method (PLAYBOOK §4, 2026-11-09), per script: Buyer, Pain, Connection, Outsider test, Common enemy, Contradiction check, Pain points <= 3, Selling points <= 3, every line GREEN/YELLOW (RED lines cut), repetition pass",
 }
 CUT_STEPS = {"compare": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"}
@@ -174,6 +175,57 @@ def check_method(job, c):
     return errs
 
 
+CP3_FROM = "2026-11-30"   # Creator Pathway round 3 must be USED on every Grace job from this day (Ralph 2026-11-30)
+CP3_KEYS = ["lane:", "product screen:", "template:", "authority:", "pre-script checklist:", "violation check:"]
+CP3_LANES = ("outdoors", "baby", "kids", "home", "cleaning", "gift", "other")
+# risky words from grace/research/VIOLATION_WORDS.md (Sam/Nati 2026-10-04..11-16): a hit is not banned, it must be listed
+# under 'Violation check:' with what was done (kept as true, reworded, cut), so the list is read on every script
+CP3_RISKY = [r"\bcure[sd]?\b", r"\bfix(es|ed)?\b", r"\bheal(s|ed)?\b", r"\bclear(s|ed)? up\b", r"\bgot rid of\b", r"\bget rid of\b",
+             r"\bremoves?\b", r"\btoxic\b", r"\binstantly\b", r"\blowest price\b", r"\bcheapest\b", r"\btoday only\b",
+             r"\bblack friday\b", r"\bon sale\b", r"\bsale\b", r"\$\s?\d", r"\bscientific(ally)?\b", r"\bstudies show\b",
+             r"\bhair loss\b", r"\bweight loss\b", r"\bgirlies\b"]
+
+
+def cp3_required(c):
+    if c.get("cp3_legacy"): return False
+    return "creator_pathway" in c or str(c.get("created", "")) >= CP3_FROM
+
+
+def check_creator_pathway(job, c, script_text=""):
+    """Creator Pathway round 3 (research/creator-pathway/ROUND3.md) is USED, not only read: research/creator_pathway.md
+    fills every CP3_KEYS line; Lane names one of Grace's lanes (grace/AVATAR.md); Template names a '#N' that exists in
+    grace/research/TEMPLATE_PICKER.md and is not BLOCKED there (a blocked one needs 'Template OK by Ralph: "<his words>"');
+    every CP3_RISKY word found in the script appears under 'Violation check:' with what was done."""
+    if not cp3_required(c): return []
+    proof = (c.get("creator_pathway") or {}).get("proof") or []
+    if not proof: return []   # reported by the STEPS loop
+    f = job / proof[0]
+    if not f.exists(): return []
+    text = f.read_text(errors="ignore"); low = text.lower(); errs = []
+    for k in CP3_KEYS:
+        if not re.search(rf"(?m)^{re.escape(k)} *\S", low): errs.append(f"creator_pathway: missing '{k[:-1].capitalize()}: ...'")
+    lane = re.search(r"(?m)^lane: *(.+)$", low)
+    if lane and not any(w in lane.group(1) for w in CP3_LANES):
+        errs.append(f"creator_pathway: Lane '{lane.group(1).strip()}' is not one of Grace's lanes (outdoors, baby/kids, home/cleaning, gift, other: grace/AVATAR.md)")
+    picker = Path(__file__).resolve().parent / "research" / "TEMPLATE_PICKER.md"
+    rows = {m.group(1): m.group(0) for m in re.finditer(r"(?m)^- #(\d+) .*$", picker.read_text())} if picker.exists() else {}
+    tm = re.search(r"(?mi)^template: *#?(\d+)", text)
+    if re.search(r"(?mi)^template: *\S", text):
+        if not tm: errs.append("creator_pathway: Template must name the Script Bank number, e.g. 'Template: #14 If Your Kid Is Into ___'")
+        elif tm.group(1) not in rows: errs.append(f"creator_pathway: Template #{tm.group(1)} is not in grace/research/TEMPLATE_PICKER.md")
+        elif "BLOCKED" in rows[tm.group(1)] and not re.search(r'(?mi)^template ok by ralph: *"[^"]{3,}"', text):
+            errs.append(f"creator_pathway: Template #{tm.group(1)} is BLOCKED in TEMPLATE_PICKER.md ({rows[tm.group(1)].split('/')[-1].strip()}); pick another or add 'Template OK by Ralph: \"<his words>\"'")
+    vc = re.split(r"(?mi)^violation check:", text)
+    listed = vc[1].lower() if len(vc) > 1 else ""
+    for pat in CP3_RISKY:
+        for m in re.finditer(pat, script_text, re.I):
+            w = m.group(0).lower()
+            if w not in listed:
+                errs.append(f"creator_pathway: risky word '{w}' in the script is not listed under 'Violation check:' (grace/research/VIOLATION_WORDS.md: keep only if true, else reword)")
+            break
+    return errs
+
+
 def research_required(c):
     """Grace's research workflow (Ralph + Grace 2026-11-02) is required for jobs started from that day (checklist 'created'
     written by --init) or any checklist that lists a 'research' step. Older jobs: only when research_legacy is not set
@@ -239,6 +291,7 @@ def check(job, stage="plan"):
         if k == "audience" and c.get("audience_legacy"): continue
         if k == "research" and not research_required(c): continue
         if k == "line_audit" and not method_required(c): continue
+        if k == "creator_pathway" and not cp3_required(c): continue
         if k == "public_data" and not public_required(c): continue
         proof = (c.get(k) or {}).get("proof") or []
         if not proof: errs.append(f"{k}: no proof. Needs: {why}"); continue
@@ -261,6 +314,7 @@ def check(job, stage="plan"):
         for f in sorted(job.glob(g)): text += f.read_text(errors="ignore") + "\n"
     for s in scripts:
         if s.exists(): text += s.read_text(errors="ignore")
+    errs += check_creator_pathway(job, c, text)
     for pat in BANNED:
         for m in re.finditer(pat, text, re.I):
             ctx = text[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")
