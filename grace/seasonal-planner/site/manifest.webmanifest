@@ -1,0 +1,15 @@
+{
+  "name": "Ahead of the Game",
+  "short_name": "Ahead",
+  "description": "TikTok Shop holiday countdown: what to pick, film and post 2 to 3 months ahead.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#FF4F1F",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

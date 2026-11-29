@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ahead of the Game</title>
+<meta name="description" content="TikTok Shop holiday countdown: know what to pick, film and post 2 to 3 months ahead of every shopping moment.">
+<meta name="theme-color" content="#FF4F1F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ahead">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column "launch board" — today's to-do on top, then every shopping moment as a countdown card with a 4-step rail. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #141821;
+  --muted: #5B6474;
+  --line: #DFE3EA;
+  --accent: #FF4F1F;      /* TikTok Shop cart orange */
+  --accent-soft: #FFE6DC;
+  --now: #E8382C;  --now-soft: #FDE3E0;
+  --soon: #B76A00; --soon-soft: #FFF0D6;
+  --done: #2E8B57; --done-soft: #DDF2E5;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1218; --surface: #181C24; --ink: #EEF1F6; --muted: #9AA3B2; --line: #2A303B;
+  --accent: #FF6A3D; --accent-soft: #3A2016;
+  --now: #FF6B5E; --now-soft: #3B1C1A; --soon: #F0A93A; --soon-soft: #36280F; --done: #5BC98A; --done-soft: #15301F;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1218; --surface: #181C24; --ink: #EEF1F6; --muted: #9AA3B2; --line: #2A303B;
+  --accent: #FF6A3D; --accent-soft: #3A2016;
+  --now: #FF6B5E; --now-soft: #3B1C1A; --soon: #F0A93A; --soon-soft: #36280F; --done: #5BC98A; --done-soft: #15301F;
+  color-scheme: dark }
+*, *::before, *::after { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; }
+html, body { background: var(--bg); color: var(--ink); margin: 0; }
+[hidden] { display: none !important; }
+body { font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 7vw, 44px); font-weight: 800; line-height: 1.02; }
+h1 .dot { color: var(--accent); }
+h2 { font-size: 20px; font-weight: 800; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 60ch; }
+header { display: grid; gap: 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+button { font: inherit; font-weight: 600; font-size: 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sync { font-size: 12px; color: var(--muted); }
+
+/* Today panel */
+.today { background: var(--ink); color: var(--bg); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.today .eyebrow { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.today h2 { font-size: 24px; }
+.todo { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.todo li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.todo .tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
+.todo .what { min-width: 0; }
+.todo .what b { font-weight: 600; }
+.todo .what span { display: block; font-size: 13px; color: color-mix(in srgb, var(--bg) 72%, transparent); }
+.empty { color: color-mix(in srgb, var(--bg) 75%, transparent); margin: 0; }
+
+/* Filters */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { padding: 6px 12px; font-size: 13px; border-radius: 999px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Moment cards */
+.list { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+.card.is-now { border-color: var(--now); box-shadow: 0 0 0 1px var(--now) inset; }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+.top > div { min-width: 0; }
+.name { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 1.2; }
+.date { color: var(--muted); font-size: 13px; }
+.count { text-align: right; font-variant-numeric: tabular-nums; }
+.count b { font-family: var(--font-display); font-size: 26px; line-height: 1; display: block; }
+.count small { color: var(--muted); font-size: 12px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 6px; }
+.chip.now { background: var(--now-soft); color: var(--now); }
+.chip.soon { background: var(--soon-soft); color: var(--soon); }
+.chip.later { background: var(--bg); color: var(--muted); }
+.chip.past { background: var(--done-soft); color: var(--done); }
+.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.step { border-top: 4px solid var(--line); padding-top: 6px; font-size: 12px; min-width: 0; }
+.step .lbl { font-weight: 600; display: block; }
+.step .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.step.passed { border-color: var(--done); }
+.step.current { border-color: var(--accent); }
+.step.current .lbl { color: var(--accent); }
+.step.checked .lbl::before { content: "✓ "; color: var(--done); }
+.note { font-size: 12px; color: var(--muted); }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 10px; }
+.edit { display: grid; gap: 10px; }
+.edit label { font-size: 13px; font-weight: 600; display: grid; gap: 4px; }
+textarea { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); color: var(--ink); min-height: 64px; resize: vertical; width: 100%; box-sizing: border-box; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.checks label { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Settings */
+.settings { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+.leads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.leads label { font-size: 12px; font-weight: 600; display: grid; gap: 4px; min-width: 0; }
+.leads input { font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--bg); color: var(--ink); }
+.howto { display: grid; gap: 8px; font-size: 14px; }
+.howto p { margin: 0; }
+.msg { font-size: 13px; color: var(--muted); min-height: 1em; }
+@media (max-width: 480px) {
+  .rail, .leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .count b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .2s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">TikTok Shop planner</div>
+    <h1>Ahead of the Game<span class="dot">.</span></h1>
+    <p class="sub">Every shopping moment for the next 12 months, counted back so you pick, film and post 2 to 3 months early. It updates itself every day.</p>
+    <div class="toolbar">
+      <button class="primary" id="ics">Add reminders to my calendar</button>
+      <button id="install" hidden>Install the app</button>
+      <button id="backup">Back up my notes</button>
+      <button id="restoreBtn">Restore notes</button>
+      <input type="file" id="restore" accept=".json,application/json" hidden>
+      <span class="sync" id="sync">Notes save on this device</span>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </header>
+
+  <section class="today" aria-labelledby="todayH">
+    <div class="eyebrow" id="todayDate"></div>
+    <h2 id="todayH">What to do this week</h2>
+    <ul class="todo" id="todo"></ul>
+  </section>
+
+  <section style="display:grid;gap:12px" aria-labelledby="allH">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+      <h2 id="allH">Every shopping moment</h2>
+      <div class="filters" id="filters">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="now" aria-pressed="false">Do now</button>
+        <button data-f="soon" aria-pressed="false">Coming up</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="settings" aria-labelledby="setH">
+    <h2 id="setH">How early do you want to start?</h2>
+    <p class="sub" style="margin:0">Days before each holiday. Change a number and every date moves.</p>
+    <div class="leads">
+      <label for="l0">1. Pick products + ask for samples<input id="l0" type="number" min="1" max="365" inputmode="numeric"></label>
+      <label for="l1">2. Film<input id="l1" type="number" min="1" max="365" inputmode="numeric"></label>
+      <label for="l2">3. Start posting<input id="l2" type="number" min="1" max="365" inputmode="numeric"></label>
+      <label for="l3">4. Post every day<input id="l3" type="number" min="1" max="365" inputmode="numeric"></label>
+    </div>
+  </section>
+
+  <section class="settings" aria-labelledby="appH">
+    <h2 id="appH">Put it on your phone and computer</h2>
+    <div class="howto">
+      <p><b>iPhone:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>.</p>
+      <p><b>Android:</b> open it in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
+      <p><b>Computer:</b> in Chrome or Edge, click <b>Install the app</b> above, or the install icon at the right end of the address bar. On a Mac with Safari, use File, then <b>Add to Dock</b>.</p>
+      <p>Once it's installed, it works without internet.</p>
+      <p class="note">Your notes stay on the device you type them on. To move them to another phone or computer, tap <b>Back up my notes</b>, send yourself the file, then tap <b>Restore notes</b> on the other device. Dates marked "about" are seasons; check TikTok Seller Center for each year's sale dates.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DAY = 86400000;
+  var STEPS = ["Pick products + ask for samples", "Film", "Start posting", "Post every day"];
+  var SHORT = ["Pick + samples", "Film", "Start posting", "Post daily"];
+  var state = { lead: [90, 75, 60, 14], notes: {} };
+  var filter = "all";
+
+  function d(y, m, day) { return new Date(y, m - 1, day); }
+  function nthWeekday(y, m, wd, n) { var f = d(y, m, 1); var off = (wd - f.getDay() + 7) % 7; return d(y, m, 1 + off + 7 * (n - 1)); }
+  function lastWeekday(y, m, wd) { var l = d(y, m + 1, 0); return d(y, m, l.getDate() - ((l.getDay() - wd + 7) % 7)); }
+  function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return d(y, mo, da); }
+  function moments(y) {
+    var tg = nthWeekday(y, 11, 4, 4);
+    return [
+      ["newyear", "New Year, new me", "Fitness, planners, organizing", d(y, 1, 1), ""],
+      ["valentines", "Valentine's Day", "Gifts, jewelry, self-care", d(y, 2, 14), ""],
+      ["tax", "Tax refund season", "Bigger buys", d(y, 2, 15), "about: refunds land mid Feb to March"],
+      ["stpats", "St. Patrick's Day", "Green outfits, party", d(y, 3, 17), ""],
+      ["spring", "Spring cleaning", "Home, cleaning, storage", d(y, 3, 20), "about: first day of spring"],
+      ["easter", "Easter", "Baskets, kids, spring outfits", easter(y), ""],
+      ["teacher", "Teacher Appreciation Week", "Gifts for teachers", nthWeekday(y, 5, 1, 1), "first full week of May"],
+      ["mothers", "Mother's Day", "Gifts for mom", nthWeekday(y, 5, 0, 2), ""],
+      ["grad", "Graduation season", "Gifts, party", d(y, 5, 15), "about: mid May to June"],
+      ["memorial", "Memorial Day", "Summer kickoff, outdoor", lastWeekday(y, 5, 1), ""],
+      ["fathers", "Father's Day", "Gifts for dad", nthWeekday(y, 6, 0, 3), ""],
+      ["summer", "Summer, travel, beach", "Travel, swim, outdoor", d(y, 6, 21), "about: first day of summer"],
+      ["july4", "4th of July", "Party, outdoor", d(y, 7, 4), ""],
+      ["julysale", "July sale", "TikTok Deals for You Days, Prime Day", d(y, 7, 7), "about: 2025 ran Jul 7 to 19; check Seller Center"],
+      ["school", "Back to school", "Kids, dorm, supplies", d(y, 8, 1), "about: late July to August"],
+      ["labor", "Labor Day", "End of summer sales", nthWeekday(y, 9, 1, 1), ""],
+      ["fall", "Fall, cozy season", "Cozy home, outfits", d(y, 9, 22), "about: first day of fall"],
+      ["halloween", "Halloween", "Costumes, decor, candy", d(y, 10, 31), ""],
+      ["bfstart", "TikTok Black Friday sale starts", "Holiday gifts, deals", d(y, 11, 11), "about: 2025 ran Nov 12 to Dec 1; check Seller Center"],
+      ["thanksgiving", "Thanksgiving", "Hosting, kitchen", tg, ""],
+      ["blackfriday", "Black Friday", "Deals on everything", new Date(tg.getTime() + DAY), ""],
+      ["cyber", "Cyber Monday", "Last deal day", new Date(tg.getTime() + 4 * DAY), ""],
+      ["christmas", "Christmas", "Gifts, stocking stuffers", d(y, 12, 25), ""]
+    ].map(function (r) { return { key: r[0] + "-" + y, name: r[1], what: r[2], date: r[3], note: r[4] }; });
+  }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function addDays(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+  function diff(a, b) { return Math.round((a - b) / DAY); }
+  function fmt(dt, withYear) { return dt.toLocaleDateString(undefined, withYear ? { weekday: "short", month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" }); }
+  function lead() { return state.lead.map(function (v, i) { v = parseInt(v, 10); return v > 0 && v < 366 ? v : [90, 75, 60, 14][i]; }); }
+
+  function upcoming() {
+    var t = today(), y = t.getFullYear(), end = addDays(t, 380), L = lead();
+    var all = moments(y).concat(moments(y + 1), moments(y + 2));
+    return all.filter(function (m) { return m.date >= t && m.date <= end; })
+      .sort(function (a, b) { return a.date - b.date; })
+      .map(function (m) {
+        m.steps = L.map(function (n) { return addDays(m.date, -n); });
+        var cur = -1;
+        for (var i = 0; i < 4; i++) if (t >= m.steps[i]) cur = i;
+        m.cur = cur;
+        m.daysToStart = diff(m.steps[0], t);
+        m.status = cur >= 0 ? "now" : (m.daysToStart <= 21 ? "soon" : "later");
+        return m;
+      });
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function noteFor(k) { if (!state.notes[k]) state.notes[k] = { ideas: "", s: [false, false, false, false] }; return state.notes[k]; }
+
+  function renderToday(list) {
+    var t = today();
+    document.getElementById("todayDate").textContent = fmt(t, true);
+    var ul = document.getElementById("todo"); ul.textContent = "";
+    var items = [];
+    list.forEach(function (m) {
+      var n = state.notes[m.key];
+      if (m.cur >= 0) {
+        var done = n && n.s && n.s[m.cur];
+        var late = m.cur > 0 && n && n.s && !n.s[0];
+        items.push({ tag: SHORT[m.cur], name: m.name, sub: done ? "Marked done. Next: " + (m.cur < 3 ? STEPS[m.cur + 1] + " on " + fmt(m.steps[m.cur + 1]) : "keep posting until " + fmt(m.date)) : (late ? "Catch up: you haven't picked products yet. " : "") + m.what + " · holiday " + fmt(m.date), pri: done ? 2 : 0 });
+      } else if (m.status === "soon") {
+        items.push({ tag: "In " + m.daysToStart + " days", name: m.name, sub: "Pick products + ask for samples starts " + fmt(m.steps[0]), pri: 1 });
+      }
+    });
+    items.sort(function (a, b) { return a.pri - b.pri; });
+    if (!items.length) { ul.appendChild(el("p", "empty", "Nothing due this week. The next start date is on the first card below.")); return; }
+    items.slice(0, 8).forEach(function (it) {
+      var li = el("li"); li.appendChild(el("span", "tag", it.tag));
+      var w = el("div", "what"); var b = el("b", null, it.name); w.appendChild(b); w.appendChild(el("span", null, it.sub)); li.appendChild(w); ul.appendChild(li);
+    });
+  }
+
+  function renderList(list) {
+    var box = document.getElementById("list"); box.textContent = "";
+    var openKeys = {}; document.querySelectorAll("details[open]").forEach(function (x) { openKeys[x.dataset.k] = 1; });
+    var shown = list.filter(function (m) { return filter === "all" || m.status === filter; });
+    if (!shown.length) box.appendChild(el("p", "note", filter === "now" ? "Nothing to do right now." : "Nothing in the next three weeks."));
+    shown.forEach(function (m) {
+      var n = state.notes[m.key] || { ideas: "", s: [] };
+      var c = el("article", "card" + (m.status === "now" ? " is-now" : ""));
+      var top = el("div", "top"); var left = el("div");
+      left.appendChild(el("div", "name", m.name));
+      left.appendChild(el("div", "date", fmt(m.date, true) + " · " + m.what));
+      var chipText = m.status === "now" ? "Do now: " + STEPS[m.cur] : m.status === "soon" ? "Starts in " + m.daysToStart + " days" : "Starts " + fmt(m.steps[0]);
+      left.appendChild(el("span", "chip " + m.status, chipText));
+      var cnt = el("div", "count"); cnt.appendChild(el("b", null, String(diff(m.date, today())))); cnt.appendChild(el("small", null, "days to go"));
+      top.appendChild(left); top.appendChild(cnt); c.appendChild(top);
+      var rail = el("div", "rail");
+      m.steps.forEach(function (s, i) {
+        var cls = "step" + (i < m.cur ? " passed" : i === m.cur ? " current" : "") + (n.s && n.s[i] ? " checked" : "");
+        var st = el("div", cls); st.appendChild(el("span", "lbl", SHORT[i])); st.appendChild(el("span", "when", fmt(s))); rail.appendChild(st);
+      });
+      c.appendChild(rail);
+      if (m.note) c.appendChild(el("div", "note", m.note.charAt(0).toUpperCase() + m.note.slice(1)));
+      var det = el("details"); det.dataset.k = m.key; if (openKeys[m.key]) det.open = true;
+      det.appendChild(el("summary", null, n.ideas ? "My products and notes ✎" : "+ Add products and notes"));
+      var ed = el("div", "edit");
+      var lab = el("label"); lab.textContent = "Product ideas"; lab.htmlFor = "ta-" + m.key;
+      var ta = el("textarea"); ta.id = "ta-" + m.key; ta.placeholder = "What will you sell for " + m.name + "?"; ta.value = n.ideas || "";
+      ta.addEventListener("input", function () { noteFor(m.key).ideas = ta.value; queueSave(); });
+      lab.appendChild(ta); ed.appendChild(lab);
+      var ch = el("div", "checks");
+      STEPS.forEach(function (sname, i) {
+        var l = el("label"); var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "cb-" + m.key + "-" + i; cb.checked = !!(n.s && n.s[i]);
+        cb.addEventListener("change", function () { noteFor(m.key).s[i] = cb.checked; queueSave(); render(); });
+        l.appendChild(cb); l.appendChild(document.createTextNode(sname + " done")); ch.appendChild(l);
+      });
+      ed.appendChild(ch); det.appendChild(ed); c.appendChild(det);
+      box.appendChild(c);
+    });
+  }
+
+  function render() {
+    var list = upcoming();
+    renderToday(list); renderList(list);
+    var L = lead(); for (var i = 0; i < 4; i++) { var inp = document.getElementById("l" + i); if (document.activeElement !== inp) inp.value = L[i]; }
+  }
+
+  // ---- saving: this device ----
+  function local(get) { try { if (get) return JSON.parse(localStorage.getItem("ahead-state") || "null"); localStorage.setItem("ahead-state", JSON.stringify(state)); } catch (e) { return null; } }
+  function setSync(t) { document.getElementById("sync").textContent = t; }
+  function queueSave() { local(false); }
+  function merge(data) {
+    if (!data) return;
+    if (Array.isArray(data.lead) && data.lead.length === 4) state.lead = data.lead.slice();
+    if (data.notes && typeof data.notes === "object") state.notes = JSON.parse(JSON.stringify(data.notes));
+  }
+
+  var saved = local(true); if (saved) merge(saved);
+  render();
+
+  for (var i = 0; i < 4; i++) (function (i) {
+    var inp = document.getElementById("l" + i);
+    inp.addEventListener("change", function () { var v = parseInt(inp.value, 10); if (v > 0 && v < 366) { state.lead[i] = v; queueSave(); render(); } else inp.value = lead()[i]; });
+  })(i);
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; filter = b.dataset.f;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); render();
+  });
+
+  // midnight rollover while the app stays open
+  var lastDay = today().getTime();
+  setInterval(function () { if (today().getTime() !== lastDay) { lastDay = today().getTime(); render(); } }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && today().getTime() !== lastDay) { lastDay = today().getTime(); render(); } });
+
+  // ---- calendar reminders (.ics) ----
+  function ymd(dt) { return dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, "0") + String(dt.getDate()).padStart(2, "0"); }
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
+  function buildIcs() {
+    var t = today(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    var out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ahead of the Game//Planner//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Ahead of the Game"];
+    upcoming().forEach(function (m) {
+      m.steps.forEach(function (s, i) {
+        if (s < t) return;
+        out.push("BEGIN:VEVENT", "UID:" + m.key + "-step" + i + "@ahead-of-the-game", "DTSTAMP:" + stamp,
+          "DTSTART;VALUE=DATE:" + ymd(s), "DTEND;VALUE=DATE:" + ymd(addDays(s, 1)),
+          "SUMMARY:" + esc(m.name + ": " + STEPS[i]),
+          "DESCRIPTION:" + esc(m.name + " is " + fmt(m.date, true) + ". " + m.what + "."),
+          "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(m.name + ": " + STEPS[i]), "TRIGGER:PT9H", "END:VALARM", "END:VEVENT");
+      });
+    });
+    out.push("END:VCALENDAR");
+    return out.join("\r\n") + "\r\n";
+  }
+  var msg = document.getElementById("msg");
+  function download(name, text, type) {
+    var url = URL.createObjectURL(new Blob([text], { type: type }));
+    var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+  document.getElementById("ics").addEventListener("click", function () {
+    download("ahead-of-the-game.ics", buildIcs(), "text/calendar");
+    msg.textContent = "Downloaded. Open the file and choose Add All: every step date goes into your calendar with a 9 am reminder.";
+  });
+  document.getElementById("backup").addEventListener("click", function () {
+    download("ahead-of-the-game-notes-" + ymd(today()) + ".json", JSON.stringify({ app: "ahead-of-the-game", v: 1, lead: state.lead, notes: state.notes }, null, 1), "application/json");
+    msg.textContent = "Backup saved. Send the file to yourself, then use Restore notes on your other device.";
+  });
+  var fileIn = document.getElementById("restore");
+  document.getElementById("restoreBtn").addEventListener("click", function () { fileIn.click(); });
+  fileIn.addEventListener("change", function () {
+    var f = fileIn.files && fileIn.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var data = JSON.parse(r.result); if (!data || data.app !== "ahead-of-the-game") throw 0; merge(data); local(false); render(); msg.textContent = "Notes restored."; }
+      catch (e) { msg.textContent = "That file isn't an Ahead of the Game backup. Pick the file that starts with ahead-of-the-game-notes."; }
+      fileIn.value = "";
+    };
+    r.readAsText(f);
+  });
+
+  // ---- install as an app (Chrome, Edge, Android) + offline ----
+  var deferred = null, inst = document.getElementById("install");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; inst.hidden = false; });
+  inst.addEventListener("click", function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; inst.hidden = true; }); });
+  window.addEventListener("appinstalled", function () { inst.hidden = true; msg.textContent = "Installed. Look for Ahead of the Game with your apps."; });
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
+</script>
+</body>
+</html>

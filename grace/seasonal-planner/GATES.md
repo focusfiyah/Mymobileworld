@@ -24,3 +24,11 @@
   CHECK: cd /home/user/Mymobileworld && python3 tools/brain/check.py --terms "seasonal planner"
   EXPECT: BRAIN_OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=4a2586957d076abd03f087a5db53adcb7c42ac52e579faee55e24879d2f94956; exit=0; EXPECT=matched; output-sha256=150c398682111570077ef8766d7b94aaea7997b13cc2d223d3def32e3f6a0403; output-bytes=51; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=ea5c507fef57/16 entries
+
+## Standalone app on Netlify (Ralph 2026-11-29: "host it on Netlify ... so that Grace can use it outside of Claude")
+- [x] G8: Live site passes the browser test (24+ moments, no overflow at 400px, manifest + icons, notes kept after reload, calendar file with 50+ events, backup then restore)
+  CHECK: NODE_PATH=$(npm root -g) node test_site.js https://ahead-of-the-game.netlify.app/
+  EXPECT: SITE_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=972f3d48a5153c5034aa43673fdd4bcc411b61dc910d2cc83d351550cf89f82d; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=3cd71f048a61/16 entries
+- [x] G9: (manual) Works offline after first visit (service worker)
+  EVIDENCE: 2026-11-29 Playwright on the live site, offline reload showed 24 cards (OFFLINE_OK).
