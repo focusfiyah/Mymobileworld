@@ -920,3 +920,6 @@ Fill-in-the-blank hook templates for Grace's videos. Source of truth: `hooks.jso
 - Use when: Low commitment + improvement
 - Best for: Beauty, Fashion, Home
 - Note: Show how a small change improves the overall experience.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+How to use, from the course (never replaces "word for word from this library"): line 2 must not answer the hook; prefer you-first; the hook's emotion must fit the product; ask "can Grace say it truthfully"; name the buyer first. New course hooks are only candidates in `HOOK_CANDIDATES.md` until Ralph OKs them into the library (decision 6). Caption buckets for the days Ralph says yes to text: `CAPTIONS.md`.

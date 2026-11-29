@@ -40,3 +40,6 @@ What she says:
 - If they offer $800: the course says quote higher and meet in the middle ("Willing to take $800? Quote $1,500").
 
 Before any price, ask the four questions in REPLY_TEMPLATES.md.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+**Course reference only (not Grace's prices; the Tier 2 blanks stay Ralph's call, decision 12 in `DECISIONS-R3.md`):** beginner $70-100 a video, experienced about $250, proven $500+; extra hook +$25, raw footage +$50; packages 3 for $450, 5 for $700, 7 for $910, 10 for $1,200 (Sam); retainer $1,000-2,000 a month; brand repost on its own page for 3 months $150-300 a video (Nati 11/3). A Spark code covers one video; Promote Authorization covers every video for the window: price it on its own line (RingConn lesson). Sources and the coaches' disagreement on quoting high: `PITCH_TEMPLATES.md` section 6.

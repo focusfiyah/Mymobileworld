@@ -24,3 +24,6 @@ Cut: ____  Date: ____  Checked on the FINAL file, frame by frame where hands or 
 | Cost: running total vs quote | | $ vs $ |
 
 Verdict: SEND / FIX FIRST (list). Free fixes before any reroll.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+Add rows: one clear focal point in frame 1; no glare; subject centered; background noise, corners and colour clash checked; our first frame next to the top video for this exact product (does ours look like it belongs?); movement completes across the cut (same object, same hand); close-up sharp; watched once "as a stranger"; sound check (earshot). Source: calls 11/18, 11/25 (production before script).

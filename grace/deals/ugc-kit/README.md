@@ -11,3 +11,6 @@ without Ralph's OK. No interview for Grace yet. Source: the Creator Pathway cour
 
 Open: the dollar figures in REPITCH.md need her TikTok Shop numbers (GMV per product); contacts must be named people
 (CLAUDE.md "Brand contacts come with a name").
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+Checklists added: safety check before any deal (domain, search "[brand] scam", no checks, invoice after approval; one member lost $1,000 to a fake check); final number in writing before filming; no pitch goes out until the 3 written concepts exist; paid posts carry the Paid partnership label or #ad; never give paid ad rights to existing Shop videos (a Spark code is its own priced line); ask every inbound where they found her. Pitch kit: `PITCH_TEMPLATES.md`. Portfolio tests: `grace/portfolio/UGC_PORTFOLIO_GATES.md`. Trybe: `TRYBE.md`.

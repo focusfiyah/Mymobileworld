@@ -69,3 +69,6 @@ videos), so those recordings are the best samples we have: her current voice, he
 
 ## Before every take: VO word check (Ralph 2026-11-10)
 `python3 tools/public_apis/lookup.py vo <script file> <job>/vo/vo_words.md` ($0) lists the brand and coined words the dictionary does not know; set how each is said (respell in the VO text or an ElevenLabs pronunciation) before the first take, so a mispronounced brand never costs a redo.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+Delivery note per script (course "Delivery" lesson, calls 11/11-11/25): pain lines a bit tired, intro calm; expert authority ends sentences down, lived pain is slower with small breaths; tone must match the words. Never speed up Grace's voice (members and coaches: a sped-up voice sounds like AI). Echo gate and voice id are unchanged.
