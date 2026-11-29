@@ -24,3 +24,6 @@ Source: `research/creator-pathway/ROUND3.md`. Items that change a rule wait for 
 
 ## Queued for Ralph's tap (not applied)
 Rule changes (`DECISIONS-R3.md`: on-screen text, urgency lines, price words, before/after, same-script remakes, closing line, hook source, product timing, music and voice speed, product-screen thresholds, authority voice, Grace's account name, pitch volume), plus gate.py warning mode for the violation words, a `pre_script` gate step, and `grace-sales-tracker` fields (skill via skill-smith).
+
+## Script Bank, complete copy (2026-11-29, Grace's ask via Ralph: "everything in the script bank")
+My first `portal-script-bank.md` left out fill-in lines, why-it-works, takeaway, source videos and checklists. `round2/build_scriptbank.py` rebuilds all 64 templates with every field (83,700 words; every step line, example line and why-title checked present). In Drive "Round 2 pull (2026-11-29)": `1 Script Bank - all 64 templates, everything.docx`, `2 Top 30 Hooks.docx`, `3 Script Templates course - all 81 lessons.docx`. The portal's hook library stays 40 + 26 hooks for Grace's plan (the 1,408 are Pro).
