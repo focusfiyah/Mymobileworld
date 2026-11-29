@@ -18,7 +18,8 @@
   EVIDENCE: automatic-evidence=v1; definition-sha256=8b3fa6ecf90847597defd84deae6b0f2eaeeafe171a84f6ceff17a587273edb3; exit=0; EXPECT=matched; output-sha256=879c8497798954265c664f7eaa704b82ad4554e6f08efeee0bf5cea5579c6b61; output-bytes=6; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=ea5c507fef57/16 entries
 - [x] G5: (manual) Drive folder in Grace Tiktok assets shared anyone-with-link writer, sheet read back with live formulas
   EVIDENCE: 2026-11-29 get_file_permissions on sheet 1Y3eP_-lLkhLRi6FPqqSXr_3yCmk7gwtkzQ_JCox2XwY shows anyoneWithLink writer (inherited from folder 1lT3eJl2VYLkBFysWSSvaoiky9VwySoD0); read_file_content showed live TODAY() status column.
-- [ ] G6: (manual) Ralph asked with AskUserQuestion + push + email about selling it and how it relates to his public products
+- [x] G6: (manual) Ralph asked with AskUserQuestion + push + email about selling it and how it relates to his public products
+  EVIDENCE: 2026-11-29 push requested, Gmail id 1a224b1f5c1fbe53, AskUserQuestion answered "Grace's own product".
 - [x] G7: Brain note + session log, brain check
   CHECK: cd /home/user/Mymobileworld && python3 tools/brain/check.py --terms "seasonal planner"
   EXPECT: BRAIN_OK
