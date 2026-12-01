@@ -46,8 +46,8 @@ def main():
     open(state, "w").write(str(hit))
     msg = (f"CONTEXT WATCH: this session is about {pct}% full ({used:,} of {WINDOW:,} tokens). "
            f"Start your reply with a separate bold line: **Context is at {hit}%: please compact this session.** "
-           "Also send him a phone push (PushNotification, load it with ToolSearch select:PushNotification) and an email "
-           "(Composio GMAIL_SEND_EMAIL, account gmail_correa-comus, to life22watch@gmail.com) saying the same in one line "
+           "Also send him a phone push (PushNotification, load it with ToolSearch select:PushNotification) saying the same in one line "
+           "and send NO email (Ralph paused emails 2026-12-01). "
            "(Ralph 2026-11-05: he missed the one-line warnings at 51% and 71%). Then answer his message as usual. "
            "Do not repeat this later unless told again.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}}))
