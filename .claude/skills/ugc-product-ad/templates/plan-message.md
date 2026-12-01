@@ -59,6 +59,3 @@ TOTAL: $__
 | Item | Model | Prompt file / text |
 |---|---|---|
 | ____ | | |
-
-## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
-Add these lines to the BOOK for every Grace plan: `Lane:` (outdoors, baby/kids, home/cleaning; `grace/AVATAR.md`), `Product screen:` (all numbers and conflicts shown, `grace/research/PRODUCT_SCREEN.md`), `Trust source:` (creator, product, social or brand), `Framework:` (hook-demo-sell or hook-story-sell; template from `grace/research/TEMPLATE_PICKER.md`), `Authority:` (expert, lived, earned or borrowed, with its true source), `Product open:` (balloon rule: product may be in frame; seller reveal last), `Variable changed:` for a remake, and a commission check the morning of posting. Pre-script checklist: `grace/research/PRE_SCRIPT_CHECKLIST.md`.
