@@ -402,3 +402,14 @@ Source: Dayone-ai `research/audience-tiktok-affiliates-2026-11-16/` (42 Reddit p
 - **Beauty and supplements:** one Reddit comment says TikTok sent an alert about AI in beauty and supplement videos; no official page found for it (2026-11-16). Treat claims as the real risk: no result a product can't prove, no first-hand "I used it" lines from an AI face. Re-check before each skincare/supplement ad.
 - **"Unoriginal / reproduced / repetitive content" bans froze earned commissions for some affiliates.** Hard rule 6 (every video different, never the same footage with a new VO) is the protection: never bend it.
 - **Shop-linked videos often get far fewer views, and clicks without sales are common.** When a Grace video has views but no sales, compare it with her unlinked videos before blaming the script.
+
+## Creator Pathway round 3 (2026-11-29; IN FORCE from 2026-11-30 as gate step `creator_pathway`, Ralph: "make sure that it's a rule ... that it's being used". Every Grace job writes `research/creator_pathway.md` (Lane, Product screen, Template #N, Authority, Pre-script checklist, Violation check). Rule changes in `research/creator-pathway/DECISIONS-R3.md` still wait for his tap)
+
+Read before planning a Grace job: `research/creator-pathway/ROUND3.md`, `grace/AVATAR.md` (her three lanes and numbers), `grace/research/PRODUCT_SCREEN.md`, `PRE_SCRIPT_CHECKLIST.md`, `TEMPLATE_PICKER.md` (body formula for the plan; the hook still comes from the library, word for word), `VIOLATION_WORDS.md` (warning list for the line audit), `DIAGNOSIS_LADDER.md`.
+- **Hook options per plan (§3):** one negative-frame option (say what it saves: time, money, effort), plus pain, identity and dream-outcome hooks; stadium test on every line, not only the hook. Course hooks are candidates only (`grace/hooks/HOOK_CANDIDATES.md`).
+- **Template step (§4):** pick the body formula from `TEMPLATE_PICKER.md`; skip templates it marks blocked (text, before/after, urgency).
+- **Product screen (§4 step 1):** show every number and where the course sources disagree (units sold ceiling 900,000; Q&A 11/12 says under 100,000).
+- **Kids row:** baby and kid products need ONE true "I've lived it" line, then the demo (Sam 11/6); keep kids content off the Shop account if a violation risk (plan B).
+- **Results log (§7) fields to add:** diagnosis tag, format, commission percent per sale, posts so far on the product, average watch, finish rate, why it worked, old video resurfaced.
+- **Stop rules (§8):** 20 posts on one product before cutting it; 5-6 real versions, then blame the product; judge a video after 2-3 days.
+- **Balloon rule:** the product may be in frame from the first second; what pops the video is the seller reveal (brand name as the thing for sale, "link below", "I earn commission"), so that stays last. This corrects round 1's "product at 7-10 s"; decision 7 is Ralph's call.

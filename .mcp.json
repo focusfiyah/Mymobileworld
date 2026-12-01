@@ -1,5 +1,13 @@
 {
   "mcpServers": {
+    "obscura": {
+      "type": "stdio",
+      "command": "obscura",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    },
     "camofox-browser": {
       "type": "stdio",
       "command": "npx",

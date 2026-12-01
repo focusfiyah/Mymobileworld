@@ -23,3 +23,6 @@ Before any pitch: her GMV for the product (from TikTok Shop), and a NAMED contac
 | 15 | ARPURRAINA | 1 | 1 | | | template 3 | |
 
 Shnuggle already has a named contact (Alison, alison@cakepr.co.uk, 2026-11-07) and Grace's pitch went out then: follow up, don't re-pitch.
+
+## Round 3 additions (2026-11-29, Creator Pathway round 2 pull; source `research/creator-pathway/ROUND3.md`)
+Use the reactivation line in `PITCH_TEMPLATES.md` instead of "template 3": "Hey [named person], I've driven $[real number] in sales for your brand through TikTok Shop. I have a few UGC concepts ... Would it be a bad idea if I sent them over?" Real numbers only; a named person only (CLAUDE.md 2026-11-07). Shnuggle stays "follow up, do not re-pitch".

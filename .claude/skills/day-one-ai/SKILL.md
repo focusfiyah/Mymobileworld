@@ -38,7 +38,7 @@ pipeline, the script schema, motion style, Shorts, engagement rules, published v
 
 Done when (per video): the job's `job.json`, video, Short and contact sheets are checked, both uploads are PRIVATE
 with ids in `jobs/<slug>/youtube.json`, `data/covered.json` is updated and pushed to main, and Ralph has a phone push
-(ToolSearch `select:PushNotification` first; skipped while he has the app open, so the email is the backup) plus the email (Composio GMAIL_SEND_EMAIL, account `gmail_correa-comus`): title, both links, why this tool, affiliate status.
+(ToolSearch `select:PushNotification` first; skipped while he has the app open): title, both links, why this tool, affiliate status. No email: Ralph paused emails 2026-12-01.
 
 ## Affiliate links
 `config.json` `affiliate_links` is the one list (ElevenLabs, Synthesia, Higgsfield as of 2026-10-13; Shopify declined

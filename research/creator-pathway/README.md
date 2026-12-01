@@ -7,3 +7,5 @@ What: Ralph asked (Telegram 2026-11-09) for everything word for word from skool.
 How: Playwright with a logged-in session (login never stored in git). Lesson text = __NEXT_DATA__ course tree; Skool videos = Mux HLS (needs Referer https://www.skool.com/) with Skool's own English captions; Loom = yt-dlp audio + local Whisper; files = POST api2.skool.com/files/<id>/download-url; comments = api2 /posts/<id>/comments paged with created-gt. Content stays in Drive, not git.
 
 Files: GATES.md (gates), verify.py (gate checks), build.py (docs).
+
+Review pages (2026-11-30): Round 1 https://claude.ai/artifact/JZWvt6HcFbKRQCiwrKPiBu | Round 2 Skool update https://claude.ai/artifact/R2V5aiLx6UxuJyEb1JTqSh | Portal https://claude.ai/artifact/DV8HxF3K8myYetSprWfArR | overall https://claude.ai/artifact/SsB2zpvdHzSAAujiDSmrwr
