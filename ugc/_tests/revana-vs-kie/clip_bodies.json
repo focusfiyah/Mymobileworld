@@ -1,0 +1,34 @@
+{
+ "wan": {
+  "model": "wan-3.0",
+  "input": {
+   "prompt": "Recreate Image1 exactly (same kitchen, framing, hand, bracelet, tub, open lid beside it) as the first frame, then: The hand slowly lifts the white scoop of powder up out of the tub and levels it with a fingertip; the camera arcs a few degrees around the tub, very slow and smooth. The tub stays still. The hand keeps exactly the same skin tone, nails and gold bracelet watch as in the first frame for the whole clip. Fingers stay anatomically correct (five fingers). The tub never turns, tilts or changes: its front label faces the camera the whole time and every printed word, logo and stripe stays sharp and exactly the same. No sound. No on-screen text. No new objects. The tub's front label must match Image2 exactly, letter for letter, including the teal band '100% PURE MICRONIZED' and the '5G' badge at the top right; Image3 shows the tub's shape from every side.",
+   "image_urls": [
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111047045-8dqbzngf44p.png",
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111047781-v2mqw062ic8.png",
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111049547-u9epzksquin.png"
+   ],
+   "resolution": "720p",
+   "duration": 4,
+   "aspect_ratio": "9:16",
+   "audio": false
+  },
+  "max_cost_usd": 0.35
+ },
+ "mini": {
+  "model": "seedance-2.0-mini",
+  "input": {
+   "prompt": "Recreate Image1 exactly (same kitchen, framing, hand, bracelet, tub, open lid beside it) as the first frame, then: The hand slowly lifts the white scoop of powder up out of the tub and levels it with a fingertip; the camera arcs a few degrees around the tub, very slow and smooth. The tub stays still. The hand keeps exactly the same skin tone, nails and gold bracelet watch as in the first frame for the whole clip. Fingers stay anatomically correct (five fingers). The tub never turns, tilts or changes: its front label faces the camera the whole time and every printed word, logo and stripe stays sharp and exactly the same. No sound. No on-screen text. No new objects. The tub's front label must match Image2 exactly, letter for letter, including the teal band '100% PURE MICRONIZED' and the '5G' badge at the top right; Image3 shows the tub's shape from every side.",
+   "image_urls": [
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111047045-8dqbzngf44p.png",
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111047781-v2mqw062ic8.png",
+    "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796111049547-u9epzksquin.png"
+   ],
+   "resolution": "720p",
+   "duration": 4,
+   "aspect_ratio": "9:16",
+   "audio": false
+  },
+  "max_cost_usd": 0.25
+ }
+}

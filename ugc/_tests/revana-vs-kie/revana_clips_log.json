@@ -1,0 +1,18 @@
+{
+ "runs": [
+  {
+   "shot": "S3_mini",
+   "id": "gen_8fb8139751464f7ab379",
+   "status": "succeeded",
+   "cost_usd": 0.2,
+   "error": null
+  },
+  {
+   "shot": "S3_wan",
+   "id": "gen_acd82beb09464630b545",
+   "status": "succeeded",
+   "cost_usd": 0.3,
+   "error": null
+  }
+ ]
+}

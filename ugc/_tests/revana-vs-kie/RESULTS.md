@@ -7,3 +7,9 @@ G5 label check (2x, vs real label): S3 Revana = big print correct (LGXNDS, CREAT
  So parity: both need the real-label paste-back or Wan/Omni refs for tiny text.
 Hand: 5 fingers, French tips, bracelet right on Revana S3 and S6. Scale/light: Revana a bit warmer and the tub larger in S3.
 Verdict (stills): same quality at 44% of Kie's price. Clips not tested yet.
+
+## Clips phase (2026-12-01), S3 4 s, refs = approved still + real label close-up + product sheet, same prompt as Kie refs clip
+Revana Seedance 2.0 Mini 720p: $0.20 (Kie list 4 s x $0.041 = $0.164). QC: same motion as Kie's clip, tub fixed, label like Kie's, 5 fingers. PASS.
+Revana Wan 3.0 720p: $0.30. QC: a second hand appears at 2-3 s, tub grows in frame, kitchen shifts. FAIL.
+Both 720x1280. Mini 24 fps 4.04 s (as Kie); Wan 30 fps 4.0 s. Balance after: $0.38. Total test spend $0.62.
+Not tested: Omni, ElevenLabs, GPT Image 2, Kling.
