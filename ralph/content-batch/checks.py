@@ -16,6 +16,10 @@ if what == "scripts":
     json.dump({"hooks": [{"hook": h} for h in hooks]}, open(D / "hooks.json", "w"))
     r = subprocess.run(["python3", "-I", "/home/user/Dayone-ai/products/ai-video-kit/tools/hook_similarity.py", str(D / "hooks.json")], capture_output=True, text=True).stdout
     if "too_close=0" not in r: bad.append("hook close to Grace's: " + r.strip()[:200])
+    if S.get("week","") >= "2026-12-01":   # Ralph 2026-12-01: every twin video ends with comment + follow
+        for t in S["twin"]:
+            last = t["shots"][-1]["line"].lower()
+            if "comment" not in last or "follow" not in last: bad.append(f"{t['id']} last line needs comment + follow CTA")
     if S.get("story_money_ok"):   # you-decide stories name story amounts ("$300 offer"); the kit's own price stays banned
         if re.search(r"\$\s?(29|39|45|59|79)\b|\b(twenty-nine|thirty-nine|forty-five|fifty-nine|seventy-nine) dollars\b", txt, re.I): bad.append("kit price in script")
     elif re.search(r"\$\s?\d|\bdollars?\b", txt): bad.append("price in script")
