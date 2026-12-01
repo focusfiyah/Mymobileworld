@@ -1,5 +1,8 @@
 # TikTok Shop "Big Dreams Start With Black Friday" video challenge, House of Rameau (2026-11-12)
 
+**PAUSED 2026-12-01 (Ralph: "we could pause this campaign because I did not get the $100, so they're out of rewards, so we could stop it for now").** Both scheduled tasks are off (daily draft trig_01UkdAA5PqXnqEQX7viZkaG8, evening check trig_01XgutNKqUbRPxSoEL26HFYg). 18 days posted (through Nov 29); Wig Milk Spray and Eyeliner drafts sit unposted in the HofR inbox.
+
+
 Status: 2026-11-12: all 20 days have an approved video (day 1 posted). The two scheduled tasks draft each morning and check each evening; nothing else to make.
 
 Rules of the challenge (Ralph's screenshot 2026-11-12): post qualified videos (>= 15 s) on more days, Nov 11 - Dec 1 2026;
