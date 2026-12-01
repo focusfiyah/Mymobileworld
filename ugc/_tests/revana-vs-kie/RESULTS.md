@@ -13,3 +13,5 @@ Revana Seedance 2.0 Mini 720p: $0.20 (Kie list 4 s x $0.041 = $0.164). QC: same 
 Revana Wan 3.0 720p: $0.30. QC: a second hand appears at 2-3 s, tub grows in frame, kitchen shifts. FAIL.
 Both 720x1280. Mini 24 fps 4.04 s (as Kie); Wan 30 fps 4.0 s. Balance after: $0.38. Total test spend $0.62.
 Not tested: Omni, ElevenLabs, GPT Image 2, Kling.
+
+Wan 3.0 retest (same request, Ralph 2026-12-01): $0.30, second hand again at 2-3 s, kitchen shifts, tub grows. FAIL, 2 of 2. Not a one-off with this prompt and refs. Revana balance $0.08. Total test spend $0.92.
