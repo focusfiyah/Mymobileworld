@@ -1,0 +1,41 @@
+{
+ "prompts_from": "shots_v2.json",
+ "runs": [
+  {
+   "shot": "S6",
+   "id": "gen_01c2a001cc124b968c9f",
+   "status": "succeeded",
+   "quoted_usd": 0.04,
+   "cost_usd": 0.04,
+   "detail": {
+    "route": null,
+    "provider": null,
+    "error": null
+   }
+  },
+  {
+   "shot": "S5",
+   "id": "gen_ccbab96a88ca434e841e",
+   "status": "succeeded",
+   "quoted_usd": 0.04,
+   "cost_usd": 0.04,
+   "detail": {
+    "route": null,
+    "provider": null,
+    "error": null
+   }
+  },
+  {
+   "shot": "S3",
+   "id": "gen_e96b544a92c748e08e7d",
+   "status": "succeeded",
+   "quoted_usd": 0.04,
+   "cost_usd": 0.04,
+   "detail": {
+    "route": null,
+    "provider": null,
+    "error": null
+   }
+  }
+ ]
+}

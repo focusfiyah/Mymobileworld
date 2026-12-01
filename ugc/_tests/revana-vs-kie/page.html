@@ -1,0 +1,45 @@
+<title>Revana vs Kie Stills</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f7f8;--fg:#15191c;--mut:#5b6670;--card:#fff;--line:#dde2e6;--acc:#0b7d78;--bad:#b3402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--fg:#e8ecee;--mut:#9aa6af;--card:#181d20;--line:#2a3237;--acc:#4cc2bb;--bad:#e27a63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101315;--fg:#e8ecee;--mut:#9aa6af;--card:#181d20;--line:#2a3237;--acc:#4cc2bb;--bad:#e27a63;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.1rem;margin:0}
+p{margin:0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair figure{margin:0;min-width:0}.pair img,.card>img{width:100%;height:auto;border-radius:6px;display:block}
+figcaption{font-size:.8rem;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ok{color:var(--acc);font-weight:600}.no{color:var(--bad);font-weight:600}
+video{width:100%;max-width:520px;border-radius:6px;display:block}
+</style>
+<main>
+<div><h1>Revana vs Kie: LGXNDS stills and clips</h1><p>Same approved prompts and references, three shots. Left is Kie, right is Revana. 2026-12-01.</p></div>
+<div class="card"><h2>Result</h2>
+<table><tr><th></th><th>Kie</th><th>Revana</th></tr>
+<tr><td>Cost, 3 stills</td><td>$0.27</td><td class="ok">$0.12</td></tr>
+<tr><td>Size</td><td>768x1376</td><td>768x1376</td></tr>
+<tr><td>Hand, bracelet, nails</td><td class="ok">right</td><td class="ok">right</td></tr>
+<tr><td>Big label print</td><td class="ok">right</td><td class="ok">right</td></tr>
+<tr><td>Tiny label text</td><td class="no">garbled, badge reads 3G</td><td class="no">garbled but closer, badge reads 5E</td></tr>
+<tr><td>Light</td><td>neutral</td><td>a little warmer</td></tr></table>
+<p>Verdict for stills: same quality at about 44% of Kie's price. The tiny print is garbled on both (Revana's is a little closer), so the real-label fix is still needed. Clip results are at the bottom.</p></div>
+<div class="card"><h2>S3: scoop and tub</h2><div class="pair"><figure><img src="pub/kie_S3.jpg" alt="Kie S3"><figcaption>Kie</figcaption></figure><figure><img src="pub/rv_S3.jpg" alt="Revana S3"><figcaption>Revana</figcaption></figure></div></div>
+<div class="card"><h2>S5: tub alone</h2><div class="pair"><figure><img src="pub/kie_S5.jpg" alt="Kie S5"><figcaption>Kie</figcaption></figure><figure><img src="pub/rv_S5.jpg" alt="Revana S5"><figcaption>Revana</figcaption></figure></div></div>
+<div class="card"><h2>S6: tub over gym bag</h2><div class="pair"><figure><img src="pub/kie_S6.jpg" alt="Kie S6"><figcaption>Kie</figcaption></figure><figure><img src="pub/rv_S6.jpg" alt="Revana S6"><figcaption>Revana</figcaption></figure></div></div>
+<div class="card"><h2>Label check on S3</h2><p>Real label, Kie, Revana.</p><img src="pub/label_check_S3.jpg" alt="Label comparison"></div>
+<div class="card"><h2>Clips: S3 scoop out of the tub, 4 s</h2>
+<table><tr><th></th><th>Cost</th><th>QC</th></tr>
+<tr><td>Kie, Seedance 2.0 Mini (approved v6 clip)</td><td>$0.164 (list, 4 s x $0.041)</td><td class="ok">reference</td></tr>
+<tr><td>Revana, Seedance 2.0 Mini</td><td class="ok">$0.20</td><td class="ok">passes: same motion, tub fixed, label like Kie's, 5 fingers</td></tr>
+<tr><td>Revana, Wan 3.0</td><td>$0.30</td><td class="no">fails: a second hand appears at 2 to 3 s, the tub grows in frame</td></tr></table>
+<p>Same still, same three references (still, real label close-up, product sheet), same prompt on all.</p>
+<video controls playsinline preload="metadata" src="pub/kie_S3_refs.mp4"></video><p>Kie Mini (reference)</p>
+<video controls playsinline preload="metadata" src="pub/rv_S3_mini.mp4"></video><p>Revana Mini</p>
+<video controls playsinline preload="metadata" src="pub/rv_S3_wan.mp4"></video><p>Revana Wan 3.0</p>
+<img src="pub/clip_strip.png" alt="Frames at 0, 1, 2, 3 and 3.8 s: Kie, Wan, Mini"><p>Frames at 0, 1, 2, 3, 3.8 s. Top Kie, middle Revana Wan, bottom Revana Mini.</p>
+<img src="pub/clip_zoom.png" alt="Zoom"><p>Left: Wan's second hand at 2 s. Middle and right: Revana Mini and Kie label at 3.8 s.</p></div>
+</main>
