@@ -1,0 +1,14 @@
+{
+ "model": "seedance-2.0-mini",
+ "input": {
+  "prompt": "Image1 is the real product: a soft, floppy stuffed plush doll made of short-pile velvety black fabric, printed all over. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Show this exact doll sitting upright on the edge of a plain white shelf in a bright living room with neutral daylight, its long thin legs hanging loosely over the shelf edge, its back resting against the wall, facing the camera, the background softly out of focus. Over 5 seconds the camera slowly pushes in from full body to chest-up, keeping the doll centred. The doll is a stuffed toy: it stays completely still and never moves. The outfit must match Image1 exactly, colour for colour: the black outfit with white buckle and strap prints on the upper arms and wrists, the white buckle prints on the belt, rounded mitten hands in skin-tone fabric, the stitched seam around the outline and the slightly fuzzy fabric surface. No added marks, no logos, no text, no captions. No hands or people appear at any time. Bright, neutral daylight, no golden or dark grade. No music, no voice.",
+  "image_urls": [
+   "https://tempfile.redpandaai.co/kieai/11799406/revana-test/1796278577789-x0zw2ggm1n9.jpg"
+  ],
+  "resolution": "720p",
+  "duration": 5,
+  "aspect_ratio": "9:16",
+  "audio": false
+ },
+ "max_cost_usd": 0.26
+}
