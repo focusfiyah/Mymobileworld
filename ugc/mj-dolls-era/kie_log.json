@@ -22,5 +22,154 @@
   "quoted_usd": 0.25,
   "attempts": 1,
   "error": null
+ },
+ {
+  "t": "2026-12-03 08:18:02",
+  "taskId": "gen_56fc5ca30c274aa2b600",
+  "usd": 0.25,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 is the real product: a soft stuffed plush doll about 28 cm tall, short-pile velvety fabric printed all over, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Body shape exactly as in Image1: long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, just rounded fabric tube ends; thin arms ending in rounded mitten hands with NO fingers and NO thumbs, like the end of a sock. The outfit must match Image1 exactly, colour for colour: black zip jacket with a small white crest, blue jeans, stitched seam around the outline. Image2 is the room: a plain photo studio. Place this exact doll standing on the studio floor in the middle of the room in Image2, full body. Bright even studio light. Stop-motion animation: the doll jumps between held poses about every half second, like a toy re-posed by hand between photos, 12 frames per second with a slight frame-to-frame jitter. Only the arms and legs change pose (an arm up, both arms out, one leg kicked out, a lean to one side). The blank head always faces the camera and stays upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285726431-3m5iniopm39.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285727800-3hop8xulsx7.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S6_2000s_blackzip",
+  "quoted_usd": 0.25,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-03 08:18:44",
+  "taskId": "gen_9ca6b7a9d5e34ad4bf84",
+  "usd": 0.25,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 is the real product: a soft stuffed plush doll about 28 cm tall, short-pile velvety fabric printed all over, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Body shape exactly as in Image1: long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, just rounded fabric tube ends; thin arms ending in rounded mitten hands with NO fingers and NO thumbs, like the end of a sock. The outfit must match Image1 exactly, colour for colour: all-white shirt and white trousers with a gold chain belt with charms, stitched seam around the outline. Image2 is the room: a 1930s golden club hall with marble floor and columns. Place this exact doll standing on the marble floor in the middle of the room in Image2, full body. Bright warm-white light, clear colours, not golden-dark. Stop-motion animation: the doll jumps between held poses about every half second, like a toy re-posed by hand between photos, 12 frames per second with a slight frame-to-frame jitter. Only the arms and legs change pose (an arm up, both arms out, one leg kicked out, a lean to one side). The blank head always faces the camera and stays upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285720814-q8gvylryfb.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285722315-tu8faqjkss.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S4_1988_white",
+  "quoted_usd": 0.25,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-03 08:18:48",
+  "taskId": "gen_d578a4f3f9b8457c97eb",
+  "usd": 0.25,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 is the real product: a soft stuffed plush doll about 28 cm tall, short-pile velvety fabric printed all over, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Body shape exactly as in Image1: long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, just rounded fabric tube ends; thin arms ending in rounded mitten hands with NO fingers and NO thumbs, like the end of a sock. The outfit must match Image1 exactly, colour for colour: navy sequin military jacket with a gold sash and gold cuff stripes, stitched seam around the outline. Image2 is the room: a red velvet stage curtain. Place this exact doll standing on the floor in the middle of the room in Image2, full body, standing in front of the red curtain on a dark wooden stage floor. Soft stage light from the front, the curtain readable, not dark. Stop-motion animation: the doll jumps between held poses about every half second, like a toy re-posed by hand between photos, 12 frames per second with a slight frame-to-frame jitter. Only the arms and legs change pose (an arm up, both arms out, one leg kicked out, a lean to one side). The blank head always faces the camera and stays upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285717540-tne5nejwzth.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285718300-ijoi8tbb7j.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S2_1984_navy",
+  "quoted_usd": 0.25,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-03 08:19:09",
+  "taskId": "gen_56719cb8e8c842d79fee",
+  "usd": 0.25,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 is the real product: a soft stuffed plush doll about 28 cm tall, short-pile velvety fabric printed all over, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Body shape exactly as in Image1: long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, just rounded fabric tube ends; thin arms ending in rounded mitten hands with NO fingers and NO thumbs, like the end of a sock. The outfit must match Image1 exactly, colour for colour: red cardigan over a plaid shirt, dark trousers, stitched seam around the outline. Image2 is the room: a vintage room with a record player on a wooden stand. Place this exact doll standing on the floor in the middle of the room in Image2, full body, standing on the wooden stand beside the record player. Warm but bright daylight, clear colours. Stop-motion animation: the doll jumps between held poses about every half second, like a toy re-posed by hand between photos, 12 frames per second with a slight frame-to-frame jitter. Only the arms and legs change pose (an arm up, both arms out, one leg kicked out, a lean to one side). The blank head always faces the camera and stays upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285714466-mk6pb9vjz9q.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285715537-g0x18qztrq5.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S1_1982_red",
+  "quoted_usd": 0.25,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-03 08:20:11",
+  "taskId": "gen_0eecce22395a4cb48daf",
+  "usd": 0.25,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 is the real product: a soft stuffed plush doll about 28 cm tall, short-pile velvety fabric printed all over, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. Body shape exactly as in Image1: long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, just rounded fabric tube ends; thin arms ending in rounded mitten hands with NO fingers and NO thumbs, like the end of a sock. The outfit must match Image1 exactly, colour for colour: black outfit with gold crossed straps on the chest and a gold belt, stitched seam around the outline. Image2 is the room: an empty concert stage. Place this exact doll standing on the floor in the middle of the room in Image2, full body, standing at the front of the stage. Stage spotlights from above, the doll clearly lit and readable. Stop-motion animation: the doll jumps between held poses about every half second, like a toy re-posed by hand between photos, 12 frames per second with a slight frame-to-frame jitter. Only the arms and legs change pose (an arm up, both arms out, one leg kicked out, a lean to one side). The blank head always faces the camera and stays upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285723196-1nh1z2rlug9.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285724290-s5613uwka9c.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S5_1992_dangerous",
+  "quoted_usd": 0.25,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-03 08:20:29",
+  "taskId": "gen_ff6c23ba59134884a757",
+  "usd": 0.35,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 to Image6 are the real product: six soft stuffed plush dolls about 28 cm tall, short-pile velvety fabric printed all over, each in a different outfit. Their heads are plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the heads, and they stay completely blank in every frame. Every doll has long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, and thin arms ending in rounded mitten hands with NO fingers and NO thumbs. Left to right in one row: the doll in Image1 (red cardigan, plaid shirt), Image2 (navy sequin military jacket, gold sash), Image3 (black with white buckles), Image4 (black with gold crossed straps), Image5 (black zip jacket, blue jeans), Image6 (all white with a gold chain belt). Each outfit must match its image exactly, colour for colour. Exactly six dolls. Image7 is the room: a bright living room with a sage shelf. All six sit on the shelf in Image7, legs hanging over the edge, full row in frame. Bright neutral daylight. Stop-motion animation: the dolls jump between held poses about every half second, like toys re-posed by hand between photos, 12 frames per second. Only their arms and legs change pose, each doll a different pose. All blank heads always face the camera and stay upright. The camera stays locked off. No added marks, no logos, no text, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285729188-35qqpgm9tr2.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285729853-0dck7ei7jt6h.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285730608-rzz7esyele.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285731548-cwdrc5vtpd8.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285732205-xqfey3f109q.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285733068-m3c2zzfqyyk.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796285733922-9il8d6ihjnh.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 7,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S7_now_six",
+  "quoted_usd": 0.35,
+  "attempts": 1,
+  "error": null
  }
 ]
