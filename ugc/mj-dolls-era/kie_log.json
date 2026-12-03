@@ -171,5 +171,29 @@
   "quoted_usd": 0.35,
   "attempts": 1,
   "error": null
+ },
+ {
+  "t": "2026-12-03 11:34:35",
+  "taskId": "gen_2725eab9c6fc47dca2b9",
+  "usd": 0.35,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Image1 shows the real product: exactly SIX soft stuffed plush dolls standing side by side, about 28 cm tall, short-pile velvety fabric printed all over. Their heads are plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the heads, and they stay completely blank in every frame. Every doll has long, thin, soft legs, clearly longer than the body, with no knees, no feet and no shoes, and thin arms. Keep all six, in the same left-to-right order as Image1, each outfit matching its doll in Image1 colour for colour: 1 red cardigan with plaid shirt, 2 navy sequin military jacket with gold sash, 3 black with white buckles, 4 black with gold crossed straps, 5 black zip jacket with blue jeans, 6 all white with a gold chain belt. Count them: six dolls, never five, never seven. Image2 is the room: a sage green wall with one long white wall shelf. Clear the small objects off the shelf, keep only the white vase of dried flowers at the far right end. All six dolls sit in one row ON TOP of the white shelf, their bottoms resting on the shelf board and their long legs hanging down over the front edge, each doll in a different held pose (one arm raised, a hand on the hip, arms crossed, a point, a lean, a wave). The dolls do not move at all: they are still, like toys on display. Camera: a slow smooth push-in from a wide shot of the whole shelf to a medium shot of the six dolls, with a slight arc from left to right, ending with all six dolls still fully in frame. Bright neutral daylight from the left, soft shadows on the wall. No added marks, no logos, no text, no letters, no captions. No hands, fingers or people appear at any time. No music, no voice.",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796297485143-hvf7ex1cuxh.jpg",
+     "https://tempfile.redpandaai.co/kieai/11799406/revana/1796297485843-gtbjp32h02s.jpg"
+    ],
+    "resolution": "720p",
+    "duration": 7,
+    "aspect_ratio": "9:16",
+    "audio": false
+   }
+  },
+  "label": "S7_now_six",
+  "quoted_usd": 0.35,
+  "attempts": 1,
+  "error": null
  }
 ]
