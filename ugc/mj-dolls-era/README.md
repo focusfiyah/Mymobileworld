@@ -23,3 +23,5 @@ To do (free): head-tilt rotation in track.py smoothing; blank-face refs for the 
 - 2026-12-03 Round 7: review-only sound mock (tools/era_audio_mock.py): Billie Jean / Beat It / Bad / Remember the Time / You Rock My World from Apple's free 30 s previews (iTunes Search API previewUrl), then Big Michael chant 2:15. Ralph: "we're not going to send it to TikTok that way". MJ songs never go into the posted file.
 
 - 2026-12-03: V1 Big Michael + V4 Voiceover sent to the House of Rameau TikTok inbox as drafts (tiktok_buck-flunk, AI label on; publish ids v_inbox_file~v2.7715135676471199774, v_inbox_file~v2.7715135680686409759). Ralph adds the shop product and posts.
+
+- 2026-12-03: HofR inbox drafts not arriving. Status SEND_TO_USER_INBOX for 6 uploads (orig x2, V1 resend, 10 Mbps copies x2: v_inbox_file~v2.7715178267988461599 V1, ...287252785182 V4) but no notice on Ralph's phone; size not the cause. Suspected TikTok pending-draft cap (unconfirmed). Ralph told to post from Drive. Video 5 (Big Michael lyric-matched, moonwalk, toe stand) plan on review page v28, waiting for his read.
