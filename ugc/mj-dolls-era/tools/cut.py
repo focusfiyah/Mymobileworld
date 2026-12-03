@@ -15,8 +15,8 @@ def txt(t,y,size):
 os.makedirs(JOB+"/cut",exist_ok=True); parts=[]
 for i,s in enumerate(SH):
     vf=["scale=1080:1920:flags=lanczos","setsar=1","fps=30"]
-    vf.append(txt(s["year"],1170,150))
-    for j,l in enumerate(s.get("lines",[])): vf.append(txt(l,400+j*100,78))
+    vf.append(txt(s["year"],s.get("yy",1170),150))
+    for j,l in enumerate(s.get("lines",[])): vf.append(txt(l,s.get("ly",400)+j*100,78))
     o=f"{JOB}/cut/seg{i}.mp4"
     sp.run(["ffmpeg","-v","error","-y","-ss",str(s["in"]),"-t",str(s["len"]),"-i",f"{JOB}/clips/{s['shot']}_pasted.mp4",
             "-vf",",".join(vf),"-an","-c:v","libx264","-preset","veryfast","-crf","17","-pix_fmt","yuv420p",o],check=True)

@@ -1,5 +1,6 @@
 """Per-frame head box for a dark blank-head doll on a locked-off clip. Writes JSON [{cx,top,w,h,ang}] per frame."""
-import cv2, numpy as np, json, sys
+import cv2, numpy as np, json, sys, os
+MINY=float(os.environ.get("MINY","0.15"))
 def frames(p):
     cap=cv2.VideoCapture(p); F=[]
     while True:
@@ -14,7 +15,7 @@ def head(f, prev=None, thr=40):
     H,W=v.shape
     # body seed: darkest big blob around the frame centre-bottom band
     win=np.zeros_like(dark)
-    if prev is None: win[int(H*0.3):int(H*0.75),int(W*0.25):int(W*0.75)]=1
+    if prev is None: win[int(H*MINY):int(H*0.75),int(W*0.25):int(W*0.75)]=1
     else:
         y0=max(0,prev["top"]-60); x0=max(0,int(prev["cx"]-prev["w"]*2.5)); x1=int(prev["cx"]+prev["w"]*2.5)
         win[y0:y0+int(prev["h"]*3.5),x0:x1]=1
@@ -23,9 +24,11 @@ def head(f, prev=None, thr=40):
     best=None
     for i in range(1,n):
         x,y,w,h,a=st[i]
-        if a<3000 or w>W*0.9: continue
-        cx=x+w/2
-        score=a-abs(cx-W/2)*20 if prev is None else a-abs(cx-prev["cx"])*60
+        if a<400 or w>W*0.45 or y<H*MINY: continue
+        cx=x+w/2; ref=W/2 if prev is None else prev["cx"]
+        if abs(cx-ref)>(W*0.3 if prev is None else max(60,prev["w"]*1.2)): continue
+        if prev is not None and abs(y-prev["top"])>max(80,prev["h"]): continue
+        score=-y   # topmost dark blob near the doll = the head
         if best is None or score>best[0]: best=(score,i)
     if best is None: return None
     m=(lab==best[1]).astype(np.uint8)
@@ -46,7 +49,7 @@ def head(f, prev=None, thr=40):
     for k in range(30,len(widths)):
         if widths[k]>1.45*hw: neck=k; break
     if neck is None: neck=int(hw*1.45)
-    hh=neck
+    hh=max(12,min(neck,len(cols)))
     region=m[top:top+hh]
     pts=np.column_stack(np.where(region))
     cy,cxp=pts.mean(0)
