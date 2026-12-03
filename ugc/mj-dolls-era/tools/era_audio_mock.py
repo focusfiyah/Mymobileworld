@@ -11,7 +11,7 @@ S=[("1982","Billie Jean","e1_billiejean.m4a",4.4,4.0,R+"e1_80s/cand/px_36160442.
    ("1988","Smooth Criminal","e35_smoothcriminal.m4a",3.0,3.4,R+"e7_1988/cand/pb_398845.jpg",0),
    ("1992","Remember the Time","e4_rememberthetime.m4a",5.1,3.9,None,0),
    ("2000s","You Rock My World","e5_yourockmyworld.m4a",25.6,4.0,R+"e5_studio/cand/pb_1290088.jpg",0),
-   ("Now","Big Michael Michael","",135.0,6.0,R+"e6_now/cand/px_13131066.jpg",0)]
+   ("Now","Big Michael Michael","",27.9,6.2,R+"e6_now/cand/px_13131066.jpg",0)]
 def esc(t): return t.replace("'","’").replace(":","\\:")
 parts=[]
 for i,(yr,song,a,st,d,pic,isv) in enumerate(S):
