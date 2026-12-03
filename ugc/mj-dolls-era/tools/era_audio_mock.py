@@ -8,6 +8,7 @@ BM="/root/.claude/uploads/8cd5c8d2-07a7-5d34-9af0-16d9b9be257f/b88db32f-Looze_Ca
 S=[("1982","Billie Jean","e1_billiejean.m4a",4.4,4.0,R+"e1_80s/cand/px_36160442.jpg",0),
    ("1984","Beat It","e2_beatit.m4a",0.0,3.6,R+"e2b/cand/px_11718581.jpg",0),
    ("1987","Bad","e3_bad.m4a",21.0,3.6,"/home/user/Mymobileworld/ugc/_tests/mj-doll-revana/S_bad_v2_final.mp4",1),
+   ("1988","Smooth Criminal","e35_smoothcriminal.m4a",3.0,3.4,R+"e7_1988/cand/pb_398845.jpg",0),
    ("1992","Remember the Time","e4_rememberthetime.m4a",5.1,3.9,None,0),
    ("2000s","You Rock My World","e5_yourockmyworld.m4a",25.6,4.0,R+"e5_studio/cand/pb_1290088.jpg",0),
    ("Now","Big Michael Michael","",135.0,6.0,R+"e6_now/cand/px_13131066.jpg",0)]
@@ -18,7 +19,7 @@ for i,(yr,song,a,st,d,pic,isv) in enumerate(S):
     txt=f"drawtext=fontfile={FONT}:text='{esc(yr)}':fontsize=120:fontcolor=white:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=420"
     txt+=f",drawtext=fontfile={FONT}:text='{esc(song)} (review only)':fontsize=34:fontcolor=white:borderw=3:bordercolor=black@0.6:x=(w-tw)/2:y=560"
     if i==0: txt+=f",drawtext=fontfile={FONT}:text='I already know exactly':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=700,drawtext=fontfile={FONT}:text='who would love this':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=770"
-    if yr=="Now": txt+=f",drawtext=fontfile={FONT}:text='Collect all five.':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=700,drawtext=fontfile={FONT}:text='It’s in the orange cart.':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=770"
+    if yr=="Now": txt+=f",drawtext=fontfile={FONT}:text='Get all six.':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=700,drawtext=fontfile={FONT}:text='It’s in the orange cart.':fontsize=52:fontcolor=white:borderw=5:bordercolor=black@0.7:x=(w-tw)/2:y=770"
     base="scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1,fps=24"
     if pic is None:
         inp=["-f","lavfi","-i",f"color=c=0x15121c:s=720x1280:d={d}:r=24"]; vf="drawtext=fontfile="+FONT+":text='(AI stadium shot to come)':fontsize=30:fontcolor=gray:x=(w-tw)/2:y=900,"+txt
