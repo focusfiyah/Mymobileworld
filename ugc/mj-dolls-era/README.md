@@ -1,6 +1,6 @@
 # MJ plush dolls: "each doll in its era" (House of Rameau)
 
-Status: Round 6 research + draft plan on the review page (2026-12-03), waiting for Ralph to read it; then questions (movement A/B, hook, close text, listing link), gate files, BOOK.md. No spend yet.
+Status: Round 8 plan sent (6 dolls, stop-motion test on S3 first, $2.28, gate OK, prompts checked); waiting for Ralph to finish reading, then approve. Spent $0 on this job (round 5 test $0.50 in _tests).
 
 ## Ralph's idea (2026-12-03)
 Each doll in its era with a background that matches the era, the dolls moving (not just sitting), then "now": all five together in one shot, moving.

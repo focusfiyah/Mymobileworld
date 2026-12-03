@@ -1,0 +1,7 @@
+# Creator Pathway round 3, MJ plush dolls (HofR) 2026-12-03
+Lane: gift (Christmas gift for an MJ fan)
+Product screen: lane gift (OUT of Grace's three core lanes; HofR test account) | pain step 1 nice to have (flagged to Ralph in the plan) | belief high, the dolls show themselves | friction low ($10.17, free shipping, 4.9 shop) | stars n/a on this listing | units sold 32 on this listing (category top 6,466) | shipping free y | price band under $20 | commission % not shown (Ralph to check in Creator Center) | recent-video GMV y (category videos from the last 30 days) | brand pushes creators n | creators: Busy (many doll accounts) | format demo | trust source product | 3 features: six looks, bendable wire skeleton, 6-pc set; flag risk: celebrity likeness (Ralph says they're official; the listing doesn't say, so no "official" claim) | would she use it at home: n (gift)
+Template: #16 The Gift For The ___ Lover (the lover > what it is > what comes with it): MJ lover > a doll per era > all six
+Authority: product (the six looks on screen); no personal claim
+Pre-script checklist: audience = people buying for an MJ fan; angle = one doll per era then all six; hook = H055 speaks to the buyer; trust = the real dolls on screen; product shown from frame 0 (visible-result product); retention = the next era; CTA = get all six (true: 6-pc set exists), no urgency line
+Violation check: no risky word from grace/research/VIOLATION_WORDS.md in the text (no cure/fix/sale/price/today only)
