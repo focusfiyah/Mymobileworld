@@ -90,5 +90,13 @@
   "proof": [],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
  },
- "text_overlay_ok": "HofR versions keep the on-screen hook text (Ralph 2026-10-29: 'for HofR we are going to keep on screen text'); this is a HofR video (Ralph tapped House of Rameau 2026-12-03)"
+ "text_overlay_ok": "HofR versions keep the on-screen hook text (Ralph 2026-10-29: 'for HofR we are going to keep on screen text'); this is a HofR video (Ralph tapped House of Rameau 2026-12-03)",
+ "book_ok": {
+  "by": "Ralph",
+  "date": "2026-12-03",
+  "quote": "Tapped \"Approve $2.28 (Recommended)\", rooms \"My Gemini app, $0\", white doll \"1988: Wore the white suit and fedora in the Smooth Criminal short film and Moonwalker\" (2026-12-03)",
+  "total": 2.28,
+  "sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1",
+  "spent_at_approval": 0.0
+ }
 }
