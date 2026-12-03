@@ -1,6 +1,6 @@
 # MJ plush dolls: "each doll in its era" (House of Rameau)
 
-Status: idea agreed 2026-12-03; plan waits for Ralph's OK on the Round 5 test shot (ugc/_tests/mj-doll-revana). No spend yet.
+Status: Round 6 research + draft plan on the review page (2026-12-03), waiting for Ralph to read it; then questions (movement A/B, hook, close text, listing link), gate files, BOOK.md. No spend yet.
 
 ## Ralph's idea (2026-12-03)
 Each doll in its era with a background that matches the era, the dolls moving (not just sitting), then "now": all five together in one shot, moving.
@@ -15,3 +15,8 @@ Each doll in its era with a background that matches the era, the dolls moving (n
 1 red cardigan, early 80s retro living room | 2 navy sequin 1984, award stage | 3 Bad 1987, city street | 4 Dangerous 1992, stadium stage | 5 2000s, modern studio | 6 Now: all five together (riskiest, test first).
 Rough cost: ~$2.50-3.50 incl. a likely redo (6 clips x $0.25 + any AI room stills ~$0.04 each).
 To do (free): head-tilt rotation in track.py smoothing; blank-face refs for the other 4 dolls.
+
+## Research 2026-12-03
+- Shop "michael jackson doll": top 6,466 sold ($13.17), 11-inch poseable 3,230 sold. research/shop/.
+- #michaeljacksondoll: coach tag returned 0 (blocked); camofox read 30 videos (research/tag_links.txt, tag_ranked.txt). Winners are 6-8 s stop-motion pose videos (16.1M, 4.4M, 3.9M, 1.6M). Viral board (gifts) returned 0 on every hashtag.
+- Rooms (rooms/): 1982 px_36160442, 1984 px_11718581, 2000s pb_1290088, Now px_13131066 (Pexels/Pixabay licence in cand.json). 1987 street + 1992 stadium: no usable real photo -> AI still.
