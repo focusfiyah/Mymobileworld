@@ -14,3 +14,7 @@ Method: blank the face -> AI clip -> paste the real face back. Works on hand-fre
 - Drift: track.py (LK optical flow on the doll body, chained partial-affine, cubic-smoothed) + paste3.py. Predicted head edges within ~3 px of measured to frame 84; max enlargement 1.04x. Strip check: no slide, no halo. PASS.
 - Hands: mitten.py (merge skin blobs per side, close, inpaint gaps, normalized blur inside the hand, fine grain back). Creases gone; tips keep a slight bumpy edge. Free.
 - Job spend so far $0.50 (Revana). Review page round 5: https://claude.ai/artifact/GFjqYAj5JaruQrbwJrbheX
+
+## 2026-12-03 era video S3 (stop-motion, ugc/mj-dolls-era)
+- Revana Seedance 2.0 Mini, refs = blank_bad + Gemini night street, stop-motion prompt, gen_8d842ddc0deb4e0d8dcd, $0.25. Poses change (wave, arms out, kick, lean); head stays blank; hands came out as mittens.
+- Face paste for a moving doll on a locked-off clip: tools/headbox.py (dark-blob head box per frame inside a window around the last one, neck = width jumps 1.45x) + tools/paste_pose.py (scale to head width, tilt from head centre line, tint to scene). 121/121 frames found; max scale 0.56 (never enlarged).

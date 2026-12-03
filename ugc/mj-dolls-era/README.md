@@ -1,6 +1,6 @@
 # MJ plush dolls: "each doll in its era" (House of Rameau)
 
-Status: BOOK approved $2.28 (2026-12-03): 7 shots incl. 1988 white doll; waiting for Ralph's 2 Gemini room stills (street, stage), then the S3 stop-motion test ($0.25). Spent $0 on this job.
+Status: S3 stop-motion test done ($0.25 of $2.28), face pasted per pose (tools/headbox.py + paste_pose.py), on review Round 10; waiting for Ralph's OK to batch the other 6 clips; Smooth Criminal "smooth criminal" line needs Ralph's audio file (no free preview has it).
 
 ## Ralph's idea (2026-12-03)
 Each doll in its era with a background that matches the era, the dolls moving (not just sitting), then "now": all five together in one shot, moving.
