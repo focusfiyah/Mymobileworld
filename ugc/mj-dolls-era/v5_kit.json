@@ -71,6 +71,14 @@
     "refs/lineup6.jpg",
     "rooms/v5_stage/stage_clean.jpg"
    ]
+  },
+  "V5_CAR_clip_r2": {
+   "tool": "Flow (free)",
+   "clip": "Image 1 is the real product: a soft stuffed plush doll about 28 cm tall, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. The outfit must match Image 1 exactly, colour for colour: an all-black outfit with silver buckle straps on the arms and a black belt with a silver buckle. Body shape exactly as in Image 1: long, thin, soft legs, clearly longer than the body, dark from hip to tip, with NO feet and NO shoes of any kind (no boots, no slippers, no ballet shoes, no ribbons), just rounded fabric tube ends; thin arms ending in rounded mitten hands of plain skin-tone fabric: each hand is one smooth rounded paddle with NO fingers and NO thumb, in every frame; it never makes a fist and never points a finger. Smooth short-pile velvety fabric, NOT knitted and NOT woolly. Image 2 is the street with a classic car: place this exact doll sitting on the front edge of the car's hood in Image 2, full body, its long legs hanging down over the grille, in the middle of the frame. Stop-motion animation, 12 frames per second: the doll jumps between held poses about every third of a second, like a toy re-posed by hand between photos, with a slight frame-to-frame jitter. The move, pose by pose: it leans back on both mitten hands, then sits up and pats the hood with one hand, then swings its whole arm out to the side, the mitten hand still a smooth rounded paddle, then leans back again and holds. The blank head always faces the camera and stays upright; the body never turns its back to the camera. The camera stays locked off. Bright, clear daylight, no haze, no smoke. No human hands, fingers or people appear at any time. No text, no logos, no captions. No music, no voice.",
+   "clip_refs": [
+    "refs/blank_bad.jpg",
+    "rooms/v5_car/cand/px_17774197.jpg"
+   ]
   }
  }
 }
