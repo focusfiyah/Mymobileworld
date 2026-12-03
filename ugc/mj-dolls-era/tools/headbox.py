@@ -1,6 +1,6 @@
 """Per-frame head box for a dark blank-head doll on a locked-off clip. Writes JSON [{cx,top,w,h,ang}] per frame."""
 import cv2, numpy as np, json, sys, os
-MINY=float(os.environ.get("MINY","0.15"))
+MINY=float(os.environ.get("MINY","0.15")); MAXW=float(os.environ.get("MAXW","0.45"))
 def frames(p):
     cap=cv2.VideoCapture(p); F=[]
     while True:
@@ -24,7 +24,7 @@ def head(f, prev=None, thr=40):
     best=None
     for i in range(1,n):
         x,y,w,h,a=st[i]
-        if a<400 or w>W*0.45 or y<H*MINY: continue
+        if a<400 or w>W*MAXW or y<H*MINY: continue
         cx=x+w/2; ref=W/2 if prev is None else prev["cx"]
         if abs(cx-ref)>(W*0.3 if prev is None else max(60,prev["w"]*1.2)): continue
         if prev is not None and abs(y-prev["top"])>max(80,prev["h"]): continue
