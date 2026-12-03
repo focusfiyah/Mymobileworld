@@ -31,6 +31,46 @@
     "stills5/V5_TOE_still_gemini.jpg",
     "refs/blank_red.jpg"
    ]
+  },
+  "V5_CAR_clip": {
+   "tool": "Flow (free)",
+   "clip": "Image 1 is the real product: a soft stuffed plush doll about 28 cm tall, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. The outfit must match Image 1 exactly, colour for colour: an all-black outfit with silver buckle straps on the arms and a black belt with a silver buckle. Body shape exactly as in Image 1: long, thin, soft legs, clearly longer than the body, dark from hip to tip, with NO feet and NO shoes of any kind (no boots, no slippers, no ballet shoes, no ribbons), just rounded fabric tube ends; thin arms ending in rounded mitten hands of plain skin-tone fabric. Smooth short-pile velvety fabric, NOT knitted and NOT woolly. Image 2 is the street with a classic car: place this exact doll sitting on the front edge of the car's hood in Image 2, full body, its long legs hanging down over the grille, in the middle of the frame. Stop-motion animation, 12 frames per second: the doll jumps between held poses about every third of a second, like a toy re-posed by hand between photos, with a slight frame-to-frame jitter. The move, pose by pose: it leans back on both mitten hands, then sits up and pats the hood with one hand, then points one arm along the car toward the camera, then leans back again and holds. The blank head always faces the camera and stays upright; the body never turns its back to the camera. The camera stays locked off. Bright, clear daylight, no haze, no smoke. No human hands, fingers or people appear at any time. No text, no logos, no captions. No music, no voice.",
+   "clip_refs": [
+    "refs/blank_bad.jpg",
+    "rooms/v5_car/cand/px_17774197.jpg"
+   ]
+  },
+  "V5_DINER_clip": {
+   "tool": "Flow (free)",
+   "clip": "Image 1 is the real product: a soft stuffed plush doll about 28 cm tall, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. The outfit must match Image 1 exactly, colour for colour: a navy sequin military jacket with a gold sash across the chest, gold cuff stripes and a white shirt front, navy trousers. Body shape exactly as in Image 1: long, thin, soft legs, clearly longer than the body, dark from hip to tip, with NO feet and NO shoes of any kind (no boots, no slippers, no ballet shoes, no ribbons), just rounded fabric tube ends; thin arms ending in rounded mitten hands of plain skin-tone fabric. Smooth short-pile velvety fabric, NOT knitted and NOT woolly. Image 2 is a diner with a bright red counter and white plates: place this exact doll sitting on top of the red counter in Image 2, full body, legs dangling down the front, with one white plate in front of it holding a golden square waffle with a little syrup. Stop-motion animation, 12 frames per second: the doll jumps between held poses about every third of a second, like a toy re-posed by hand between photos, with a slight frame-to-frame jitter. The move, pose by pose: it lifts one mitten hand to its chest, then points down at the waffle, then raises both arms out wide, then rests its hands on its knees and holds. The blank head always faces the camera and stays upright; the body never turns its back to the camera. The camera stays locked off. Bright, clear daylight, no haze, no smoke. No human hands, fingers or people appear at any time. No text, no logos, no captions. No music, no voice.",
+   "clip_refs": [
+    "refs/blank_y1984.jpg",
+    "rooms/v5_diner/cand/px_36092366.jpg"
+   ]
+  },
+  "V5_CLOUT_clip": {
+   "tool": "Flow (free)",
+   "clip": "Image 1 is the real product: a soft stuffed plush doll about 28 cm tall, with a bendable wire inside so it holds a pose. Its head is plain black fabric with NO face: no eyes, no nose, no mouth, nothing printed on the head, and it stays completely blank in every frame. The outfit must match Image 1 exactly, colour for colour: an all-black outfit with two gold straps crossed over the chest and a wide gold belt. Body shape exactly as in Image 1: long, thin, soft legs, clearly longer than the body, dark from hip to tip, with NO feet and NO shoes of any kind (no boots, no slippers, no ballet shoes, no ribbons), just rounded fabric tube ends; thin arms ending in rounded mitten hands of plain skin-tone fabric. Smooth short-pile velvety fabric, NOT knitted and NOT woolly. Image 2 is an empty outdoor stage with microphone stands and a stool: place this exact doll standing on the stage floor in Image 2 in front of the stool, full body, in the middle of the frame; the microphone stands stay on their own and are never held. Stop-motion animation, 12 frames per second: the doll jumps between held poses about every third of a second, like a toy re-posed by hand between photos, with a slight frame-to-frame jitter. The move, pose by pose: it stands straight, then shoots both arms straight up in a V, holds, then drops one arm to point out at the camera with the other arm still up, then holds that pose. The blank head always faces the camera and stays upright; the body never turns its back to the camera. The camera stays locked off. Bright, clear daylight, no haze, no smoke. No human hands, fingers or people appear at any time. No text, no logos, no captions. No music, no voice.",
+   "clip_refs": [
+    "refs/blank_dangerous.jpg",
+    "rooms/v5_stage/cand/px_13061474.jpg"
+   ]
+  },
+  "V5_FIVE_still": {
+   "tool": "Gemini app (free)",
+   "still": "Image 1 shows six real plush dolls in a row. Use EXACTLY FIVE of them, in this order from left to right: the red cardigan doll, the navy sequin jacket doll with the gold sash, the all-black doll with silver buckle straps, the all-black doll with gold crossed straps and gold belt, the all-white doll. Leave out the doll in the black zip jacket with blue jeans. Every doll is a soft stuffed plush doll about 28 cm tall with a plain black fabric head with NO face (no eyes, nose or mouth; keep every head completely blank), long, thin, soft legs longer than the body with NO feet and NO shoes, and rounded mitten hands. Smooth velvety fabric, not knitted. Each doll keeps its outfit exactly as in Image 1, colour for colour; no two dolls wear the same outfit. Image 2 is the street with a classic car: stand the five dolls in a straight row side by side on the sidewalk curb in front of the car in Image 2, all facing the camera, arms down at their sides, full bodies in frame, evenly spaced. Bright clear daylight. Vertical 9:16 photo, camera low at the dolls' waist height, the row fills the middle of the frame, sharp focus. Exactly five dolls, no sixth doll. No human hands or people, no text, no logos.",
+   "still_refs": [
+    "refs/lineup6.jpg",
+    "rooms/v5_car/cand/px_17774197.jpg"
+   ]
+  },
+  "V5_END_still": {
+   "tool": "Gemini app (free)",
+   "still": "Image 1 shows six real plush dolls in a row: use ALL SIX, in the same left-to-right order as Image 1. Every doll is a soft stuffed plush doll about 28 cm tall with a plain black fabric head with NO face (no eyes, nose or mouth; keep every head completely blank), long, thin, soft legs longer than the body with NO feet and NO shoes, and rounded mitten hands. Smooth velvety fabric, not knitted. Each doll keeps its outfit exactly as in Image 1, colour for colour; no two dolls wear the same outfit. Image 2 is the background: a dark stage with one big round white spotlight on the back wall. Stand the six dolls in a straight row, side by side, on the stage floor in front of the white spotlight circle in Image 2, all facing the camera, each in a small different pose (one arm up, a hand on the hip, arms out wide, a point to the camera, arms crossed, a wave). Soft bright light from the front on the dolls so every outfit reads clearly. Vertical 9:16 photo, camera at the dolls' waist height, the row fills the lower middle of the frame with space above, sharp focus. Exactly six dolls. No human hands or people, no props, no text, no logos.",
+   "still_refs": [
+    "refs/lineup6.jpg",
+    "rooms/v5_stage/stage_clean.jpg"
+   ]
   }
  }
 }
