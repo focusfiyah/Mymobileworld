@@ -21,3 +21,5 @@ To do (free): head-tilt rotation in track.py smoothing; blank-face refs for the 
 - #michaeljacksondoll: coach tag returned 0 (blocked); camofox read 30 videos (research/tag_links.txt, tag_ranked.txt). Winners are 6-8 s stop-motion pose videos (16.1M, 4.4M, 3.9M, 1.6M). Viral board (gifts) returned 0 on every hashtag.
 - Rooms (rooms/): 1982 px_36160442, 1984 px_11718581, 2000s pb_1290088, Now px_13131066 (Pexels/Pixabay licence in cand.json). 1987 street + 1992 stadium: no usable real photo -> AI still.
 - 2026-12-03 Round 7: review-only sound mock (tools/era_audio_mock.py): Billie Jean / Beat It / Bad / Remember the Time / You Rock My World from Apple's free 30 s previews (iTunes Search API previewUrl), then Big Michael chant 2:15. Ralph: "we're not going to send it to TikTok that way". MJ songs never go into the posted file.
+
+- 2026-12-03: V1 Big Michael + V4 Voiceover sent to the House of Rameau TikTok inbox as drafts (tiktok_buck-flunk, AI label on; publish ids v_inbox_file~v2.7715135676471199774, v_inbox_file~v2.7715135680686409759). Ralph adds the shop product and posts.
