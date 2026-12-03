@@ -1,0 +1,32 @@
+/home/user/Mymobileworld/.claude/skills/tiktok-shop-coach/scripts/tiktok.py:126: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  "posted": datetime.datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d") if ts else None,
+OK https://www.tiktok.com/@snappypick/video/7713546257318333709
+   -> viral_cf/7713546257318333709  (45s, 136,000 views, transcript=yes)
+OK https://www.tiktok.com/@leeaug9/video/7704655158256405790
+   -> viral_cf/7704655158256405790  (13s, 1,700,000 views, transcript=NO)
+OK https://www.tiktok.com/@markimarkshop/video/7714959842498202919
+   -> viral_cf/7714959842498202919  (10s, 55 views, transcript=NO)
+OK https://www.tiktok.com/@mc.partners7/video/7714948098111360269
+   -> viral_cf/7714948098111360269  (13s, 18 views, transcript=NO)
+OK https://www.tiktok.com/@alysiamagen/video/7714939117565414687
+   -> viral_cf/7714939117565414687  (38s, 81 views, transcript=yes)
+OK https://www.tiktok.com/@juvrilo.shop/video/7714949680219655437
+   -> viral_cf/7714949680219655437  (15s, 3 views, transcript=NO)
+OK https://www.tiktok.com/@jenniferjohnson77890/video/7713888122622201102
+   -> viral_cf/7713888122622201102  (28s, 73,800 views, transcript=NO)
+OK https://www.tiktok.com/@shopfindsbyry/video/7714953016981458190
+   -> viral_cf/7714953016981458190  (30s, 35 views, transcript=yes)
+OK https://www.tiktok.com/@merrymist2/video/7698863594724691230
+   -> viral_cf/7698863594724691230  (12s, 331,400 views, transcript=NO)
+OK https://www.tiktok.com/@snappypick/video/7704642505480129822
+   -> viral_cf/7704642505480129822  (13s, 4,200,000 views, transcript=NO)
+OK https://www.tiktok.com/@ttkk0052/video/7709099145537015070
+   -> viral_cf/7709099145537015070  (18s, 829,300 views, transcript=NO)
+OK https://www.tiktok.com/@duvtu78/video/7711429821401681165
+   -> viral_cf/7711429821401681165  (18s, 875,000 views, transcript=NO)
+OK https://www.tiktok.com/@greenappleshoppin/video/7702092942407650593
+   -> viral_cf/7702092942407650593  (10s, 131,400 views, transcript=NO)
+OK https://www.tiktok.com/@retrotvpixxel/video/7712512805156572430
+   -> viral_cf/7712512805156572430  (27s, 15,700 views, transcript=NO)
+OK https://www.tiktok.com/@the_badgers_den/video/7713829418862415117
+   -> viral_cf/7713829418862415117  (12s, 1,643 views, transcript=NO)
