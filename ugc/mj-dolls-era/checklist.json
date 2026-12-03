@@ -98,5 +98,23 @@
   "total": 2.28,
   "sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1",
   "spent_at_approval": 0.0
- }
+ },
+ "budget_extra": [
+  {
+   "usd": 0.17,
+   "what": "S7 Christmas group from Gemini still, Revana Seedance Mini 5 s",
+   "by": "Ralph",
+   "quote": "Revana start frame, $0.25 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  },
+  {
+   "usd": 0.01,
+   "what": "S7 xmas: Revana reserve margin (cap $0.26 on a $0.25 quote)",
+   "by": "Ralph",
+   "quote": "Revana start frame, $0.25 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  }
+ ]
 }
