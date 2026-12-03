@@ -1,6 +1,6 @@
 # MJ plush dolls: "each doll in its era" (House of Rameau)
 
-Status: DONE 2026-12-03. Ralph approved all 4 cuts (V1 Big Michael, V2 Silent, V3 Era songs review only, V4 Chatterbox voiceover no music); in Drive House of Rameau > MJ Era Dolls https://drive.google.com/drive/folders/13C70xmsZ8dx7f8bS5ebj9W6WgHl_H49k ; Telegram done sent. Cost $2.45 (book $2.28 + $0.18 extras OK'd for the Revana group). Known, let go by Ralph: 1982 no toe stand, 1984 jagged collar/sash smudge.
+Status: DONE 2026-12-03. Ralph approved all 5 cuts (V1 Big Michael, V2 Silent, V3 Era songs review only, V4 Chatterbox voiceover no music, V5 Big Michael lyric-matched moonwalk, job total $3.20); in Drive House of Rameau > MJ Era Dolls https://drive.google.com/drive/folders/13C70xmsZ8dx7f8bS5ebj9W6WgHl_H49k ; Telegram done sent. Cost $2.45 (book $2.28 + $0.18 extras OK'd for the Revana group). Known, let go by Ralph: 1982 no toe stand, 1984 jagged collar/sash smudge.
 
 ## Ralph's idea (2026-12-03)
 Each doll in its era with a background that matches the era, the dolls moving (not just sitting), then "now": all five together in one shot, moving.
@@ -27,3 +27,4 @@ To do (free): head-tilt rotation in track.py smoothing; blank-face refs for the 
 - 2026-12-03: HofR inbox drafts not arriving. Status SEND_TO_USER_INBOX for 6 uploads (orig x2, V1 resend, 10 Mbps copies x2: v_inbox_file~v2.7715178267988461599 V1, ...287252785182 V4) but no notice on Ralph's phone; size not the cause. Suspected TikTok pending-draft cap (unconfirmed). Ralph told to post from Drive. Video 5 (Big Michael lyric-matched, moonwalk, toe stand) plan on review page v28, waiting for his read.
 
 - 2026-12-03: Video 5 cut (cut5/MJ_V5_big_michael.mp4, tools/cut_v5.py, 21.1 s, Big Michael 15.4-33.5 + chorus 2:15.15 under the ending, hook H110 on a dark band, HOOK_OK, earshot launch-grade). Car = Ralph's Gemini picture + Revana ($0.25); group shots Revana $0.50; rest Flow $0. Job $3.20. On review page v39, waiting for Ralph's OK before Drive. New tools: dark_head.py (tracks a black head that zooms faster than the background), paste_group.py NAMES/DARK/NODARK.
+- 2026-12-03: V5 approved ("Ok approved"), in Drive as CURRENT - MJ Dolls V5 Big Michael moonwalk.mp4 (size checked), Telegram done sent, media set 2 packed (MEDIA_OK).
