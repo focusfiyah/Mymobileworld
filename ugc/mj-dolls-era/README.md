@@ -1,6 +1,6 @@
 # MJ plush dolls: "each doll in its era" (House of Rameau)
 
-Status: S3 stop-motion test done ($0.25 of $2.28), face pasted per pose (tools/headbox.py + paste_pose.py), on review Round 10; waiting for Ralph's OK to batch the other 6 clips; Smooth Criminal "smooth criminal" line needs Ralph's audio file (no free preview has it).
+Status: DONE 2026-12-03. Ralph approved all 4 cuts (V1 Big Michael, V2 Silent, V3 Era songs review only, V4 Chatterbox voiceover no music); in Drive House of Rameau > MJ Era Dolls https://drive.google.com/drive/folders/13C70xmsZ8dx7f8bS5ebj9W6WgHl_H49k ; Telegram done sent. Cost $2.45 (book $2.28 + $0.18 extras OK'd for the Revana group). Known, let go by Ralph: 1982 no toe stand, 1984 jagged collar/sash smudge.
 
 ## Ralph's idea (2026-12-03)
 Each doll in its era with a background that matches the era, the dolls moving (not just sitting), then "now": all five together in one shot, moving.
