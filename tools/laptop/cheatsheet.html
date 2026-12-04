@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laptop workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, calm, a card he can glance at on his phone
+   IDEA: a loop between phone, Drive and laptop, like a shop work ticket
+   PICTURE: three stations joined by arrows, the cloud station biggest
+   COLOUR and TYPE: sky #4fb3e8 field, ink #10223a, orange #ff7a1a for what he types; Outfit + Inter
+   LAYOUT: band with title + loop picture, then 4 steps, setup, the card to paste */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#1d4f73);--soft:light-dark(#eaf6fd,#12263a);--or:#ff7a1a;--line:light-dark(#cfe3f1,#24415e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{background:var(--sky);color:light-dark(#10223a,#e8f1fa)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:600 clamp(32px,6vw,48px)/1.05 Outfit,sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 26px/1.15 Outfit,sans-serif;margin:0 0 14px}
+.lede{font-size:17px;max-width:60ch;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.fig{position:relative;min-height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps b.n{font:600 30px/1 Outfit,sans-serif;color:var(--or);display:block;margin-bottom:8px}
+.steps .who{font-weight:600;display:block;margin-bottom:4px}
+kbd{background:var(--or);color:#10223a;border-radius:6px;padding:1px 7px;font:600 15px Inter,sans-serif;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul{padding-left:20px;margin:0}li+li{margin-top:6px}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--or);color:#10223a;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+a{color:inherit}
+.note{font-size:14px;opacity:.85}
+@media(max-width:860px){ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero,.two{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr}.fig{min-height:240px}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-28}}}
+</style></head><body>
+<section class="band top"><div class="wrap hero">
+  <div>
+    <h1>Phone runs it. Laptop builds it. Drive carries it.</h1>
+    <p class="lede">Every job starts and ends in the cloud, on your phone or claude.ai/code. Only what the cloud can't do (Blender, heavy renders, desktop apps) goes to the laptop, one card at a time.</p>
+  </div>
+  <div class="fig" aria-label="Loop: cloud session sends a card and files to Drive, the laptop works and saves back to Drive, the cloud picks it up">
+    <svg viewBox="0 0 520 300" role="img">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker></defs>
+      <g font-family="Outfit,sans-serif" font-weight="600" text-anchor="middle">
+        <rect x="18" y="40" width="170" height="220" rx="22" fill="#10223a"/><rect x="28" y="62" width="150" height="160" rx="10" fill="#e8f1fa"/>
+        <text x="103" y="128" font-size="22" fill="#10223a">Cloud</text><text x="103" y="154" font-size="14" fill="#10223a" font-family="Inter">home: every job</text>
+        <circle cx="103" cy="242" r="7" fill="#4fb3e8"/>
+        <path d="M232 92 L290 70 L348 92 L348 152 L232 152 Z" fill="#ffffff" stroke="#10223a" stroke-width="3"/>
+        <text x="290" y="125" font-size="17" fill="#10223a">Drive</text><text x="290" y="144" font-size="11" fill="#10223a" font-family="Inter">Laptop handoff</text>
+        <rect x="378" y="176" width="126" height="80" rx="8" fill="#10223a"/><rect x="386" y="184" width="110" height="64" rx="4" fill="#e8f1fa"/><rect x="366" y="256" width="150" height="10" rx="4" fill="#10223a"/>
+        <text x="441" y="221" font-size="17" fill="#10223a">Laptop</text>
+      </g>
+      <path class="flow" d="M190 110 C205 105 215 102 228 104" stroke="#ff7a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+      <path class="flow" d="M330 156 C365 170 390 170 410 172" stroke="#ff7a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+      <path class="flow" d="M376 236 C300 270 240 262 192 232" stroke="#ff7a1a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+      <g font-family="Inter" font-size="12" font-weight="600" fill="#10223a"><text x="200" y="88">card + files</text><text x="352" y="150">paste card</text><text x="250" y="282">results + HANDOFF.md</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Each time a job needs the laptop</h2>
+  <ol class="steps">
+    <li><b class="n">1</b><span class="who">Cloud session</span>Puts the files in Drive "Laptop handoff / job / in" and gives you a LAPTOP CARD.</li>
+    <li><b class="n">2</b><span class="who">You, on the laptop</span>Open a local session in "AZ sessions" and paste the card. It works and saves to "job / out" plus a HANDOFF.md.</li>
+    <li><b class="n">3</b><span class="who">You, on the phone</span>In the same cloud session, type <kbd>laptop done</kbd>.</li>
+    <li><b class="n">4</b><span class="who">Cloud session</span>Picks up the results, runs QC, AI finish, the review page, Drive, the brain notes and posting.</li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>One-time laptop setup</h2>
+    <ul>
+      <li>Install <b>Google Drive for desktop</b> and sign in with your usual Google account. "Laptop handoff" then shows up as a folder on the laptop.</li>
+      <li>Keep Blender installed. That's all.</li>
+      <li>Never start a job in a local laptop session. It has no repos, keys or workflows.</li>
+    </ul>
+    <p class="note">Not tested yet: whether the laptop session can see the Drive folder. The first card checks it. If it can't, you drag the files in and out by hand for that job.</p>
+    <p><a href="https://drive.google.com/drive/folders/1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV">Open the Laptop handoff folder in Drive</a></p>
+  </div>
+  <div>
+    <h2>What a card looks like</h2>
+    <pre id="card">LAPTOP CARD: You Decide part 2 (sample)
+Goal: Blender pass on the 4 clips: camera move + light, same length
+Inputs: G:\My Drive\Laptop handoff\you-decide-p2\in\
+Do: 1) ... 2) ... (exact steps from the cloud session)
+Keep: 1080x1920, 30 fps, same length and audio, no text.
+Save to: G:\My Drive\Laptop handoff\you-decide-p2\out\
+Then write HANDOFF.md there: what you did, settings, what failed.
+Do not post anything or spend money.
+When done, tell Ralph: type "laptop done" in the cloud session.</pre>
+    <button type="button" id="cp">Copy sample card</button>
+    <p class="note">This is a sample. Each real card comes from the cloud session with its own steps.</p>
+  </div>
+</div></section>
+<script>{const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('card').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}})}</script>
+</body></html>
