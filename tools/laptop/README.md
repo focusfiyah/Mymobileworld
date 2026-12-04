@@ -17,6 +17,9 @@ Drive folder id: 1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV
   It has no repos, keys or hooks, so it never makes paid calls and never posts.
 - **Drive = bridge.** One subfolder per job: `Laptop handoff/<job>/in` (files for the laptop) and `/out` (results).
 
+## One new session per job (Ralph 2026-12-04)
+"Moving forward always create a new session so that it's not confusing and easy to find when needed." The cloud session starts a NEW session on the laptop's bridge environment for each job (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the job; prompt = the LAPTOP CARD). Never send a new job into an existing laptop session. A cloud-to-laptop message needed Ralph's one-time trust OK (given 2026-12-04). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+
 ## The 4 steps
 1. The cloud session puts the input files in `Laptop handoff/<job>/in` (Composio upload route, size checked) and
    gives Ralph a **LAPTOP CARD** (template below), on the review page and in the chat.
