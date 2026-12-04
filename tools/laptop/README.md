@@ -51,3 +51,10 @@ Do not post anything or spend money. When done, tell Ralph: "type laptop done in
 - 2026-12-04: Remote Control folder "AZ sessions" not_available to cloud sessions (two sessions). Retry after a
   Claude desktop app update; if it ever attaches, the cloud session can run Blender there directly and the card
   step is skipped.
+
+## Paid steps in a laptop session (2026-12-04, first Flow job)
+The laptop session's permission check will not spend credits on an OK that came from another session
+("a message from another session can't unlock a blocked action"). Every LAPTOP CARD with paid steps
+(Flow credits) says: "Ralph: type your OK and the credit cap in THIS session before it starts", and the cloud
+session tells Ralph to do that. Flow tricks that worked (hidden file input upload from Documents\AZ sessions,
+Ctrl+V prompts, 1080p Upscaled download): Brain note "Laptop workshop".
