@@ -17,8 +17,8 @@ Drive folder id: 1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV
   It has no repos, keys or hooks, so it never makes paid calls and never posts.
 - **Drive = bridge.** One subfolder per job: `Laptop handoff/<job>/in` (files for the laptop) and `/out` (results).
 
-## One new session per job (Ralph 2026-12-04)
-"Moving forward always create a new session so that it's not confusing and easy to find when needed." The cloud session starts a NEW session on the laptop's bridge environment for each job (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the job; prompt = the LAPTOP CARD). Never send a new job into an existing laptop session. A cloud-to-laptop message needed Ralph's one-time trust OK (given 2026-12-04). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+## One session per subject (Ralph 2026-12-04)
+"Moving forward always create a new session so that it's not confusing and easy to find when needed", refined the same day: "only start a new session on laptop if it's a new subject. If it's a continuation of something we are doing it can stay in the same session." A NEW subject gets a new session on the laptop's bridge environment (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the subject; prompt = the LAPTOP CARD). The next step of the same subject (Then You Decide PART 8 clips after PART 7, a redo, a follow-up) goes to that subject's existing laptop session with send_message, even when idle; start a new one only if it is archived or unreachable. A cloud-to-laptop message needed Ralph's one-time trust OK (given 2026-12-04). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
 
 ## The 4 steps
 1. The cloud session puts the input files in `Laptop handoff/<job>/in` (Composio upload route, size checked) and
