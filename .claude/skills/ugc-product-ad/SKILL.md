@@ -13,7 +13,7 @@ worse output, which is why this file exists.
 
 | Ralph asks for | Route | Read |
 |---|---|---|
-| Any shot that shows the product (all routes) | Product lock: Flow takes first, then Wan 3.0 720P + free upscale, from the real-photo references; paste-back only as a last resort | `references/product-lock.md` |
+| Any shot that shows the product (all routes) | Product lock: Flow takes first, then Revana Seedance 2.0 Mini in reference mode (`grace/revana.py`, 2026-12-01; Wan 3.0 on Revana failed, Kie Wan 3.0 720P + free upscale and Omni are fallbacks), from the real-photo references; paste-back only as a last resort | `references/product-lock.md` |
 | Single spokesperson, 10 s, talking to camera | "The recipe" (Gemini Omni) | `references/spokesperson-recipe-and-tools.md` |
 | Recreate a trending spokesperson video (up to 15 s, product close-ups) | Gemini 3 Pro stills + one Seedance Mini clip | `references/recreate-spokesperson.md` |
 | Multi-character skit with dialogue and a product handoff | Seedance Mini on Kie | `references/skit-ads.md` |

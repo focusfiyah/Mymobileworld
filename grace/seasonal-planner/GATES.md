@@ -32,3 +32,13 @@
   EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=972f3d48a5153c5034aa43673fdd4bcc411b61dc910d2cc83d351550cf89f82d; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=3cd71f048a61/16 entries
 - [x] G9: (manual) Works offline after first visit (service worker)
   EVIDENCE: 2026-11-29 Playwright on the live site, offline reload showed 24 cards (OFFLINE_OK).
+
+## 10-Product Focus System (Grace msg 960, 2026-12-01)
+- [x] G10: Live site passes the focus test (10/10 spots filled, product page with results/ideas/scripts, promote refused when Proven is full, replace -> bench, promote after, saved after reload, backup holds products, no overflow at 400px, no page errors)
+  CHECK: NODE_PATH=$(npm root -g) node test_focus.js https://ahead-of-the-game.netlify.app/
+  EXPECT: FOCUS_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=30ef18c9e8b96fc4a6ee2e4a3ab83b4f2f67e8cb4311f66213fd21f9569817c1; exit=0; EXPECT=matched; output-sha256=eea4d99914dd74c8b8f9012e858a4979ab2cc860913b7e52db99197277639134; output-bytes=21; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=02b2d49e9cbd/16 entries
+- [x] G11: Countdown still passes on the live site after the change
+  CHECK: NODE_PATH=$(npm root -g) node test_site.js https://ahead-of-the-game.netlify.app/
+  EXPECT: SITE_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=3aa3c913674eeceb9cb298d804faa4c6ad1bfee49f49bc714217866541f5dbad; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=02b2d49e9cbd/16 entries

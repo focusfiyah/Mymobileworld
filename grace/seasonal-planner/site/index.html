@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="focus.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -134,7 +135,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
   <header>
     <div class="eyebrow">TikTok Shop planner</div>
     <h1>Ahead of the Game<span class="dot">.</span></h1>
-    <p class="sub">Every shopping moment for the next 12 months, counted back so you pick, film and post 2 to 3 months early. It updates itself every day.</p>
+    <p class="sub">Plan every shopping moment 2 to 3 months early, and keep your 10 best products in focus. It updates itself every day.</p>
     <div class="toolbar">
       <button class="primary" id="ics">Add reminders to my calendar</button>
       <button id="install" hidden>Install the app</button>
@@ -144,7 +145,10 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
       <span class="sync" id="sync">Notes save on this device</span>
     </div>
     <div class="msg" id="msg" role="status"></div>
+    <nav class="filters nav" id="nav" aria-label="Sections"><button type="button" data-v="countdown" aria-pressed="true">Holiday countdown</button><button type="button" data-v="focus" aria-pressed="false">10-Product Focus</button></nav>
   </header>
+
+  <div id="viewCountdown" class="view">
 
   <section class="today" aria-labelledby="todayH">
     <div class="eyebrow" id="todayDate"></div>
@@ -175,6 +179,9 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
     </div>
   </section>
 
+  </div>
+  <div id="viewFocus" class="view" hidden></div>
+
   <section class="settings" aria-labelledby="appH">
     <h2 id="appH">Put it on your phone and computer</h2>
     <div class="howto">
@@ -182,7 +189,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
       <p><b>Android:</b> open it in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
       <p><b>Computer:</b> in Chrome or Edge, click <b>Install the app</b> above, or the install icon at the right end of the address bar. On a Mac with Safari, use File, then <b>Add to Dock</b>.</p>
       <p>Once it's installed, it works without internet.</p>
-      <p class="note">Your notes stay on the device you type them on. To move them to another phone or computer, tap <b>Back up my notes</b>, send yourself the file, then tap <b>Restore notes</b> on the other device. Dates marked "about" are seasons; check TikTok Seller Center for each year's sale dates.</p>
+      <p class="note">Your notes and products stay on the device you type them on. To move them to another phone or computer, tap <b>Back up my notes</b>, send yourself the file, then tap <b>Restore notes</b> on the other device. Dates marked "about" are seasons; check TikTok Seller Center for each year's sale dates.</p>
     </div>
   </section>
 </div>
@@ -320,6 +327,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
     var list = upcoming();
     renderToday(list); renderList(list);
     var L = lead(); for (var i = 0; i < 4; i++) { var inp = document.getElementById("l" + i); if (document.activeElement !== inp) inp.value = L[i]; }
+    if (window.AHEAD && window.AHEAD.onRender) window.AHEAD.onRender();
   }
 
   // ---- saving: this device ----
@@ -330,9 +338,12 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
     if (!data) return;
     if (Array.isArray(data.lead) && data.lead.length === 4) state.lead = data.lead.slice();
     if (data.notes && typeof data.notes === "object") state.notes = JSON.parse(JSON.stringify(data.notes));
+    if (Array.isArray(data.products)) state.products = JSON.parse(JSON.stringify(data.products));
   }
 
   var saved = local(true); if (saved) merge(saved);
+  window.AHEAD = { state: state, save: queueSave, upcoming: upcoming, fmt: fmt, today: today, addDays: addDays, diff: diff,
+    say: function (t) { var m = document.getElementById("msg"); m.textContent = t; }, onRender: null };
   render();
 
   for (var i = 0; i < 4; i++) (function (i) {
@@ -379,7 +390,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
     msg.textContent = "Downloaded. Open the file and choose Add All: every step date goes into your calendar with a 9 am reminder.";
   });
   document.getElementById("backup").addEventListener("click", function () {
-    download("ahead-of-the-game-notes-" + ymd(today()) + ".json", JSON.stringify({ app: "ahead-of-the-game", v: 1, lead: state.lead, notes: state.notes }, null, 1), "application/json");
+    download("ahead-of-the-game-notes-" + ymd(today()) + ".json", JSON.stringify({ app: "ahead-of-the-game", v: 2, lead: state.lead, notes: state.notes, products: state.products || [] }, null, 1), "application/json");
     msg.textContent = "Backup saved. Send the file to yourself, then use Restore notes on your other device.";
   });
   var fileIn = document.getElementById("restore");
@@ -403,5 +414,6 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>
+<script src="focus.js"></script>
 </body>
 </html>
