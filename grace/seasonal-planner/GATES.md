@@ -42,3 +42,9 @@
   CHECK: NODE_PATH=$(npm root -g) node test_site.js https://ahead-of-the-game.netlify.app/
   EXPECT: SITE_OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=3aa3c913674eeceb9cb298d804faa4c6ad1bfee49f49bc714217866541f5dbad; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=02b2d49e9cbd/16 entries
+
+## 7 products + GMV (Grace msgs 1055-1056, 2026-12-05)
+- [x] G12: Live site passes the updated focus test (7/7 spots 3/2/1/1, GMV in results and KPIs, old evergreen products move to Up next, over-capacity seasonal flagged)
+  CHECK: NODE_PATH=$(npm root -g) node test_focus.js https://ahead-of-the-game.netlify.app/
+  EXPECT: FOCUS_OK products=8
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0dfce8587f1042fa52752c99da66ba1449e01296354eeab46488a43019eeb72e; exit=0; EXPECT=matched; output-sha256=be8da2f54010b275e8da1b0ce5579e79219905406ab7fcf9a27605f5da975193; output-bytes=20; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=1b4246406d4e/16 entries
