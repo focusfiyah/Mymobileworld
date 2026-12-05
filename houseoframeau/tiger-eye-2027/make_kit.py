@@ -8,7 +8,7 @@ HEAD = ("Vertical 9:16 talking video, 8 seconds. Image 1 is the man's reference 
 NECK = ("He wears the necklace in image 2 and it MUST match image 2 bead for bead and colour for colour: a long strand of glossy round black beads "
         "with round brown-and-gold tiger eye beads spaced along it, and one chunky, rounded, irregular tiger eye nugget pendant, honey-gold with dark "
         "brown bands, hanging from a small silver loop at the middle of his chest. One necklace only: no rope chain, no metal chain, no cut or "
-        "teardrop-shaped stone, no other jewelry. ")
+        "teardrop-shaped stone, no other jewelry. There is only ONE pendant in the whole video: when he holds it, it is that same pendant lifted from his chest on its bead strand, the strand rises with it, and nothing else hangs on his chest. ")
 ROOM = {"A": ("Image 3 is the room: the whole background is that room only, a bright living room with white built-in shelves, a tall white "
               "window and a cream sofa with a teal pillow, softly out of focus behind him. He wears a plain cream knit crew-neck sweater; "
               "the necklace hangs over it. "),
@@ -17,7 +17,7 @@ ROOM = {"A": ("Image 3 is the room: the whole background is that room only, a br
               "open over a plain black crew-neck t-shirt; the necklace hangs over the t-shirt. ")}
 VOICE = "He says, in a warm, clear American male voice at a quick, upbeat pace with no pauses between sentences, exactly: \"{}\" "
 TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. Hands enter from the "
-        "frame edge with whole wrists visible; one steady grip on the necklace, it never flips or changes. {} No music, no sound effects, no "
+        "frame edge with whole wrists visible; one steady grip on the necklace, it never flips or changes. {} His face and skin tone match image 1 exactly from the first frame to the last. No stickers, icons, buttons or graphics of any kind. No music, no sound effects, no "
         "captions, no on-screen text, no brand names or logos anywhere, no other people.")
 SHOTS = [
  ("A1","A","Low angle: the camera sits below his chest line looking slightly up, medium shot from the waist up, seated on the sofa edge. As he starts talking he lifts the bead strand forward toward the lens with both hands, one hand on each side, the pendant hanging between them, then lets it settle back on his chest.",
@@ -50,4 +50,5 @@ for sid, v, shot, line, extra in SHOTS:
     txt.append(f"===== {sid} (images: 1 ref_sheet_v3.jpg, 2 necklace_ref.jpg, 3 room_{v}.jpg) =====\n{p}\n")
 json.dump(kit, open("kit/kit.json", "w"), indent=1)
 open("kit/PROMPTS.txt", "w").write("\n".join(txt))
+open("kit/in/PROMPTS_REMAKE.txt","w").write("\n".join(t for t in txt if t.split()[1] in ("A3","A5","B2","B4")))
 print(len(kit), "prompts;", max(len(k["line"].split()) for k in kit), "max words in a line")
