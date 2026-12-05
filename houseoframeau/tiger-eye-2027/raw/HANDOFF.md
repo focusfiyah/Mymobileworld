@@ -67,5 +67,19 @@ The no-lift approach worked: no second pendant in any of the 3.
 
 Messaging the cloud session directly: I tried send_message to session_01Y1Pt3tRfxr7nzpq7K8Uzeg earlier in this job. It was refused ("needs proof of a trusted device"), so Ralph needs to type "laptop done" in the cloud session.
 
+## Round 4 (A1 + A3, no lift, skin tone)
+Ralph typed "ok 20" in the laptop session. Only A1 and A3 were remade, from PROMPTS_REMAKE4.txt pasted as-is (lengths 2584 / 2547 matched). Same settings and ingredient order (sheet, necklace, room_A). Each was confirmed in Flow as the round-4 text before download.
+
+Credits: before 62, after 42. Spent 20 (2 x 10). No failures, no extra clips.
+
+| Clip | File | One pendant? | On chest? | Face as dark as the sheet? | Line complete? |
+|---|---|---|---|---|---|
+| A1 | A1_v4.mp4 | Yes | Yes (hand gestures toward it and goes back to his knee) | Yes, deep brown and close to the sheet | Yes (last 0.5 s at -45.7 dB) |
+| A3 | A3_v4.mp4 | Yes | Yes (fingertips touch it where it hangs) | Yes, deep brown and close to the sheet (fixes A3_v3's lighter face) | Yes (-42.3 dB) |
+
+Both look usable from the frames I checked. I didn't listen to the audio.
+
+Messaging the cloud session: the send_message tool is no longer available in this laptop session, so Ralph needs to type "laptop done" in the cloud session.
+
 ## Note on downloads
 Flow's 1080p download fails with "Failed to download media" if it is clicked before the upscale finishes. Clicking again after the upscale is done works. The first click on each clip started the upscale.
