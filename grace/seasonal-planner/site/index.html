@@ -48,6 +48,10 @@ html, body { background: var(--bg); color: var(--ink); margin: 0; }
 [hidden] { display: none !important; }
 .movebox { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; }
 .movebox p { margin: 0; }
+.movebox .pmsg:empty { display: none; }
+.movebox .pmsg { font-weight: 600; }
+.movebox .pmsg.bad { color: #E8382C; }
+.movebox .pmsg.good { color: #2E8B57; }
 .movebox textarea { font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); color: var(--ink); width: 100%; }
 body { font-family: var(--font-body); font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
@@ -150,10 +154,17 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
       <span class="sync" id="sync">Notes save on this device</span>
     </div>
     <div class="movebox" id="where" hidden></div>
+    <div class="movebox" id="copyPanel" hidden>
+      <label for="codeOut"><b>Your data code</b></label>
+      <p id="copyNote">Copied. If Paste doesn't work in the app, long press this box, tap Select All, then Copy.</p>
+      <textarea id="codeOut" rows="3" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="toolbar"><button id="copyAgain">Copy again</button><button id="copyClose">Close</button></div>
+    </div>
     <div class="movebox" id="pastePanel" hidden>
-      <label for="pasteIn"><b>Paste the data you copied</b></label>
+      <label for="pasteIn"><b>Paste the data code you copied</b></label>
       <textarea id="pasteIn" rows="3" placeholder="Long press here and tap Paste" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-      <div class="toolbar"><button class="primary" id="pasteGo">Load my data</button><button id="pasteCancel">Cancel</button></div>
+      <div class="toolbar"><button id="pasteClip">Paste from clipboard</button><button class="primary" id="pasteGo">Load my data</button><button id="pasteCancel">Cancel</button></div>
+      <p class="pmsg" id="pasteMsg" role="status"></p>
     </div>
     <div class="msg" id="msg" role="status"></div>
     <nav class="filters nav" id="nav" aria-label="Sections"><button type="button" data-v="countdown" aria-pressed="true">Holiday countdown</button><button type="button" data-v="focus" aria-pressed="false">7-Product Focus</button></nav>
@@ -425,45 +436,66 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
   });
 
   // ---- move data between the Home Screen app and a browser (each keeps its own storage) ----
+  // Plain base64 of the JSON (no compression: works in every iPhone browser). Old "AHEADz:" codes still load where the phone can unzip them.
   function b64(bytes) { var s = ""; for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
-  function unb64(t) { var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
-  function exportCode() {
-    var raw = new TextEncoder().encode(JSON.stringify({ app: "ahead-of-the-game", v: 2, lead: state.lead, notes: state.notes, products: state.products || [] }));
-    if (window.CompressionStream) {
-      return new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()
-        .then(function (buf) { return "AHEADz:" + b64(new Uint8Array(buf)); });
-    }
-    return Promise.resolve("AHEAD:" + b64(raw));
+  function unb64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function exportCode() { return "AHEAD:" + b64(new TextEncoder().encode(JSON.stringify({ app: "ahead-of-the-game", v: 2, lead: state.lead, notes: state.notes, products: state.products || [] }))) + "~END"; }
+  function importCode(text) {
+    var t = String(text || ""), at = t.indexOf("AHEAD");
+    if (at < 0) return Promise.reject(new Error("nocode"));
+    t = t.slice(at); var end = t.indexOf("~END");
+    var body = end >= 0 ? t.slice(0, end) : t.replace(/^(AHEADz?:[A-Za-z0-9+\/=_\-\s]*).*$/s, "$1");
+    var m = body.replace(/\s+/g, "").match(/^AHEAD(z?):([A-Za-z0-9+\/=_-]+)$/);
+    if (!m) return Promise.reject(new Error("nocode"));
+    if (end < 0 && !m[1]) return Promise.reject(new Error("cut"));
+    var bytes; try { bytes = unb64(m[2]); } catch (e) { return Promise.reject(new Error("cut")); }
+    var p;
+    if (m[1]) {
+      if (!window.DecompressionStream) return Promise.reject(new Error("old"));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+    } else p = Promise.resolve(bytes);
+    return p.then(function (b) { var d; try { d = JSON.parse(new TextDecoder().decode(b)); } catch (e) { throw new Error("cut"); } if (!d || d.app !== "ahead-of-the-game") throw new Error("nocode"); return d; });
   }
-  function importCode(code) {
-    code = String(code || "").replace(/\s+/g, "");
-    var m = code.match(/^AHEAD(z?):(.+)$/); if (!m) return Promise.reject(new Error("bad"));
-    var bytes = unb64(m[2]);
-    var p = m[1] ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function (b) { return new Uint8Array(b); }) : Promise.resolve(bytes);
-    return p.then(function (b) { var d = JSON.parse(new TextDecoder().decode(b)); if (!d || d.app !== "ahead-of-the-game") throw new Error("bad"); return d; });
+  var copyPanel = document.getElementById("copyPanel"), codeOut = document.getElementById("codeOut"), copyNote = document.getElementById("copyNote");
+  var pastePanel = document.getElementById("pastePanel"), pasteIn = document.getElementById("pasteIn"), pasteMsg = document.getElementById("pasteMsg");
+  function pm(t, cls) { pasteMsg.textContent = t; pasteMsg.className = "pmsg " + (cls || ""); }
+  function tryCopy(code) {
+    function manual() { codeOut.focus(); codeOut.select(); try { codeOut.setSelectionRange(0, code.length); } catch (e) {} var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} return ok; }
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(code).then(function () { return true; }, function () { return manual(); });
+    return Promise.resolve(manual());
   }
-  var copyBtn = document.getElementById("copyData");
-  copyBtn.addEventListener("click", function () {
-    var pending = exportCode();
-    function fallback(code) {
-      var ta = document.getElementById("pasteIn"); document.getElementById("pastePanel").hidden = false; ta.value = code; ta.focus(); ta.select();
-      msg.textContent = "Your data is selected below. Tap Copy, then open the other app and tap Paste my data.";
-    }
-    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
-      // Safari needs the clipboard write to start inside the tap, with the text still being made
-      navigator.clipboard.write([new ClipboardItem({ "text/plain": pending.then(function (c) { return new Blob([c], { type: "text/plain" }); }) })])
-        .then(function () { msg.textContent = "Copied. Now open the app where you want your work, tap Paste my data, paste, and tap Load my data."; }, function () { pending.then(fallback); });
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      pending.then(function (c) { return navigator.clipboard.writeText(c).then(function () { msg.textContent = "Copied. Now open the app where you want your work, tap Paste my data, paste, and tap Load my data."; }); }).catch(function () { pending.then(fallback); });
-    } else pending.then(fallback);
+  function showCode() {
+    var code = exportCode(); codeOut.value = code; copyPanel.hidden = false; pastePanel.hidden = true;
+    tryCopy(code).then(function (ok) {
+      copyNote.textContent = ok ? "Copied. Now open the other app and tap Paste my data. If it says there's no code, come back, long press this box, tap Select All, then Copy."
+                                : "Long press this box, tap Select All, then Copy. Then open the other app and tap Paste my data.";
+      msg.textContent = "";
+    });
+  }
+  document.getElementById("copyData").addEventListener("click", showCode);
+  document.getElementById("copyAgain").addEventListener("click", showCode);
+  document.getElementById("copyClose").addEventListener("click", function () { copyPanel.hidden = true; });
+  document.getElementById("pasteBtn").addEventListener("click", function () { pastePanel.hidden = false; copyPanel.hidden = true; pasteIn.value = ""; pm(""); pasteIn.focus(); });
+  document.getElementById("pasteCancel").addEventListener("click", function () { pastePanel.hidden = true; });
+  document.getElementById("pasteClip").addEventListener("click", function () {
+    if (!(navigator.clipboard && navigator.clipboard.readText)) { pm("This phone can't paste with a button here. Long press the box and tap Paste.", "bad"); return; }
+    navigator.clipboard.readText().then(function (t) { pasteIn.value = t; pm(/AHEAD/.test(t) ? "Pasted. Now tap Load my data." : "What you copied isn't the data code. Go back and tap Copy my data first.", /AHEAD/.test(t) ? "" : "bad"); },
+      function () { pm("Long press the box and tap Paste instead.", "bad"); });
   });
-  document.getElementById("pasteBtn").addEventListener("click", function () { var pp = document.getElementById("pastePanel"); pp.hidden = false; document.getElementById("pasteIn").value = ""; document.getElementById("pasteIn").focus(); });
-  document.getElementById("pasteCancel").addEventListener("click", function () { document.getElementById("pastePanel").hidden = true; });
   document.getElementById("pasteGo").addEventListener("click", function () {
-    importCode(document.getElementById("pasteIn").value).then(function (d) {
-      merge(d); queueSave(); render(); document.getElementById("pastePanel").hidden = true;
-      msg.textContent = "Done. Your work is loaded here (" + (d.products || []).length + " products).";
-    }).catch(function () { msg.textContent = "That isn't Ahead of the Game data. Go back, tap Copy my data, then paste again."; });
+    if (!pasteIn.value.trim()) { pm("The box is empty. Long press it and tap Paste first.", "bad"); return; }
+    pm("Loading…");
+    importCode(pasteIn.value).then(function (d) {
+      merge(d); queueSave(); render();
+      var n = (d.products || []).length, k = Object.keys(d.notes || {}).length;
+      pm("Done. Loaded " + n + " product" + (n === 1 ? "" : "s") + " and " + k + " holiday note" + (k === 1 ? "" : "s") + ". Your work is saved here now.", "good");
+      msg.textContent = "Your work is loaded and saved here.";
+    }).catch(function (e) {
+      var w = e && e.message;
+      pm(w === "old" ? "That code is from an older version. Go back to the other place, tap Copy my data again, then paste the new code here."
+        : w === "cut" ? "Only part of the code got pasted. Go back, tap Copy my data, then long press the code box, Select All, Copy, and paste again."
+        : "That isn't the data code. Go back, tap Copy my data, then paste here.", "bad");
+    });
   });
   (function () {
     var w = document.getElementById("where"), has = !!(saved && ((saved.products && saved.products.length) || (saved.notes && Object.keys(saved.notes).length)));

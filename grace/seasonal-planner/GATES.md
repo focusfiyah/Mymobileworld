@@ -60,3 +60,9 @@
   EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=029100ec71ad48c1056f63ae97c5626bdc5ebee464ed561630e82e13e8e15ed3; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=b7725a035d97/16 entries
 - [x] G15: (manual) Real iPhone Home Screen app not tested here (no iPhone or Safari engine in the cloud; Chromium iPhone emulation only)
   EVIDENCE: 2026-12-05 said so to Ralph; Grace asked to try the steps.
+
+## Load my data fix (Grace msg 1068, 2026-12-05)
+- [x] G16: Live move test passes with the harder cases (no clipboard permission on the copy side, code shown to copy by hand, empty/bad/cut pastes give a message under the button, messy paste with extra words loads, Paste from clipboard fills the box, old compressed code still loads, kept after reload)
+  CHECK: NODE_PATH=$(npm root -g) node test_move.js https://ahead-of-the-game.netlify.app/
+  EXPECT: MOVE_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ccffe0f3a1b1c6fdcf4a59def50110ddab1d9e5a7f3ede75ca0cff48d9bb5f83; exit=0; EXPECT=matched; output-sha256=23492b564e964a0e5fd99a5d92b5822b5b155e65378d5f3bd2753ec0e25a23e5; output-bytes=21; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=25734b569ab8/16 entries
