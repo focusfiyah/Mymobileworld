@@ -48,3 +48,15 @@
   CHECK: NODE_PATH=$(npm root -g) node test_focus.js https://ahead-of-the-game.netlify.app/
   EXPECT: FOCUS_OK products=8
   EVIDENCE: automatic-evidence=v1; definition-sha256=0dfce8587f1042fa52752c99da66ba1449e01296354eeab46488a43019eeb72e; exit=0; EXPECT=matched; output-sha256=be8da2f54010b275e8da1b0ce5579e79219905406ab7fcf9a27605f5da975193; output-bytes=20; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=1b4246406d4e/16 entries
+
+## Home Screen app saving (Grace msgs 1061-1062, 2026-12-05)
+- [x] G13: On iPhone-size screens, work typed in one copy (Telegram/Safari page) moves into a separate empty copy (Home Screen app) with Copy/Paste my data, stays after reload, bad paste is refused without wiping data, save line shows the time
+  CHECK: NODE_PATH=$(npm root -g) node test_move.js https://ahead-of-the-game.netlify.app/
+  EXPECT: MOVE_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ccffe0f3a1b1c6fdcf4a59def50110ddab1d9e5a7f3ede75ca0cff48d9bb5f83; exit=0; EXPECT=matched; output-sha256=67d5afc17186fc2332a7f64030c345192ca0c24f1f162caa42b988e23dd593d3; output-bytes=21; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=b7725a035d97/16 entries
+- [x] G14: Countdown test still passes live
+  CHECK: NODE_PATH=$(npm root -g) node test_site.js https://ahead-of-the-game.netlify.app/
+  EXPECT: SITE_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=90c275a55e61ee7502b74be4ac73bc217c1037c6ce80e275ae3b90832d490697; exit=0; EXPECT=matched; output-sha256=029100ec71ad48c1056f63ae97c5626bdc5ebee464ed561630e82e13e8e15ed3; output-bytes=52; shell=/bin/sh; cwd=/home/user/Mymobileworld/grace/seasonal-planner; path=b7725a035d97/16 entries
+- [x] G15: (manual) Real iPhone Home Screen app not tested here (no iPhone or Safari engine in the cloud; Chromium iPhone emulation only)
+  EVIDENCE: 2026-12-05 said so to Ralph; Grace asked to try the steps.
