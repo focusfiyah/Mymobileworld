@@ -52,5 +52,20 @@ Credits: before 142, after 92. Spent 50 (5 x 10). No failures, no further remake
 
 The one-pendant wording did not stop Veo 3.1 Lite from inventing a second pendant whenever the shot asks him to hold or lift it (3 of 3). A different approach (for example, no lifting in the shot) is probably needed. That is Ralph's call; I made nothing further.
 
+## Round 3 (no lift)
+Ralph typed "Ok 30" in the laptop session. Only A3, B2 and B4 were remade, from PROMPTS_REMAKE3.txt pasted as-is (lengths 2433 / 2446 / 2508 matched). Same settings and ingredient order. Each was confirmed in Flow as the round-3 text before download.
+
+Credits: before 92, after 62. Spent 30 (3 x 10). No failures, no extra clips.
+
+| Clip | File | One pendant? | On chest? | Face OK? | Line complete? |
+|---|---|---|---|---|---|
+| A3 | A3_v3.mp4 | Yes | Yes (two fingertips on it, then hand drops) | **Doubtful**: lighter skin and a narrower face than the reference sheet, like the original A3. Framing is also wider than asked (the whole face is visible, not mouth at the top edge). | Probably (last 0.5 s at -38 dB) |
+| B2 | B2_v3.mp4 | Yes | Yes (taps it, hand lowers) | Yes | Yes (-57 dB, ends in silence) |
+| B4 | B4_v3.mp4 | Yes | Yes (finger traces the beads to the pendant and rests there) | Yes | **Maybe not**: last 0.5 s at -27 dB, the same as B4/B4_v2. The long line may run to the cut, so check by ear. |
+
+The no-lift approach worked: no second pendant in any of the 3.
+
+Messaging the cloud session directly: I tried send_message to session_01Y1Pt3tRfxr7nzpq7K8Uzeg earlier in this job. It was refused ("needs proof of a trusted device"), so Ralph needs to type "laptop done" in the cloud session.
+
 ## Note on downloads
 Flow's 1080p download fails with "Failed to download media" if it is clicked before the upscale finishes. Clicking again after the upscale is done works. The first click on each clip started the upscale.

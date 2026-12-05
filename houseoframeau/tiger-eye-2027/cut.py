@@ -7,10 +7,13 @@ V = sys.argv[1]; R = pathlib.Path(".")
 SHOTS = {"A": ["A1", "A2", "A3", "A4", "A5"], "B": ["B1", "B2", "B3", "B4", "B5", "B6"]}[V]
 if len(sys.argv) > 2: SHOTS = sys.argv[2].split(",")
 HOOK = {"A": ("your 2027 abundance era", "starts here", "sparkles.png"), "B": ("the gift that says", "“this is your year”", "gift.png")}[V]
-CROP = {"B6": "crop=1080:1700:0:0,scale=1080:1920:flags=lanczos,setsar=1"}   # cart sticker at the bottom (1.13x, under 1.2x)
+CROP = {}   # B6 crop dropped 2026-12-05: B6_v2 has no cart sticker
 TRANS = "/home/user/Mymobileworld/.claude/skills/transcribe/scripts/transcribe.py"
 def run(*a): subprocess.run(a, check=True)
-def src(s): v2 = R / "raw" / f"{s}_v2.mp4"; return v2 if v2.exists() else R / "raw" / f"{s}.mp4"
+def src(s):
+    for v in ("_v3", "_v2", ""):
+        p = R / "raw" / f"{s}{v}.mp4"
+        if p.exists(): return p
 def words(s):
     o = R / "work" / f"w_{s}"
     if not (o / "transcript_words.json").exists():
