@@ -46,6 +46,9 @@
 html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; }
 html, body { background: var(--bg); color: var(--ink); margin: 0; }
 [hidden] { display: none !important; }
+.movebox { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; }
+.movebox p { margin: 0; }
+.movebox textarea { font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); color: var(--ink); width: 100%; }
 body { font-family: var(--font-body); font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
 .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 24px; }
@@ -142,7 +145,15 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
       <button id="backup">Back up my notes</button>
       <button id="restoreBtn">Restore notes</button>
       <input type="file" id="restore" accept=".json,application/json" hidden>
+      <button id="copyData">Copy my data</button>
+      <button id="pasteBtn">Paste my data</button>
       <span class="sync" id="sync">Notes save on this device</span>
+    </div>
+    <div class="movebox" id="where" hidden></div>
+    <div class="movebox" id="pastePanel" hidden>
+      <label for="pasteIn"><b>Paste the data you copied</b></label>
+      <textarea id="pasteIn" rows="3" placeholder="Long press here and tap Paste" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="toolbar"><button class="primary" id="pasteGo">Load my data</button><button id="pasteCancel">Cancel</button></div>
     </div>
     <div class="msg" id="msg" role="status"></div>
     <nav class="filters nav" id="nav" aria-label="Sections"><button type="button" data-v="countdown" aria-pressed="true">Holiday countdown</button><button type="button" data-v="focus" aria-pressed="false">7-Product Focus</button></nav>
@@ -189,7 +200,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
       <p><b>Android:</b> open it in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
       <p><b>Computer:</b> in Chrome or Edge, click <b>Install the app</b> above, or the install icon at the right end of the address bar. On a Mac with Safari, use File, then <b>Add to Dock</b>.</p>
       <p>Once it's installed, it works without internet.</p>
-      <p class="note">Your notes and products stay on the device you type them on. To move them to another phone or computer, tap <b>Back up my notes</b>, send yourself the file, then tap <b>Restore notes</b> on the other device. Dates marked "about" are seasons; check TikTok Seller Center for each year's sale dates.</p>
+      <p class="note">Your notes and products stay where you type them. On iPhone the Home Screen app, Safari and Telegram each keep their own copy, so pick one place to work in. To move your work, tap <b>Copy my data</b>, then <b>Paste my data</b> in the other place. <b>Back up my notes</b> saves a file as an extra copy. Dates marked "about" are seasons; check TikTok Seller Center for each year's sale dates.</p>
     </div>
   </section>
 </div>
@@ -333,7 +344,13 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
   // ---- saving: this device ----
   function local(get) { try { if (get) return JSON.parse(localStorage.getItem("ahead-state") || "null"); localStorage.setItem("ahead-state", JSON.stringify(state)); } catch (e) { return null; } }
   function setSync(t) { document.getElementById("sync").textContent = t; }
-  function queueSave() { local(false); }
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  function queueSave() {
+    local(false);
+    var ok = false; try { ok = localStorage.getItem("ahead-state") === JSON.stringify(state); } catch (e) {}
+    var t = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    setSync(ok ? "Saved on this " + (standalone ? "app" : "browser") + " at " + t : "Could not save here. Tap Copy my data to keep a copy.");
+  }
   function merge(data) {
     if (!data) return;
     if (Array.isArray(data.lead) && data.lead.length === 4) state.lead = data.lead.slice();
@@ -342,6 +359,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
   }
 
   var saved = local(true); if (saved) merge(saved);
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   window.AHEAD = { state: state, save: queueSave, upcoming: upcoming, fmt: fmt, today: today, addDays: addDays, diff: diff,
     say: function (t) { var m = document.getElementById("msg"); m.textContent = t; }, onRender: null };
   render();
@@ -405,6 +423,56 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
     };
     r.readAsText(f);
   });
+
+  // ---- move data between the Home Screen app and a browser (each keeps its own storage) ----
+  function b64(bytes) { var s = ""; for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+  function unb64(t) { var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function exportCode() {
+    var raw = new TextEncoder().encode(JSON.stringify({ app: "ahead-of-the-game", v: 2, lead: state.lead, notes: state.notes, products: state.products || [] }));
+    if (window.CompressionStream) {
+      return new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()
+        .then(function (buf) { return "AHEADz:" + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve("AHEAD:" + b64(raw));
+  }
+  function importCode(code) {
+    code = String(code || "").replace(/\s+/g, "");
+    var m = code.match(/^AHEAD(z?):(.+)$/); if (!m) return Promise.reject(new Error("bad"));
+    var bytes = unb64(m[2]);
+    var p = m[1] ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function (b) { return new Uint8Array(b); }) : Promise.resolve(bytes);
+    return p.then(function (b) { var d = JSON.parse(new TextDecoder().decode(b)); if (!d || d.app !== "ahead-of-the-game") throw new Error("bad"); return d; });
+  }
+  var copyBtn = document.getElementById("copyData");
+  copyBtn.addEventListener("click", function () {
+    var pending = exportCode();
+    function fallback(code) {
+      var ta = document.getElementById("pasteIn"); document.getElementById("pastePanel").hidden = false; ta.value = code; ta.focus(); ta.select();
+      msg.textContent = "Your data is selected below. Tap Copy, then open the other app and tap Paste my data.";
+    }
+    if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+      // Safari needs the clipboard write to start inside the tap, with the text still being made
+      navigator.clipboard.write([new ClipboardItem({ "text/plain": pending.then(function (c) { return new Blob([c], { type: "text/plain" }); }) })])
+        .then(function () { msg.textContent = "Copied. Now open the app where you want your work, tap Paste my data, paste, and tap Load my data."; }, function () { pending.then(fallback); });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      pending.then(function (c) { return navigator.clipboard.writeText(c).then(function () { msg.textContent = "Copied. Now open the app where you want your work, tap Paste my data, paste, and tap Load my data."; }); }).catch(function () { pending.then(fallback); });
+    } else pending.then(fallback);
+  });
+  document.getElementById("pasteBtn").addEventListener("click", function () { var pp = document.getElementById("pastePanel"); pp.hidden = false; document.getElementById("pasteIn").value = ""; document.getElementById("pasteIn").focus(); });
+  document.getElementById("pasteCancel").addEventListener("click", function () { document.getElementById("pastePanel").hidden = true; });
+  document.getElementById("pasteGo").addEventListener("click", function () {
+    importCode(document.getElementById("pasteIn").value).then(function (d) {
+      merge(d); queueSave(); render(); document.getElementById("pastePanel").hidden = true;
+      msg.textContent = "Done. Your work is loaded here (" + (d.products || []).length + " products).";
+    }).catch(function () { msg.textContent = "That isn't Ahead of the Game data. Go back, tap Copy my data, then paste again."; });
+  });
+  (function () {
+    var w = document.getElementById("where"), has = !!(saved && ((saved.products && saved.products.length) || (saved.notes && Object.keys(saved.notes).length)));
+    var p = document.createElement("p");
+    p.textContent = standalone
+      ? (has ? "You're in the Home Screen app. Your work saves here, on this phone." : "You're in the Home Screen app, and it keeps its own notes. Typed your work in the Telegram or Safari link before? Open that link, tap Copy my data, then come back here and tap Paste my data.")
+      : "Saved this to your Home Screen? The Home Screen app keeps its own notes, separate from this page. Pick one place to work in. To move your work, tap Copy my data here, open the app, and tap Paste my data.";
+    w.appendChild(p); w.hidden = false;
+  })();
 
   // ---- install as an app (Chrome, Edge, Android) + offline ----
   var deferred = null, inst = document.getElementById("install");

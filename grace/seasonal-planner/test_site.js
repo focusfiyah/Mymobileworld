@@ -10,7 +10,7 @@ const {chromium} = require("playwright"); const fs = require("fs");
   const man = await (await p.request.get(o.man)).json(); if (man.name !== "Ahead of the Game" || man.icons.length < 2) fails.push("manifest");
   for (const ic of man.icons) { const r = await p.request.get(new URL(ic.src, o.man).href); if (r.status() !== 200) fails.push("icon " + ic.src); }
   // note persists after reload
-  await p.locator("details summary").first().click(); await p.locator("textarea").first().fill("Heart necklace test");
+  await p.locator("details summary").first().click(); await p.locator("#list textarea").first().fill("Heart necklace test");
   await p.locator(".checks input").first().check(); await p.reload({waitUntil: "networkidle"});
   const kept = await p.evaluate(() => JSON.parse(localStorage.getItem("ahead-state")||"{}"));
   if (!JSON.stringify(kept).includes("Heart necklace test")) fails.push("note not saved");
