@@ -62,4 +62,14 @@ for sid, v, shot, line, extra in SHOTS:
         p = HEAD + NECK3 + ROOM[v] + "Shot: " + R3[sid] + " " + VOICE.format(line.replace("2027","twenty twenty-seven")) + ACCENT + " " + TAIL.format(extra).replace("one steady grip on the necklace, it never flips", "the necklace never flips")
         t3.append(f"===== {sid} (save as {sid}_v3.mp4; images: 1 ref_sheet_v3.jpg, 2 necklace_ref.jpg, 3 room_{v}.jpg) =====\n{p}\n")
 open("kit/in/PROMPTS_REMAKE3.txt","w").write("\n".join(t3))
+# Round 4 (2026-12-05, Ralph tapped "Remake A1 + A3"): A1 lifted a second strand from his lap; A3's close-up gave a lighter, narrower face twice.
+SKIN = "His skin is the same deep brown as image 1 on his face and hands, never lighter. "
+R4 = {"A1": "Low angle: the camera sits below his chest line looking slightly up, medium shot from the waist up, seated on the sofa edge, his hands resting on his knees. As he starts talking he leans a little toward the lens and taps the pendant twice with his right index finger where it rests on his chest, then puts the hand back on his knee.",
+      "A3": "Eye level, medium shot from the waist up, the same distance as a normal seated conversation, his whole face and chest in frame. He presses two fingertips of his right hand gently on the front of the pendant where it rests on his chest, keeps them there while he talks, then lowers the hand to his knee."}
+t4 = []
+for sid, v, shot, line, extra in SHOTS:
+    if sid in R4:
+        p = HEAD + SKIN + NECK3 + ROOM[v] + "Shot: " + R4[sid] + " " + VOICE.format(line.replace("2027","twenty twenty-seven")) + ACCENT + " " + TAIL.format(extra).replace("one steady grip on the necklace, it never flips", "the necklace never flips")
+        t4.append(f"===== {sid} (save as {sid}_v4.mp4; images: 1 ref_sheet_v3.jpg, 2 necklace_ref.jpg, 3 room_{v}.jpg) =====\n{p}\n")
+open("kit/in/PROMPTS_REMAKE4.txt","w").write("\n".join(t4))
 print(len(kit), "prompts;", max(len(k["line"].split()) for k in kit), "max words in a line")
