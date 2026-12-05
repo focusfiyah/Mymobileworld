@@ -69,3 +69,4 @@ Ralph creates the client's Cloudflare and Netlify accounts himself in the client
 - Backup deploys: 2026-12-01 #9 ahead-of-the-game (10-Product Focus feature: focus.js/focus.css, sw cache ahead-v2). Backup total: 9 deploys (135 of 300 credits).
 - Backup deploys: 2026-12-05 #10 ahead-of-the-game (7-Product Focus + GMV, sw cache ahead-v3). Backup total: 10 deploys (150 of 300 credits). Primary renewed 2026-12-03 but its token is not the active one; the app stays on the backup (same URL Grace uses).
 - Backup deploys: 2026-12-05 #11 ahead-of-the-game (Copy/Paste my data between Home Screen app and browser, save time line, storage.persist, sw ahead-v4). Backup total: 11 deploys (165 of 300 credits).
+- Backup deploys: 2026-12-05 #12 ahead-of-the-game (Load my data fix: visible code box, Paste from clipboard, end marker, inline messages, sw ahead-v5). Backup total: 12 deploys (180 of 300 credits).
