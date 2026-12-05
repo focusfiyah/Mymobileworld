@@ -35,5 +35,22 @@ All clips are 1080x1920 (9:16), 7.85 s long, with the clip's own AAC audio. Noth
 - **Possible cut-off lines: B3, B4, B6.** Audio in the last 0.5 s is still loud (-31, -27, -32 dB; the others are -37 to -56 dB), so speech may run into the cut. These are the three longest lines. I did not listen to the audio, so check by ear.
 - All others (A1, A2, A4, B1, B2, B5): the necklace matches (black and tiger eye beads, rounded nugget pendant on a silver loop), he looks like himself, and there is no text.
 
+## Remakes (v2)
+Ralph typed "ok 50" in the laptop session: the 4 requested remakes plus B6 (cart icon). One clip each, same settings and ingredient order. Each pasted prompt was confirmed in Flow as the v2 text before download.
+- A3, A5, B2, B4: prompts from PROMPTS_REMAKE.txt, pasted as-is.
+- B6: there was no remake prompt, so I used the original B6 prompt plus the two sentences the cloud remakes added ("His face and skin tone match image 1 exactly from the first frame to the last. No stickers, icons, buttons or graphics of any kind."). I did not add the one-pendant sentence because B6 has no pendant lift. The exact text is in Documents\AZ sessions\tiger-eye\prompts_v2\B6.txt.
+
+Credits: before 142, after 92. Spent 50 (5 x 10). No failures, no further remakes.
+
+| Clip | File | Result (one look: 5 frames + end frame; last 0.5 s audio level) |
+|---|---|---|
+| A3 | A3_v2.mp4 | Face now matches (fixed). **Still two pendants**: he holds one up while another hangs on his chest. Tail -47.5 dB (line ends in time). |
+| A5 | A5_v2.mp4 | Room is room_A, face matches, **no sticker** (fixed). **New problem:** at the end he holds up a second bead strand with its own pendant next to the one on his chest, instead of pointing down. Tail -28.8 dB, so the line may run to the cut. |
+| B2 | B2_v2.mp4 | **Still two pendants**: he lifts a pendant on a short strand while one stays on his chest. Tail -48.6 dB. |
+| B4 | B4_v2.mp4 | **Still two pendants**: one in his fingers and one on his chest. Tail -26.7 dB, so the line may run to the cut. |
+| B6 | B6_v2.mp4 | **Clean**: no cart icon or graphics, face and necklace correct, one pendant. At the end he points at the pendant rather than at the bottom of the frame. Tail -39.6 dB. |
+
+The one-pendant wording did not stop Veo 3.1 Lite from inventing a second pendant whenever the shot asks him to hold or lift it (3 of 3). A different approach (for example, no lifting in the shot) is probably needed. That is Ralph's call; I made nothing further.
+
 ## Note on downloads
 Flow's 1080p download fails with "Failed to download media" if it is clicked before the upscale finishes. Clicking again after the upscale is done works. The first click on each clip started the upscale.
