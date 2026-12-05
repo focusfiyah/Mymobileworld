@@ -44,10 +44,12 @@ Do: <numbered steps; exact Blender settings when we know them>
 Keep: 1080x1920, 30 fps, same length and audio as the input, no text, no logos added.
 Save to: G:\My Drive\Laptop handoff\<job>\out\  (one file per input, same names + _blender)
 Then write HANDOFF.md in that out folder: what you did, every setting and script, anything that failed.
+Make ONLY the files listed here: no extra clips or remakes, even of one that looks wrong (note it in HANDOFF.md). Hard cap: <N> credits.
 Do not post anything or spend money. When done, tell Ralph: "type laptop done in the cloud session".
 ```
 
 ## Lessons
+- 2026-12-05 Tiger Eye: asked to remake A3, A5, B2 and B4, the laptop also remade B6 on its own (10 extra Flow credits). Every card now says "make ONLY the files listed" with a hard credit cap.
 - 2026-12-04: Remote Control folder "AZ sessions" not_available to cloud sessions (two sessions). Retry after a
   Claude desktop app update; if it ever attaches, the cloud session can run Blender there directly and the card
   step is skipped.

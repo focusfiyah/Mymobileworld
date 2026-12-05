@@ -51,4 +51,15 @@ for sid, v, shot, line, extra in SHOTS:
 json.dump(kit, open("kit/kit.json", "w"), indent=1)
 open("kit/PROMPTS.txt", "w").write("\n".join(txt))
 open("kit/in/PROMPTS_REMAKE.txt","w").write("\n".join(t for t in txt if t.split()[1] in ("A3","A5","B2","B4")))
+# Round 3 (2026-12-05): Veo drew a second pendant in 6 of 6 lift shots, so the pendant never leaves his chest.
+NECK3 = NECK.split(" There is only ONE pendant")[0] + " The pendant rests on the middle of his chest for the whole video and never leaves it; his hand only touches it there. "
+R3 = {"A3": "Close-up at chest height: the frame shows his chest and the lower half of his face, mouth at the top edge. He presses two fingertips of his right hand gently on the front of the pendant where it rests on his chest, keeps them there while he talks, then lowers the hand.",
+      "B2": "Selfie: he holds the phone himself at arm's length, tight shot from mid-chest up, slight handheld sway. While he talks he taps the pendant twice with his free index finger where it rests on his chest, then lowers the hand.",
+      "B4": "Selfie, closer: he holds the phone himself, tight shot of his chest with his chin at the top edge. His free index finger traces slowly down the bead strand from his collarbone to the pendant and rests on the pendant where it hangs on his chest."}
+t3 = []
+for sid, v, shot, line, extra in SHOTS:
+    if sid in R3:
+        p = HEAD + NECK3 + ROOM[v] + "Shot: " + R3[sid] + " " + VOICE.format(line.replace("2027","twenty twenty-seven")) + ACCENT + " " + TAIL.format(extra).replace("one steady grip on the necklace, it never flips", "the necklace never flips")
+        t3.append(f"===== {sid} (save as {sid}_v3.mp4; images: 1 ref_sheet_v3.jpg, 2 necklace_ref.jpg, 3 room_{v}.jpg) =====\n{p}\n")
+open("kit/in/PROMPTS_REMAKE3.txt","w").write("\n".join(t3))
 print(len(kit), "prompts;", max(len(k["line"].split()) for k in kit), "max words in a line")
