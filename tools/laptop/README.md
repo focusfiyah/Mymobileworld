@@ -25,7 +25,7 @@ Drive folder id: 1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV
    gives Ralph a **LAPTOP CARD** (template below), on the review page and in the chat.
 2. On the laptop Ralph opens a local session in the "AZ sessions" folder and pastes the card. It does the work and
    saves the results + HANDOFF.md in `Laptop handoff/<job>/out`.
-3. On the phone, in the same cloud session, Ralph types **"laptop done"**.
+3. When it finishes, the laptop session sends the cloud session `send_message` "laptop done: <one-line result>" itself (cloud session ID in the card). Ralph tapped Always allow for send_message once on the laptop. Only if that fails does he type **"laptop done"** in the cloud session (Ralph 2026-12-05, tapped "Yes, save it").
 4. The cloud session downloads `/out`, checks sizes, runs the usual QC, AI finish, review page, Drive and posting,
    and writes the lesson into the job's Brain note.
 
@@ -54,3 +54,4 @@ Do not post anything or spend money. When done, message the cloud session yourse
 - 2026-12-04: Remote Control folder "AZ sessions" not_available to cloud sessions (two sessions). Retry after a
   Claude desktop app update; if it ever attaches, the cloud session can run Blender there directly and the card
   step is skipped.
+- 2026-12-05 (TAAFT test): the laptop session has send_message and reported back itself; its first call waited on the laptop's permission prompt, so Ralph taps Always allow once. Two laptop sessions must not drive Chrome at the same time: hold one until the other is done.
