@@ -67,3 +67,4 @@ Ralph creates the client's Cloudflare and Netlify accounts himself in the client
 - Backup deploys: 2026-11-25 #7 ruiz-property-group-proposal-2 (we set it up for you wording). Backup total: 7 deploys (105 of 300 credits).
 - Backup deploys: 2026-11-29 #8 ahead-of-the-game.netlify.app (Grace's TikTok Shop planner app, new site, site id bc0470fe-4971-406b-880d-a5e983b16fc4, sso_login false; source Mymobileworld grace/seasonal-planner/site, rebuild with make_site.py). Backup total: 8 deploys (120 of 300 credits).
 - Backup deploys: 2026-12-01 #9 ahead-of-the-game (10-Product Focus feature: focus.js/focus.css, sw cache ahead-v2). Backup total: 9 deploys (135 of 300 credits).
+- Backup deploys: 2026-12-05 #10 ahead-of-the-game (7-Product Focus + GMV, sw cache ahead-v3). Backup total: 10 deploys (150 of 300 credits). Primary renewed 2026-12-03 but its token is not the active one; the app stays on the backup (same URL Grace uses).

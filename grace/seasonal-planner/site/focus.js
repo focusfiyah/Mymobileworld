@@ -1,5 +1,5 @@
-/* Ahead of the Game: 10-Product Focus System (Grace's idea, 2026-12-01).
-   3 proven, 2 evergreen, 3 seasonal, 1 testing, 1 trending. Lineup never resets by itself;
+/* Ahead of the Game: 7-Product Focus System (Grace's idea, 2026-12-01; 10 -> 7 on 2026-12-05, msg 1055).
+   3 proven, 2 seasonal, 1 trending, 1 new product test. GMV per video added (msg 1056). Lineup never resets by itself;
    products are replaced one at a time. Check-ins on the 1st and 15th. Data lives in the same
    saved state as the countdown (state.products), so backup/restore carries it. */
 (function () {
@@ -7,17 +7,21 @@
   var A = window.AHEAD; if (!A) return;
   var CATS = [
     { k: "proven", label: "Proven", n: 3, desc: "Already made sales or did really well" },
-    { k: "evergreen", label: "Evergreen", n: 2, desc: "Sells all year round" },
-    { k: "seasonal", label: "Seasonal", n: 3, desc: "For an upcoming holiday, season or event" },
-    { k: "testing", label: "Testing", n: 1, desc: "A new product to test every 2 weeks", biweekly: true },
-    { k: "trending", label: "Trending", n: 1, desc: "A trending or viral product to try every 2 weeks", biweekly: true }
+    { k: "seasonal", label: "Seasonal", n: 2, desc: "For an upcoming holiday, season or event" },
+    { k: "trending", label: "Trending", n: 1, desc: "A trending or viral product to try every 2 weeks", biweekly: true },
+    { k: "testing", label: "New Product Test", n: 1, desc: "A new product to test every 2 weeks", biweekly: true }
   ];
   var CAT = {}; CATS.forEach(function (c) { CAT[c.k] = c; });
+  var TOTAL = CATS.reduce(function (a, c) { return a + c.n; }, 0);
   var IDEA_TYPES = ["Hook", "Angle", "Content idea", "Script idea"];
   var REASONS = ["No sales", "Season is over", "2-week test is done", "Found a better product", "Other"];
   var ui = { addFor: null, replaceId: null, tab: "overview", ideaFilter: "All", confirmDel: null, planOpen: false };
 
-  function S() { if (!Array.isArray(A.state.products)) A.state.products = []; return A.state.products; }
+  function S() {
+    if (!Array.isArray(A.state.products)) A.state.products = [];
+    A.state.products.forEach(function (p) { if (!CAT[p.cat]) { p.oldCat = p.cat; p.cat = "proven"; if (p.status === "active") p.status = "planned"; } });
+    return A.state.products;
+  }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function iso(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
   function parse(s) { var p = String(s || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
@@ -54,9 +58,9 @@
   function momentLabel(p) { var m = momentOf(p); if (m) return m.name + " · " + A.fmt(m.date); return p.moment ? "Season is over" : ""; }
   function nextCheckin() { var t = A.today(); if (t.getDate() === 1 || t.getDate() === 15) return t; return t.getDate() < 15 ? new Date(t.getFullYear(), t.getMonth(), 15) : new Date(t.getFullYear(), t.getMonth() + 1, 1); }
   function stats(p) {
-    var t = A.today(), since14 = A.addDays(t, -14), since30 = A.addDays(t, -30), s = { videos: 0, views: 0, sales: 0, earn: 0, sales14: 0, sales30: 0 };
+    var t = A.today(), since14 = A.addDays(t, -14), since30 = A.addDays(t, -30), s = { videos: 0, views: 0, sales: 0, earn: 0, gmv: 0, sales14: 0, sales30: 0 };
     (p.perf || []).forEach(function (r) {
-      var d = parse(r.date); s.videos++; s.views += +r.views || 0; s.sales += +r.sales || 0; s.earn += +r.earn || 0;
+      var d = parse(r.date); s.videos++; s.views += +r.views || 0; s.sales += +r.sales || 0; s.earn += +r.earn || 0; s.gmv += +r.gmv || 0;
       if (d && d >= since14) s.sales14 += +r.sales || 0; if (d && d >= since30) s.sales30 += +r.sales || 0;
     });
     return s;
@@ -68,6 +72,8 @@
   // ---- alerts: what needs attention ----
   function alerts() {
     var t = A.today(), out = [];
+    CATS.forEach(function (c) { var extra = active(c.k).length - c.n; if (extra > 0) out.push({ lvl: "now", text: c.label + " now has " + c.n + " spot" + (c.n > 1 ? "s" : "") + " but " + active(c.k).length + " products. Tap Replace on " + extra + " to move " + (extra > 1 ? "them" : "it") + " to your bench.", go: "add:" + c.k }); });
+    var moved = S().filter(function (p) { return p.oldCat && p.status === "planned"; }).length; if (moved) out.push({ lvl: "soon", text: moved + " evergreen product" + (moved > 1 ? "s are" : " is") + " in Up next. Add them as Proven or bench them.", go: null });
     CATS.forEach(function (c) { var free = c.n - active(c.k).length; if (free > 0) out.push({ lvl: "soon", text: free + " empty " + c.label.toLowerCase() + " spot" + (free > 1 ? "s" : "") + ". Add a product to fill it.", go: "add:" + c.k }); });
     active().forEach(function (p) {
       var s = stats(p);
@@ -160,13 +166,13 @@
     var rotations = S().filter(function (p) { var d = parse(p.retired); return d && d.getMonth() === t.getMonth() && d.getFullYear() === t.getFullYear(); }).length;
     root.appendChild(h("section", { class: "fhead" }, [
       h("div", { class: "eyebrow", text: "Your lineup · " + t.toLocaleDateString(undefined, { month: "long", year: "numeric" }) }),
-      h("h2", { text: "10-Product Focus" }),
+      h("h2", { text: TOTAL + "-Product Focus" }),
       h("div", { class: "kpis" }, [
-        h("div", null, [h("b", { text: filled + "/10" }), h("small", { text: "spots filled" })]),
+        h("div", null, [h("b", { text: filled + "/" + TOTAL }), h("small", { text: "spots filled" })]),
         h("div", null, [h("b", { text: A.diff(ci, t) === 0 ? "Today" : A.fmt(ci) }), h("small", { text: "next check-in" })]),
         h("div", null, [h("b", { text: String(rotations) }), h("small", { text: "swaps this month" })])
       ]),
-      h("p", { class: "sub", text: "Focus on 10 products at a time. Your lineup stays put month to month; on the 1st and 15th, swap out only what isn't working." })
+      h("p", { class: "sub", text: "Focus on " + TOTAL + " products at a time. Your lineup stays put month to month; on the 1st and 15th, swap out only what isn't working." })
     ]));
     var al = alerts();
     if (al.length) root.appendChild(h("section", { class: "today" }, [
@@ -227,6 +233,7 @@
       title,
       h("div", { class: "kpis" }, [
         h("div", null, [h("b", { text: num(s.sales) }), h("small", { text: "sales" })]),
+        h("div", null, [h("b", { text: money(s.gmv) }), h("small", { text: "GMV" })]),
         h("div", null, [h("b", { text: money(s.earn) }), h("small", { text: "earned" })]),
         h("div", null, [h("b", { text: num(s.views) }), h("small", { text: "views" })]),
         h("div", null, [h("b", { text: String(s.videos) }), h("small", { text: "videos logged" })])
@@ -333,18 +340,19 @@
     var v = h("input", { type: "url", id: "rs-video", placeholder: "Video link", inputmode: "url" });
     var views = h("input", { type: "number", id: "rs-views", min: "0", placeholder: "0", inputmode: "numeric" });
     var sales = h("input", { type: "number", id: "rs-sales", min: "0", placeholder: "0", inputmode: "numeric" });
+    var gmv = h("input", { type: "number", id: "rs-gmv", min: "0", step: "0.01", placeholder: "0.00", inputmode: "decimal" });
     var earn = h("input", { type: "number", id: "rs-earn", min: "0", step: "0.01", placeholder: "0.00", inputmode: "decimal" });
     var note = h("input", { type: "text", id: "rs-note", placeholder: "Hook used, what worked…", maxlength: "200" });
     var f = h("form", { class: "pform" }, [h("div", { class: "ftitle", text: "Log a video's results" }),
-      h("div", { class: "grid2" }, [field("Date posted", d), field("Video link", v), field("Views", views), field("Sales", sales), field("Earned ($)", earn), field("Note", note)]),
+      h("div", { class: "grid2" }, [field("Date posted", d), field("Video link", v), field("Views", views), field("Sales", sales), field("GMV ($)", gmv), field("Earned ($)", earn), field("Note", note)]),
       h("button", { type: "submit", class: "primary small", text: "Save results" })]);
-    f.addEventListener("submit", function (e) { e.preventDefault(); p.perf.unshift({ id: uid(), date: d.value || iso(A.today()), video: v.value.trim(), views: +views.value || 0, sales: +sales.value || 0, earn: +earn.value || 0, note: note.value.trim() }); save(); draw(); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); p.perf.unshift({ id: uid(), date: d.value || iso(A.today()), video: v.value.trim(), views: +views.value || 0, sales: +sales.value || 0, gmv: +gmv.value || 0, earn: +earn.value || 0, note: note.value.trim() }); save(); draw(); });
     body.appendChild(f);
     var s = stats(p);
     body.appendChild(h("p", { class: "note", text: "Last 14 days: " + num(s.sales14) + " sales. Last 30 days: " + num(s.sales30) + " sales. Update a video's numbers by logging it again with the new totals and deleting the old line." }));
     if (!p.perf.length) { body.appendChild(h("p", { class: "note", text: "No results yet. Log each video you post so you can see what sells." })); return; }
     var best = p.perf.slice().sort(function (a, b) { return (b.sales - a.sales) || (b.views - a.views); })[0];
-    var wrap = h("div", { class: "tablewrap" }), tb = h("table", { class: "perf" }, [h("thead", null, [h("tr", null, ["Date", "Video", "Views", "Sales", "Earned", ""].map(function (x) { return h("th", { text: x }); }))])]);
+    var wrap = h("div", { class: "tablewrap" }), tb = h("table", { class: "perf" }, [h("thead", null, [h("tr", null, ["Date", "Video", "Views", "Sales", "GMV", "Earned", ""].map(function (x) { return h("th", { text: x }); }))])]);
     var tbody = h("tbody");
     p.perf.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).forEach(function (r) {
       var acts = h("td", { class: "acts" }, [
@@ -354,7 +362,7 @@
       tbody.appendChild(h("tr", { class: r === best && r.sales > 0 ? "best" : "" }, [
         h("td", { text: parse(r.date) ? A.fmt(parse(r.date)) : "" }),
         h("td", null, [linkOut(r.note ? r.note.slice(0, 40) : "Watch ↗", r.video) || h("span", { text: r.note || "" })]),
-        h("td", { class: "n", text: num(r.views) }), h("td", { class: "n", text: num(r.sales) }), h("td", { class: "n", text: money(r.earn) }), acts
+        h("td", { class: "n", text: num(r.views) }), h("td", { class: "n", text: num(r.sales) }), h("td", { class: "n", text: money(r.gmv || 0) }), h("td", { class: "n", text: money(r.earn) }), acts
       ]));
     });
     tb.appendChild(tbody); wrap.appendChild(tb); body.appendChild(wrap);
