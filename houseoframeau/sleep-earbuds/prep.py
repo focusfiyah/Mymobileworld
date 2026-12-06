@@ -5,8 +5,8 @@ B6 drops the repeated "and one for you" (jump cut, small punch-in on the last pi
 import subprocess, sys, os
 TAAFT = {"A1", "A6", "B1", "B6"}
 BRIGHT = "eq=gamma=1.18:brightness=0.03:contrast=1.03,curves=master='0/0 0.5/0.56 1/1'"
-WIN = {"A1": [(3.20, 5.50), (6.16, 7.95)], "A3": [(0.80, 6.60)], "A4": [(0.0, 1.62), (2.42, 4.55)],
-       "A6": [(2.90, 4.92), (5.20, 7.78)], "B1": [(2.02, 5.36), (5.88, 7.90)], "B3": [(0.0, 5.60)],
+WIN = {"A1": [(2.82, 5.42), (5.92, 8.00)], "A3": [(0.80, 6.60)], "A4": [(0.0, 1.62), (2.42, 4.55)],
+       "A6": [(2.90, 4.92), (5.20, 7.78)], "B1": [(0.85, 4.16), (4.68, 6.14)], "B3": [(0.0, 5.60)],
        "B4": [(1.55, 2.85), (3.78, 7.32)], "B6": [(0.0, 1.56), (1.92, 3.30), (5.16, 7.72)]}
 PUNCH = {("B6", 2): 1.08}
 FAST = {("B4", 0): 2.0}   # B4 hand-to-ear beat before the line, 2x (never slower than 1x), voice muted there
