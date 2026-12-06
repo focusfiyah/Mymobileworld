@@ -1,0 +1,15 @@
+LAPTOP CARD: Sleep Earbuds (2026-12-06)
+Goal: make 8 clips of Ralph's AI twin for two House of Rameau earbud videos: 4 Google Flow clips (A3, A4, B3, B4: the twin puts a real earbud in his ear) and 4 free TAAFT clips (A1, A6, B1, B6: the twin talking). One clip per prompt in PROMPTS.txt. Skip A2, A5, B2, B5 (Ralph's own phone clips, already cut).
+Inputs: G:\My Drive\Laptop handoff\sleep-earbuds\in\  (PROMPTS.txt, earbuds_ref.jpg, room_bedA.jpg, room_bedB.jpg, room_gym.jpg)
+  + G:\My Drive\Ralph AI Assets\ "CURRENT - Reference Sheet v3 - athletic, flat stomach.jpg" and "Glasses 01 - Front, rimless glasses, chest up.jpg" (or pick them from the Flow / TAAFT library if already there).
+Do:
+ 1. Copy the images into Documents\AZ sessions\sleep-earbuds\in (Flow refuses files on the G: mount) and upload each ONCE; after that pick them from the library.
+ 2. FLOW (A3, A4, B3, B4): Ingredients to Video, Veo 3.1 Lite, 9:16, x1 (10 credits each). Ingredients in this order: 1 Reference Sheet v3, 2 earbuds_ref.jpg, 3 the room named in the prompt header (A3 room_bedA, A4 room_gym, B3 room_bedB, B4 room_bedB). Paste each prompt exactly (clipboard + Ctrl+V). Download at 1080p (More options > Download media > 1080p Upscaled).
+ 3. TAAFT (A1, A6, B1, B6): theresanaiforthat.com/@taaft/video-generator, Free mode on, portrait, references = Reference Sheet v3 + Glasses 01 ONLY. Paste each prompt exactly (the spoken line is last; add nothing after it). Download as is.
+ 4. Name the files A1.mp4, A3.mp4, A4.mp4, A6.mp4, B1.mp4, B3.mp4, B4.mp4, B6.mp4.
+ 5. Look at each clip once and note in HANDOFF.md: earbud a different shape (long white stem, ear hook, white bud), face not him, ring or jewelry, line cut off or extra words spoken. Do NOT remake anything yourself.
+Make ONLY these 8 files: no extra clips or remakes, even of one that looks wrong (note it in HANDOFF.md). Hard cap: 40 Flow credits (4 clips x 10; about 42 left). A failed Flow clip is refunded; if a Flow clip is refused or fails twice, write that shot's id in HANDOFF.md and move on (it will be redone on TAAFT, free, in a follow-up message).
+Keep: 9:16, each clip's own audio, no text, no logos added.
+Save to: G:\My Drive\Laptop handoff\sleep-earbuds\out\  (the 8 files)
+Then write HANDOFF.md in that out folder: which clips were made, Flow credits before and after, TAAFT free count left, anything that failed or looked wrong.
+Do not post anything or spend money beyond the 40 Flow credits. When done, message the cloud session yourself (send_message to session_01Y1Pt3pnLaEeQCsD8UaMQAv, starting "LAPTOP DONE: Sleep Earbuds"); if that fails, tell Ralph: "type laptop done in the cloud session".
