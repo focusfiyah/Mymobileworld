@@ -1,6 +1,6 @@
 # Tiger Eye Necklace: 2 AI twin videos (House of Rameau), 2026-12-05
 
-Status: Flow kit sent to laptop session "Tiger Eye Necklace Flow clips" (session_01Y1Pt3pMZ4dZ85ocRCp25Hc), 11 clips, 110 Flow credits, waiting on Ralph's OK in that session, then "laptop done". $0 spent so far.
+Status: DONE 2026-12-06. Ralph approved both cuts. Drive House of Rameau/Tiger Eye Necklace https://drive.google.com/drive/folders/1NiDafPMf5VEvEpz3Qfu0XuLIz795SBzc (A + B, sizes checked). A in the HofR TikTok inbox as a draft (is_aigc on); Ralph adds the product and posts. $0 cash, 160 Flow credits.
 Plan page: https://claude.ai/artifact/RSqgu36gamzUrvDp6NHsEg
 Drive: Laptop handoff/tiger-eye (in 1fQcBVQVz-3YxItenYSsVWuiB-_mEbOsg, out 1f4CHHMWF2VDmObt-BHb1XwagawXPj4EK)
 
