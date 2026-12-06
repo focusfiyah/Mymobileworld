@@ -490,7 +490,7 @@ def recent_bands(led, before_slug=None, n=REPEAT_WINDOW):
     items = sorted(led.items(), key=lambda kv: kv[1]["date"])
     if before_slug in led:
         items = [kv for kv in items if kv[1]["date"] < led[before_slug]["date"]]
-    return [v["band"] for _, v in items[-n:]]
+    return [v["band"] for _, v in items[-n:]] if n > 0 else []   # n=0: no band rule (items[-0:] is the whole list)
 
 
 # ---------------------------------------------------------------- targets
