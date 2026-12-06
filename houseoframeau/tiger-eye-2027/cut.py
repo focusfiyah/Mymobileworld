@@ -37,17 +37,39 @@ def speech(s):
     if sil and sil[-1][1] >= T - 0.05: spans[-1][1] = min(spans[-1][1], sil[-1][0] + 0.12)
     return [x for x in spans if x[1] - x[0] > 0.1]
 FPS = 24   # Flow clips are 24 fps; spans snap to whole frames so picture and voice stay the same length
-ins, fl, n = [], [], 0
+# Speech spans: Silero VAD on the STS voice (vad_spans.py -> work/vad.json); gaps between spans become ~80 ms (2026-12-05, Ralph: "no awkward pauses")
+VAD = json.load(open(R / "work" / "vad.json"))
+# Picture starts later than the voice on these shots; the gap is filled by the end of the shot before (an L-cut), lips stay synced
+VSTART = {"B6": 1.125}   # B6_v2 0.5-1.0 s: hands lift the strand over his head (Ralph 2026-12-05)
+# Camera action on video A (Ralph 2026-12-05: "zoom in a little bit ... camera action"): (zoom at shot start, zoom at shot end, y focus 0-1)
+ZOOM = {"A1": (1.00, 1.10, .40), "A2": (1.10, 1.02, .35), "A3": (1.02, 1.14, .45), "A4": (1.12, 1.04, .35), "A5": (1.00, 1.10, .40)}
+pieces = []
 for s in SHOTS:
-    k = len(ins) // 2; ins += ["-i", str(src(s)), "-i", str(src(s) if os.environ.get("REFAUDIO") else R / "sts" / f"{s}.mp3")]
-    vf = CROP.get(s, "scale=1080:1920,setsar=1"); sp = speech(s); m = len(sp)
-    fl.append(f"[{k}:v]split={m}" + "".join(f"[sv{k}_{j}]" for j in range(m)) + f";[{k+1}:a]asplit={m}" + "".join(f"[sa{k}_{j}]" for j in range(m)))
+    sp = [[round(x * FPS) / FPS, round(y * FPS) / FPS] for x, y in VAD[s]]
+    v0 = VSTART.get(s, 0); sp = [x for x in sp if x[1] > v0 + 0.1]
     for j, (a, b) in enumerate(sp):
-        a = round(a * FPS) / FPS; b = round(b * FPS) / FPS
-        fl.append(f"[sv{k}_{j}]trim=start={a:.5f}:end={b:.5f},setpts=PTS-STARTPTS,{vf},fps={FPS}[v{n}];"
-                  f"[sa{k}_{j}]atrim=start={a:.5f}:end={b:.5f},asetpts=PTS-STARTPTS,aresample=48000,apad,atrim=end={b-a:.5f}[a{n}]")
-        n += 1
-graph = ";".join(fl) + ";" + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
+        va = max(a, v0)
+        if va > a and pieces: pieces[-1]["vext"] = va - a   # previous shot's picture runs on under the first words
+        pieces.append({"s": s, "a": a, "b": b, "va": va, "vext": 0})
+ins, fl, idx = [], [], {}
+for s in SHOTS:
+    idx[s] = len(ins) // 2; ins += ["-i", str(src(s)), "-i", str(src(s) if os.environ.get("REFAUDIO") else R / "sts" / f"{s}.mp3")]
+for s in SHOTS:
+    ps = [p for p in pieces if p["s"] == s]; k = idx[s]; m = len(ps)
+    fl.append(f"[{k}:v]split={m}" + "".join(f"[sv{k}_{j}]" for j in range(m)) + f";[{k+1}:a]asplit={m}" + "".join(f"[sa{k}_{j}]" for j in range(m)))
+    tot = sum(p["b"] + p["vext"] - p["va"] for p in ps); done = 0.0
+    for j, p in enumerate(ps):
+        n = pieces.index(p); vb = p["b"] + p["vext"]; dur = vb - p["va"]
+        vf = CROP.get(s, "scale=1080:1920,setsar=1")
+        if s in ZOOM:
+            z0, z1, fy = ZOOM[s]; za = z0 + (z1 - z0) * done / tot; zb = z0 + (z1 - z0) * (done + dur) / tot; nf = max(1, round(dur * FPS))
+            vf += (f",scale=2160:3840,zoompan=z='{za:.4f}+({zb - za:.4f})*on/{nf}':d=1:x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*{fy}'"
+                   f":s=1080x1920:fps={FPS}")
+        done += dur
+        fl.append(f"[sv{k}_{j}]trim=start={p['va']:.5f}:end={vb:.5f},setpts=PTS-STARTPTS,{vf},fps={FPS}[v{n}];"
+                  f"[sa{k}_{j}]atrim=start={p['a']:.5f}:end={p['b']:.5f},asetpts=PTS-STARTPTS,aresample=48000,apad,atrim=end={p['b'] - p['a']:.5f}[a{n}]")
+n = len(pieces)
+graph = ";".join(fl) + ";" + "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v];" + "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]"   # separate so an L-cut can move picture between pieces
 joined = R / "work" / (f"{V}_ref.mkv" if os.environ.get("REFAUDIO") else f"{V}_joined.mkv")
 run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
     "-crf", "16", "-c:a", "pcm_s16le", "-ac", "2", str(joined))
