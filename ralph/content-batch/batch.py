@@ -30,6 +30,8 @@ ACCENT = ("Accent: US English only, a natural General American accent from the f
           "No British, Indian, Canadian, Australian or any other accent, and the accent never changes mid-line.")   # Ralph 2026-11-23: R3_3 came back with an Indian accent
 FACE_LOCK = ("Face lock: he is the exact man in the reference images in every frame: same face shape and width, same eyes, nose, lips and ears, "
              "smooth bald head, same rimless glasses, same beard shape, length and colour as the reference sheet. Never slimmer, wider, older or younger, never restyled.")
+# Default keeps the grey at the chin (Ralph 2026-12-06). Only when Ralph says "no grey" for a video/job, use FACE_LOCK_NO_GREY for that job alone.
+FACE_LOCK_NO_GREY = FACE_LOCK.replace("same beard shape, length and colour as the reference sheet", "same beard shape and length as the reference sheet, beard all black with no grey")
 # Ralph 2026-12-06 (tapped "Yes, save it"): in EVERY twin prompt on every tool, before the spoken line (TAAFT reads text after the line aloud)
 TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. No jewelry, no rings, no watch. "
         "No music, no sound effects, no captions, no on-screen text, no brand names or logos anywhere, no other people.")
