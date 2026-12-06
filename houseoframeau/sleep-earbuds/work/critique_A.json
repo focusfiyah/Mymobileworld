@@ -1,7 +1,7 @@
 {
  "path": "cuts/A.mp4",
  "video": "cuts/A.mp4",
- "duration": 22.443,
+ "duration": 22.251,
  "profile_n": 7,
  "lossy": true,
  "profile": "bundled launch films",
@@ -16,30 +16,31 @@
   {
    "weight": "critical",
    "metric": "music_frac",
-   "action": "music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.44: run one continuous track under the whole film and duck it under VO instead of stopping it"
+   "action": "music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.25: run one continuous track under the whole film and duck it under VO instead of stopping it"
   },
   {
    "weight": "major",
    "metric": "hit_rate",
-   "action": "too many salient hits (1.92/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+   "action": "too many salient hits (1.98/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
   },
   {
    "weight": "minor",
    "metric": "side_to_mid_db",
-   "action": "nearly mono (side -59.2 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+   "action": "nearly mono (side -59.8 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
   },
   {
    "weight": "minor",
    "metric": "band_sub",
-   "action": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.3 dB share, refs -16.2 dB .. -4.1 dB)"
+   "action": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.1 dB share, refs -16.2 dB .. -4.1 dB)"
   },
   {
    "weight": "minor",
    "metric": "end_lu",
-   "action": "the ending (0:20.20-0:22.44) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body"
+   "action": "the ending (0:20.03-0:22.25) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body"
   }
  ],
  "tips": [
+  "1 of 9 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:12.21; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down",
   "voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks"
  ],
  "metrics": [
@@ -67,7 +68,7 @@
    "metric": "true_peak",
    "label": "true peak",
    "group": "loudness",
-   "value": -1.0,
+   "value": -0.9,
    "unit": "dBTP",
    "range": [
     null,
@@ -87,7 +88,7 @@
    "metric": "p_real",
    "label": "realness (p_real)",
    "group": "realness",
-   "value": 0.967,
+   "value": 0.968,
    "unit": "p",
    "range": [
     0.77,
@@ -120,7 +121,7 @@
    "weight": "critical",
    "why": "the references are music-led: one continuous track carries the energy and hides edit seams",
    "actions": [
-    "music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.44: run one continuous track under the whole film and duck it under VO instead of stopping it"
+    "music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.25: run one continuous track under the whole film and duck it under VO instead of stopping it"
    ]
   },
   {
@@ -142,13 +143,13 @@
    "status": "ok",
    "weight": "major",
    "why": "a cut or big visual change with no sound under it feels dead; viewers expect sound on motion",
-   "chance": 0.84
+   "chance": 0.85
   },
   {
    "metric": "lra",
    "label": "loudness range",
    "group": "loudness",
-   "value": 2.5,
+   "value": 2.6,
    "unit": "LU",
    "range": [
     0.7,
@@ -168,7 +169,7 @@
    "metric": "crest_lu",
    "label": "loudest 3 s above integrated",
    "group": "loudness",
-   "value": 1.2,
+   "value": 1.4,
    "unit": "LU",
    "range": [
     0.6000000000000001,
@@ -208,7 +209,7 @@
    "metric": "end_silence_s",
    "label": "dead air at the end",
    "group": "ending",
-   "value": 0.05,
+   "value": 0.03,
    "unit": "s",
    "range": [
     null,
@@ -228,7 +229,7 @@
    "metric": "max_gap_s",
    "label": "longest silent gap inside",
    "group": "arc",
-   "value": 0.3,
+   "value": 0.18,
    "unit": "s",
    "range": [
     null,
@@ -268,7 +269,7 @@
    "metric": "onset_rate",
    "label": "onset density",
    "group": "density",
-   "value": 5.66,
+   "value": 5.53,
    "unit": "/s",
    "range": [
     2.16,
@@ -288,7 +289,7 @@
    "metric": "hit_rate",
    "label": "salient hit density",
    "group": "density",
-   "value": 1.92,
+   "value": 1.98,
    "unit": "/s",
    "range": [
     0.05,
@@ -304,7 +305,7 @@
    "weight": "major",
    "why": "punch: salient hits mark the key moments; without them nothing lands",
    "actions": [
-    "too many salient hits (1.92/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+    "too many salient hits (1.98/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
    ]
   },
   {
@@ -347,14 +348,14 @@
    "weight": "minor",
    "why": "how the last 10 % sit against the body",
    "actions": [
-    "the ending (0:20.20-0:22.44) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body"
+    "the ending (0:20.03-0:22.25) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body"
    ]
   },
   {
    "metric": "fade_s",
    "label": "final fade / ring-out length",
    "group": "ending",
-   "value": 0.0,
+   "value": 0.02,
    "unit": "s",
    "range": [
     null,
@@ -374,7 +375,7 @@
    "metric": "band_sub",
    "label": "sub 20-60 Hz share",
    "group": "spectrum",
-   "value": -44.3,
+   "value": -44.1,
    "unit": "dB",
    "range": [
     -17.7,
@@ -390,14 +391,14 @@
    "weight": "minor",
    "why": "sub (20-60 Hz) weight under hits and music",
    "actions": [
-    "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.3 dB share, refs -16.2 dB .. -4.1 dB)"
+    "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.1 dB share, refs -16.2 dB .. -4.1 dB)"
    ]
   },
   {
    "metric": "band_low",
    "label": "low 60-250 Hz share",
    "group": "spectrum",
-   "value": -6.6,
+   "value": -6.5,
    "unit": "dB",
    "range": [
     -8.2,
@@ -457,7 +458,7 @@
    "metric": "band_presence",
    "label": "presence 4-8 kHz share",
    "group": "spectrum",
-   "value": -17.5,
+   "value": -17.3,
    "unit": "dB",
    "range": [
     -31.8,
@@ -477,7 +478,7 @@
    "metric": "band_air",
    "label": "air 8-16 kHz share",
    "group": "spectrum",
-   "value": -20.8,
+   "value": -20.5,
    "unit": "dB",
    "range": [
     -35.7,
@@ -497,7 +498,7 @@
    "metric": "side_to_mid_db",
    "label": "stereo width (side vs mid)",
    "group": "stereo",
-   "value": -59.2,
+   "value": -59.8,
    "unit": "dB",
    "range": [
     -15.5,
@@ -513,7 +514,7 @@
    "weight": "minor",
    "why": "stereo width: near-mono sounds small, too wide collapses on phones",
    "actions": [
-    "nearly mono (side -59.2 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+    "nearly mono (side -59.8 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
    ]
   },
   {
@@ -580,7 +581,7 @@
    "metric": "tail_s",
    "label": "final hit ring-out",
    "group": "ending",
-   "value": 2.11,
+   "value": 2.2,
    "unit": "s",
    "range": [
     0.13,
@@ -600,7 +601,7 @@
    "metric": "stopdowns_min",
    "label": "stop-downs",
    "group": "density",
-   "value": 16.0,
+   "value": 16.2,
    "unit": "/min",
    "range": [
     null,
@@ -640,7 +641,7 @@
    "metric": "cut_hit_frac",
    "label": "visual events with a salient hit +-100 ms",
    "group": "sync",
-   "value": 0.89,
+   "value": 0.78,
    "unit": "share",
    "range": [
     0.03,
@@ -655,13 +656,13 @@
    "status": "info",
    "weight": "info",
    "why": "visual events with a salient hit (references: near chance)",
-   "chance": 0.29
+   "chance": 0.31
   },
   {
    "metric": "cut_frame_sync",
    "label": "visual events with an onset +-1 frame",
    "group": "sync",
-   "value": 0.78,
+   "value": 0.89,
    "unit": "share",
    "range": [
     0.28,
@@ -676,7 +677,7 @@
    "status": "info",
    "weight": "info",
    "why": "visual events with an onset within one frame (references: near chance)",
-   "chance": 0.58
+   "chance": 0.49
   },
   {
    "metric": "cuts_on_beat",
@@ -697,13 +698,13 @@
    "status": "info",
    "weight": "info",
    "why": "visual events on the beat grid (references: near chance)",
-   "chance": 0.24
+   "chance": 0.26
   },
   {
    "metric": "brightness_hz",
    "label": "brightness (median spectral centroid)",
    "group": "spectrum",
-   "value": 1602,
+   "value": 1609,
    "unit": "Hz",
    "range": [
     1169.0,
@@ -746,19 +747,22 @@
    3.75,
    6.792,
    9.208,
-   11.042,
-   12.417,
-   14.125,
-   14.667,
-   15.75,
-   18.25
+   10.875,
+   12.208,
+   13.917,
+   14.5,
+   15.583,
+   18.083
   ],
   "visual_without_onset": [
-   12.417
+   12.208
   ],
-  "visual_without_any_sound": [],
+  "visual_without_any_sound": [
+   12.208
+  ],
   "visual_without_hit": [
-   12.417
+   12.208,
+   18.083
   ],
   "hits": [
    0.52,
@@ -782,28 +786,29 @@
    8.158,
    8.786,
    9.29,
-   11.09,
-   11.876,
-   12.072,
-   12.858,
-   13.032,
-   13.328,
-   14.116,
-   14.664,
-   15.184,
-   15.762,
-   16.25,
-   16.634,
-   17.062,
-   18.0,
-   18.286,
-   18.808,
-   19.342,
-   19.564,
-   20.194,
-   21.208,
-   21.368,
-   21.9
+   10.916,
+   11.7,
+   11.884,
+   12.628,
+   12.866,
+   13.152,
+   13.938,
+   14.48,
+   14.994,
+   15.592,
+   16.076,
+   16.46,
+   17.14,
+   17.828,
+   18.636,
+   19.23,
+   19.382,
+   19.542,
+   20.004,
+   20.284,
+   21.068,
+   21.192,
+   21.728
   ],
   "stopdowns": [
    [
@@ -813,28 +818,28 @@
    ],
    [
     10.64,
-    0.38,
-    185.0
+    0.22,
+    51.1
    ],
    [
-    12.36,
+    12.18,
     0.18,
-    58.7
+    59.1
    ],
    [
-    13.78,
+    13.6,
     0.28,
-    70.4
+    70.6
    ],
    [
-    19.04,
-    0.22,
-    58.4
+    18.88,
+    0.2,
+    58.3
    ],
    [
-    19.92,
-    0.22,
-    50.3
+    19.74,
+    0.2,
+    50.7
    ]
   ]
  },
@@ -843,14 +848,14 @@
    0.1,
    0.0,
    -1.2,
-   0.9,
-   -0.3,
-   -0.2,
-   -0.5,
-   -0.6,
-   -1.0,
    0.8,
-   -2.5
+   -0.3,
+   0.2,
+   -0.4,
+   -0.7,
+   -0.9,
+   0.7,
+   -2.3
   ],
   "refs_median": [
    -1.3,
@@ -893,7 +898,7 @@
   ]
  },
  "realness": {
-  "p_real": 0.967,
+  "p_real": 0.968,
   "verdict": "real or pro-produced",
   "synth_windows": 0,
   "segments": [
@@ -912,7 +917,7 @@
    {
     "start": 8.0,
     "end": 12.0,
-    "p_real": 0.969,
+    "p_real": 0.979,
     "verdict": "real or pro-produced"
    },
    {
@@ -924,20 +929,20 @@
    {
     "start": 16.0,
     "end": 20.0,
-    "p_real": 0.974,
+    "p_real": 0.968,
     "verdict": "real or pro-produced"
    },
    {
-    "start": 18.443,
-    "end": 22.443,
+    "start": 18.251,
+    "end": 22.251,
     "p_real": 0.987,
     "verdict": "real or pro-produced"
    }
   ],
-  "summary": "A.mp4: real or pro-produced (p_real 0.97, mean of 6 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 6 windows lean synthesized (p_real < 0.5); mean CLAP head score +3.0. No window leans synthesized (lowest p_real 0.93); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
+  "summary": "A.mp4: real or pro-produced (p_real 0.97, mean of 6 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 6 windows lean synthesized (p_real < 0.5); mean CLAP head score +3.1. No window leans synthesized (lowest p_real 0.93); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
  },
- "seconds": 27.6,
+ "seconds": 14.7,
  "not_measured": {},
- "summary": "A.mp4 vs 7 reference films (bundled launch films): needs work - 18 of 23 scored metrics in range (weighted 80%), 1 critical and 1 major issues. Fix first: music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.44: run one continuous track under the whole film and duck it under VO instead of stopping it.",
- "text": "earshot critique: A.mp4 (22.4 s) vs 7 reference films (bundled launch films)\nVERDICT: needs work - 18 of 23 scored metrics in range (weighted 80%), 1 critical and 1 major issues.\nFIX FIRST (most important first):\n  1. [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.44: run one continuous track under the whole film and duck it under VO instead of stopping it\n  2. [major] too many salient hits (1.92/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB\n  3. [minor] nearly mono (side -59.2 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion\n  4. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.3 dB share, refs -16.2 dB .. -4.1 dB)\n  5. [minor] the ending (0:20.20-0:22.44) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body\n  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks\nSCORECARD                                      value   ok range                        ref median  status\n  loudness integrated loudness             -14.5 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok\n  loudness true peak                        -1.0 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok\n  realness realness (p_real)                     0.97   >= 0.77 (realness model)                    ok\n  music    music presence                          0%   >= 62%                                100%  low (critical)\n  sync     onset on visual events +-100ms         89%   >= 45%                                 81%  ok\n  loudness loudness range                      2.5 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok\n  loudness loudest 3 s above integrated        1.2 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok\n  arc      time to first sound                 0.39 s   <= 0.58 s                           0.13 s  ok\n  ending   dead air at the end                 0.05 s   <= 2.15 s                           0.04 s  ok\n  arc      longest silent gap inside           0.30 s   <= 1.91 s                           0.02 s  ok\n  ending   final moment vs integrated          6.1 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok\n  density  onset density                      5.66 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok\n  density  salient hit density                1.92 /s   0.05 /s .. 1.86 /s                 1.25 /s  high (major)\n  arc      opening level (first 10%)          -0.1 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok\n  arc      closing level (last 10%)            1.3 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  high (minor)\n  ending   final fade / ring-out length        0.00 s   <= 3.04 s                           0.27 s  ok\n  spectrum sub 20-60 Hz share                -44.3 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -6.6 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -1.8 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -10.5 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -17.5 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -20.8 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -59.2 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +0.1   +0.0   -1.2   +0.9   -0.3   -0.2   -0.5   -0.6   -1.0   +0.8   -2.5\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         115 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.37   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             2.11 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  16.0 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.40 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            89% (chance 29%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                78% (chance 58%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               44% (chance 24%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1602 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: A.mp4: real or pro-produced (p_real 0.97, mean of 6 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 6 windows lean synthesized (p_real < 0.5); mean CLAP head score +3.0. No window leans synthesized (lowest p_real 0.93); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
+ "summary": "A.mp4 vs 7 reference films (bundled launch films): needs work - 18 of 23 scored metrics in range (weighted 80%), 1 critical and 1 major issues. Fix first: music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.25: run one continuous track under the whole film and duck it under VO instead of stopping it.",
+ "text": "earshot critique: A.mp4 (22.3 s) vs 7 reference films (bundled launch films)\nVERDICT: needs work - 18 of 23 scored metrics in range (weighted 80%), 1 critical and 1 major issues.\nFIX FIRST (most important first):\n  1. [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:22.25: run one continuous track under the whole film and duck it under VO instead of stopping it\n  2. [major] too many salient hits (1.98/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB\n  3. [minor] nearly mono (side -59.8 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion\n  4. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-44.1 dB share, refs -16.2 dB .. -4.1 dB)\n  5. [minor] the ending (0:20.03-0:22.25) is 1.3 LU louder than the body (refs -14.3 LU .. -0.3 LU): bring it down or lift the body\n  tip: 1 of 9 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:12.21; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down\n  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks\nSCORECARD                                      value   ok range                        ref median  status\n  loudness integrated loudness             -14.5 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok\n  loudness true peak                        -0.9 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok\n  realness realness (p_real)                     0.97   >= 0.77 (realness model)                    ok\n  music    music presence                          0%   >= 62%                                100%  low (critical)\n  sync     onset on visual events +-100ms         89%   >= 45%                                 81%  ok\n  loudness loudness range                      2.6 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok\n  loudness loudest 3 s above integrated        1.4 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok\n  arc      time to first sound                 0.39 s   <= 0.58 s                           0.13 s  ok\n  ending   dead air at the end                 0.03 s   <= 2.15 s                           0.04 s  ok\n  arc      longest silent gap inside           0.18 s   <= 1.91 s                           0.02 s  ok\n  ending   final moment vs integrated          6.1 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok\n  density  onset density                      5.53 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok\n  density  salient hit density                1.98 /s   0.05 /s .. 1.86 /s                 1.25 /s  high (major)\n  arc      opening level (first 10%)          -0.1 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok\n  arc      closing level (last 10%)            1.3 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  high (minor)\n  ending   final fade / ring-out length        0.02 s   <= 3.04 s                           0.27 s  ok\n  spectrum sub 20-60 Hz share                -44.1 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -6.5 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -1.8 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -10.5 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -17.3 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -20.5 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -59.8 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +0.1   +0.0   -1.2   +0.8   -0.3   +0.2   -0.4   -0.7   -0.9   +0.7   -2.3\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         115 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.37   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             2.20 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  16.2 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.40 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            78% (chance 31%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                89% (chance 49%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               44% (chance 26%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1609 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: A.mp4: real or pro-produced (p_real 0.97, mean of 6 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 6 windows lean synthesized (p_real < 0.5); mean CLAP head score +3.1. No window leans synthesized (lowest p_real 0.93); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems."
 }

@@ -9,7 +9,7 @@ SHOTS = [f"{V}{i}" for i in range(1, 7)]
 HOOK = {"A": ("stop sleeping in", "big earbuds", "sleeping_face_3d.png"),
         "B": ("don't gift big earbuds", "this Christmas", "wrapped_gift_3d.png")}[V]
 REAL = {"A2", "A5", "B2", "B5"}
-TAIL = {"A3": 0.3, "B3": 0.2, "A4": 0.25, "B4": 0.15}
+TAIL = {"A3": 0.12, "B3": 0.2, "A4": 0.25, "B4": 0.15}
 KEEP_HEAD = set()   # B4 hand-to-ear beat dropped 2026-12-06: 1.2 s with no voice and no bud visible
 import re
 TR = "/tmp/claude-0/s/983977340669/scratchpad/tw.py"
