@@ -29,9 +29,9 @@ HEAD = ("Vertical 9:16 talking-head video, 8 seconds. Image 1 shows the man: sam
 ACCENT = ("Accent: US English only, a natural General American accent from the first word to the last, including short words like \"A\" or \"B\". "
           "No British, Indian, Canadian, Australian or any other accent, and the accent never changes mid-line.")   # Ralph 2026-11-23: R3_3 came back with an Indian accent
 FACE_LOCK = ("Face lock: he is the exact man in the reference images in every frame: same face shape and width, same eyes, nose, lips and ears, "
-             "smooth bald head, same rimless glasses, same short black beard shape. Never slimmer, wider, older or younger, never restyled, no grey in the beard.")
+             "smooth bald head, same rimless glasses, same beard shape, length and colour as the reference sheet. Never slimmer, wider, older or younger, never restyled.")
 # Ralph 2026-12-06 (tapped "Yes, save it"): in EVERY twin prompt on every tool, before the spoken line (TAAFT reads text after the line aloud)
-TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. "
+TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. No jewelry, no rings, no watch. "
         "No music, no sound effects, no captions, no on-screen text, no brand names or logos anywhere, no other people.")
 
 
@@ -67,7 +67,7 @@ def kit(week):
             src = HERE / week / "rooms" / key / pk["file"]; im = Image.open(src).convert("RGB"); im.thumbnail((1600, 1600))
             room = f"{key}_room.jpg"; im.save(o / room, quality=90)
             line = s["line"].replace("KIT", "kit")             # Veo spells capitalised keywords letter by letter
-            p = f"{HEAD}\nRoom: he is in {pk['desc']}.\nShot: {ANGLES[s['angle']]}\nHe says, in a warm, clear American male voice at a quick, upbeat pace with no pauses between sentences, exactly: \"{line}\"\n{ACCENT}\n{TAIL}"
+            p = f"{HEAD}\n{FACE_LOCK}\nRoom: he is in {pk['desc']}.\nShot: {ANGLES[s['angle']]}\nHe says, in a warm, clear American male voice at a quick, upbeat pace with no pauses between sentences, exactly: \"{line}\"\n{ACCENT}\n{TAIL}"
             out.append({"shot": key, "angle": s["angle"], "line": s["line"], "room": room, "room_source": pk["url"], "prompt": p})
             (o / f"prompt_{key}.txt").write_text(p)
         json.dump(out, open(o / "kit.json", "w"), indent=1); print("KIT", t["id"], len(out))

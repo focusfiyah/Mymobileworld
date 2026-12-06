@@ -91,6 +91,29 @@ def lint(prompt, n_images=None):
         errs.append(f"framing conflict: the frame top is set at {sorted(tops)}")
     if "no text" not in low and "no captions" not in low:
         errs.append("no 'no text' line (models add captions and labels)")
+    errs += twin_errors(prompt)
+    return errs
+
+
+TWIN = r"rimless glasses"   # every prompt of Ralph's AI twin names his rimless glasses
+def twin_errors(prompt):
+    """AI-twin prompts on any tool (Flow, TAAFT, Kie, later ones). Ralph 2026-12-06: "if these things are not locked in, how
+    are we going to be able to talk to people and show them what we're doing" (the Sleep Earbuds TAAFT prompts had no face
+    lock and A1 came back with a looser face). The rules live in Mymobileworld CLAUDE.md; this makes them refuse, not remind."""
+    low = prompt.lower(); errs = []
+    if not re.search(TWIN, low) or "bald" not in low:
+        return errs
+    if "face lock: he is the exact man in the reference images" not in low:
+        errs.append("twin prompt without the face lock (FACE_LOCK from ralph/content-batch/batch.py)")
+    if "flat stomach" not in low:
+        errs.append("twin prompt without the athletic build (flat stomach, fit chest)")
+    if not re.search(r"no (jewelry|jewellery|rings?)\b", low):
+        errs.append("twin prompt without 'no jewelry, no rings' (TAAFT added rings)")
+    said = re.search(r"\bhe says:\s*(.+)$", prompt.strip(), re.I | re.S)
+    if said and re.search(r"face lock|accent|no music|no text", said.group(1), re.I):
+        errs.append("twin prompt has instructions AFTER the spoken line (TAAFT reads them aloud): put the line last")
+    if not said and "accent: us english only" not in low:
+        errs.append("twin prompt without the US accent line (ACCENT from ralph/content-batch/batch.py)")
     return errs
 
 
