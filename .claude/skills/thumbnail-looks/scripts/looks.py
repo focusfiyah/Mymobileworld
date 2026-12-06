@@ -6,7 +6,9 @@ file (any project, 16:9 or 9:16; every relative path in it resolves against the 
 
   {"name": "pbf-v2", "out": "cover.png", "size": "9:16", "top": "...", "big": "...", "badge": "",
    "image": "still.png" | "url": "https://...", "prompt", "stat", "stat_label", "focus", "accent", "ink",
-   "pool": ["../*/cover.png"], "ledger": "../looks.json", "mark": null}
+   "pool": ["../*/cover.png"], "ledger": "../looks.json", "mark": null, "repeat_window": 5}
+  repeat_window: how many recent looks a band may not repeat in (default 5; Day One Shorts use 3, because old Shorts
+  without a prompt or stat have only 4 vertical bands, so 5 could never be met; the sameness limit still applies)
 
   looks.py render TARGET              3 candidate looks + a labelled sheet (_looks_sheet.png next to the target)
   looks.py render TARGET --band B     final image in band B, recorded in the target's ledger
@@ -524,6 +526,7 @@ class Target:
             self.url, self.crop_y = look.get("url"), look.get("crop_y", 0)
         else:
             sys.exit(f"{arg}: not a Day One job folder (with job.json) or a look spec .json")
+        self.window = int(self.look.get("repeat_window", REPEAT_WINDOW))
         if self.size not in SIZES:
             sys.exit(f"{arg}: size must be one of {list(SIZES)}")
         self.fields = {"TOP": look.get("top", top).upper(), "BIG": look.get("big", big),
@@ -568,7 +571,7 @@ def cmd_render(a):
     # a web page: frame its busiest part; a photo: the middle (its busiest part is often texture, like wood grain)
     fields["FOCUS"] = fields["FOCUS"] or ("50% 50%" if t.look.get("image") else busy_focus(img))
     led = ledger(t.ledger_path)
-    recent = recent_bands(led, t.name if t.name in led else None)
+    recent = recent_bands(led, t.name if t.name in led else None, t.window)
     prev_accents = [v["accent"] for _, v in sorted(led.items(), key=lambda kv: kv[1]["date"])[-3:]]
     accent = t.look.get("accent") or brand_accent(img)
     near = lambda x, y: np.linalg.norm(np.subtract(hexrgb(x), hexrgb(y))) < 60
@@ -581,13 +584,13 @@ def cmd_render(a):
         if a.band not in eligible(fields, t.size):
             sys.exit(f"band {a.band} needs look.{', look.'.join(BANDS[a.band]['needs']) or '?'} or has no {t.size} layout")
         if a.band in recent and not a.force:
-            sys.exit(f"band {a.band} was used in the last {REPEAT_WINDOW} looks ({recent}); pick another")
+            sys.exit(f"band {a.band} was used in the last {t.window} looks ({recent}); pick another")
         cands = [a.band]
     else:
         never = [b for b in ok_bands if b not in [v["band"] for v in led.values()]]
         cands = (never + [b for b in ok_bands if b not in never])[:a.candidates if not a.auto else len(ok_bands)]
     if not cands:
-        sys.exit(f"no band left for {t.size}: every eligible one was used in the last {REPEAT_WINDOW}")
+        sys.exit(f"no band left for {t.size}: every eligible one was used in the last {t.window}")
     pages = [build(b, fields, t.image(mobile=True) if b == "phone" else img, accent, t.dir / f"_look_{b}.png",
                    t.size, t.mark, t.look.get("ink")) for b in cands]
     reps = render_png(pages, t.size)
@@ -641,8 +644,8 @@ def cmd_check(a):
             s, who = closest(t.out, t)
             if s >= LIMIT:
                 errs.append(f"shares {s:.2f} of its frame with {who} (limit {LIMIT})")
-            if led[t.name]["band"] in recent_bands(led, t.name):
-                errs.append(f"band {led[t.name]['band']} repeats within the last {REPEAT_WINDOW}")
+            if led[t.name]["band"] in recent_bands(led, t.name, t.window):
+                errs.append(f"band {led[t.name]['band']} repeats within the last {t.window}")
             if not led[t.name]["fit"]:
                 errs.append("text did not fit")
         print(f"{t.name}: {'ok' if not errs else '; '.join(errs)}")
