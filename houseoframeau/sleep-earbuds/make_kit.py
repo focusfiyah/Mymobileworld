@@ -4,13 +4,13 @@ Ralph's own phone clips for the case shots (his hands only)."""
 import json, sys
 sys.path.insert(0, "../../ralph/content-batch")
 from batch import ACCENT
-COLOR = "black"   # confirm from Ralph's photos
+COLOR = "matte black"   # Ralph's photos 2026-12-06
 HEAD = ("Vertical 9:16 video, 8 seconds. Image 1 is the man's reference sheet: same face, rimless glasses, smooth bald head and beard, "
         "clean cut exactly as shown. His body is athletic and fit: a completely flat stomach with no belly and no protrusion of any kind, "
         "even from the side, a firm fit chest, toned arms and broad shoulders. His skin is the same deep brown as image 1 on his face and hands, never lighter. "
         "The sheet is only for the man; its grey backdrop never appears. ")
-BUD = {"round": ("Image 2 is the real earbud set. The earbud he uses MUST match image 2 in shape and colour: a tiny, glossy {c} rounded bean-shaped "
-                 "in-ear bud about the size of a fingertip, with NO stem, that sits flat inside the bowl of the ear and barely shows. "
+BUD = {"round": ("Image 2 is the real earbud set. The earbud he uses MUST match image 2 in shape and colour: a tiny {c} rounded bean-shaped "
+                 "in-ear bud about the size of a fingertip, with NO stem, with a grey ring on its flat outer face and a black silicone tip, that sits flat inside the bowl of the ear and barely shows. "
                  "Only ONE earbud is in his hand at a time; it keeps the same shape and size the whole time and never turns into a long-stem earbud. "),
        "stem": ("Image 2 is the real earbud set. The earbud he uses MUST match image 2 in shape and colour: a small glossy {c} in-ear bud with a "
                 "SHORT stub stem, about the length of a fingernail, that sits in the ear with the stub pointing down. Not a long white stem, "

@@ -1,14 +1,35 @@
 {
  "product": "MSHUKCOE 2-in-1 Wireless Earbuds Set, 2 pairs (TikTok Shop 1731486532459335770, seller Listening Digital)",
- "photos": ["research/shop/s1.webp","research/shop/s2.webp","research/shop/s4.webp","research/shop/s9.webp","research/shop/s10.webp","PENDING: Ralph's own photos (colour to confirm)"],
+ "photos": [
+  "photos/r1.jpg",
+  "photos/r2.jpg",
+  "photos/r3.jpg",
+  "research/shop/s2.webp",
+  "research/shop/s9.webp"
+ ],
  "facts": [
-  "ONE oval charging case, 6.9 x 5.4 cm, 2.9 cm tall, clear mirror-finish lid that flips up",
-  "green LED number on the front of the case base shows the battery (e.g. 100)",
-  "FOUR buds in the case: two tiny round in-ear sleep buds (bean shape, 1.4 x 2.3 cm) and two short-stem buds (1.7 x 2.2 cm)",
-  "colours sold: black, khaki, purple; Ralph's colour to confirm from his photos",
+  "ONE oval matte-black charging case, 6.9 x 5.4 cm, 2.9 cm tall, clear glossy lid that flips up like a compact mirror",
+  "square display on the case base: WHITE digit battery numbers with two small GREEN bud icons (Ralph's photos 2026-12-06)",
+  "FOUR matte-black buds: two tiny round bean sleep buds with a grey ring on the flat outer face and a black silicone tip, and two short-stem buds shaped like a rounded black pill with a small circle on the face",
+  "Ralph's set is BLACK (photos 2026-12-06)",
   "listing: Bluetooth 5.4, mic + touch control, about 0.1 oz per bud, 4-6 h per charge, up to 36 h with the case, waterproof/sweat resistant",
   "listing note: the two pairs cannot both connect to ONE phone at the same time (two phones, or one pair at a time)",
   "4.4 stars (13.4K), 99.3K sold, $39.90 on 2026-12-06 (no price in scripts)"
  ],
- "forbid": ["long stem like AirPods","ear hook","ear clip","over-ear headphones","square case","round coin case","white case","both pairs on one phone at once","active noise cancelling","price number"]
+ "forbid": [
+  "long stem like AirPods",
+  "ear hook",
+  "ear clip",
+  "over-ear headphones",
+  "square case",
+  "round coin case",
+  "white case",
+  "both pairs on one phone at once",
+  "active noise cancelling",
+  "price number",
+  "green digits",
+  "white case",
+  "khaki",
+  "purple"
+ ]
 }
