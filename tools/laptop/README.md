@@ -57,6 +57,8 @@ Keep: 1080x1920, 30 fps, same length and audio as the input, no text, no logos a
 Save to: G:\My Drive\Laptop handoff\<job>\out\  (one file per input, same names + _blender)
 Then write HANDOFF.md in that out folder: what you did, every setting and script, anything that failed.
 Make ONLY the files listed here: no extra clips or remakes, even of one that looks wrong (note it in HANDOFF.md). Hard cap: <N> credits.
+Talk to the cloud session at every step: send_message to <cloud session_id> when you start, after each batch (stills, clips, renders) and when anything fails; wait for its QC reply before spending credits on the next step (Ralph 2026-12-06).
+Weather (rain, snow, fog) only outdoors or behind window glass, never inside a room or over a person (Ralph 2026-12-06).
 Do not post anything or spend money. When done, message the cloud session yourself (send_message to <cloud session_id>, starting "LAPTOP DONE: <job>"); if that fails, tell Ralph: "type laptop done in the cloud session".
 ```
 
