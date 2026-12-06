@@ -7,8 +7,8 @@ file (any project, 16:9 or 9:16; every relative path in it resolves against the 
   {"name": "pbf-v2", "out": "cover.png", "size": "9:16", "top": "...", "big": "...", "badge": "",
    "image": "still.png" | "url": "https://...", "prompt", "stat", "stat_label", "focus", "accent", "ink",
    "pool": ["../*/cover.png"], "ledger": "../looks.json", "mark": null, "repeat_window": 5}
-  repeat_window: how many recent looks a band may not repeat in (default 5; Day One Shorts use 3, because old Shorts
-  without a prompt or stat have only 4 vertical bands, so 5 could never be met; the sameness limit still applies)
+  repeat_window: how many recent looks a band may not repeat in (default 5; Day One Shorts use 2: old Shorts without a
+  prompt or stat have only 4 vertical bands and the paper ones match our old cream card frames; sameness still applies)
 
   looks.py render TARGET              3 candidate looks + a labelled sheet (_looks_sheet.png next to the target)
   looks.py render TARGET --band B     final image in band B, recorded in the target's ledger
