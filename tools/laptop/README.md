@@ -18,7 +18,19 @@ Drive folder id: 1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV
 - **Drive = bridge.** One subfolder per job: `Laptop handoff/<job>/in` (files for the laptop) and `/out` (results).
 
 ## One session per subject (Ralph 2026-12-04)
-"Moving forward always create a new session so that it's not confusing and easy to find when needed", refined the same day: "only start a new session on laptop if it's a new subject. If it's a continuation of something we are doing it can stay in the same session." A NEW subject gets a new session on the laptop's bridge environment (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the subject; prompt = the LAPTOP CARD). The next step of the same subject (Then You Decide PART 8 clips after PART 7, a redo, a follow-up) goes to that subject's existing laptop session with send_message, even when idle; start a new one only if it is archived or unreachable. A cloud-to-laptop message needed Ralph's one-time trust OK (given 2026-12-04). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+"Moving forward always create a new session so that it's not confusing and easy to find when needed", refined the same day: "only start a new session on laptop if it's a new subject. If it's a continuation of something we are doing it can stay in the same session." A NEW subject gets a new session on the laptop's bridge environment (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the subject; prompt = the LAPTOP CARD). The next step of the same subject (Then You Decide PART 8 clips after PART 7, a redo, a follow-up) goes to that subject's existing laptop session with send_message, even when idle; start a new one only if it is archived or unreachable. Each cloud job session that reaches the laptop needs Ralph's one trust tap (next section). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+
+## Trust: one card per laptop job (Ralph 2026-12-06, tapped "One card per laptop job")
+Trust to message or create a laptop session is approved per CLOUD SESSION, not per device. Tested 2026-12-06:
+- a fresh session was refused (`elevated_session_untrusted_device`) though another session was approved 2026-12-04;
+- a "Laptop hub" session (session_01Y1Pt3spKDSd4NYSmETsEFk) was approved to relay for everyone, but once approved it
+  refused messages from unapproved sessions too. Approved sessions only talk to approved sessions, so a hub cannot relay.
+  The hub is retired (Ralph may archive it).
+So: the job session that needs the laptop sends its first message; on the refusal it calls `confirm_repository_trust`
+with that digest (Ralph taps once for that job), then retries. One tap per job, never per message, never asked again in
+that job. Approved sessions also refuse scheduled-task firings (Zernio task, 2026-12-04) and messages from unapproved
+sessions (Telegram routing), so never point a scheduled task at a laptop job session; a Telegram note for one goes to
+Ralph to open that session himself.
 
 ## The 4 steps
 1. The cloud session puts the input files in `Laptop handoff/<job>/in` (Composio upload route, size checked) and
