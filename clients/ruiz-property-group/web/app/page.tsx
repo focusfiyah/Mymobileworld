@@ -27,7 +27,7 @@ export default function Home() {
           <div className="mt-8"><QuickCard /></div>
         </div>
         <div className="relative lg:col-span-6">
-          <Photo src="/img/hero.jpg" alt="Brownstone homes on a tree-lined New York street" ratio="aspect-[4/3] lg:aspect-[4/5]" />
+          <Photo src="/img/hero.jpg" alt="Brick row houses on a sunny street" ratio="aspect-[4/3] lg:aspect-[4/5]" />
           <div className="card absolute -bottom-6 left-4 right-4 flex flex-col gap-3 p-4 shadow-float sm:left-auto sm:right-6 sm:w-80">
             <p className="font-display font-semibold">Serving the New York tri-state area</p>
             <a href={TEL} className="btn btn-dark whitespace-nowrap text-sm">Call {PHONE}</a>

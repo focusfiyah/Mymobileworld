@@ -2,7 +2,6 @@
 
 |file|photographer|page|
 |-|-|-|
-|img/hero.jpg|Yura Forrat|https://www.pexels.com/photo/sidewalk-in-rain-in-new-york-19928114/|
 |img/keys.jpg|Thirdman|https://www.pexels.com/photo/a-person-handing-out-the-keys-8482871/|
 |img/living.jpg|Beyza Kılıçdere|https://www.pexels.com/photo/bright-modern-living-room-with-soft-white-interiors-29012619/|
 |img/townhouse.jpg|Curtis Adams|https://www.pexels.com/photo/home-exterior-in-a-suburban-area-10628470/|
@@ -17,3 +16,4 @@
 |img/kitchen.jpg|Curtis Adams|https://www.pexels.com/photo/modern-kitchen-in-white-colour-5502219/|
 |img/apartment.jpg|Sasha Zilov|https://www.pexels.com/photo/charming-brooklyn-brownstones-in-fall-30726437/|
 |img/reno.jpg|Jaime Joel Vargas Huacre|https://www.pexels.com/photo/modern-living-room-renovation-with-ladders-39722101/|
+|img/hero.jpg|Zion Smith|https://www.pexels.com/photo/charming-historic-row-houses-in-washington-dc-38500470/|
