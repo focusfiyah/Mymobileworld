@@ -18,7 +18,30 @@ Drive folder id: 1SjtwipPwzhL-7LTTPO1InPFdMuLVoEdV
 - **Drive = bridge.** One subfolder per job: `Laptop handoff/<job>/in` (files for the laptop) and `/out` (results).
 
 ## One session per subject (Ralph 2026-12-04)
-"Moving forward always create a new session so that it's not confusing and easy to find when needed", refined the same day: "only start a new session on laptop if it's a new subject. If it's a continuation of something we are doing it can stay in the same session." A NEW subject gets a new session on the laptop's bridge environment (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the subject; prompt = the LAPTOP CARD). The next step of the same subject (Then You Decide PART 8 clips after PART 7, a redo, a follow-up) goes to that subject's existing laptop session with send_message, even when idle; start a new one only if it is archived or unreachable. A cloud-to-laptop message needed Ralph's one-time trust OK (given 2026-12-04). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+"Moving forward always create a new session so that it's not confusing and easy to find when needed", refined the same day: "only start a new session on laptop if it's a new subject. If it's a continuation of something we are doing it can stay in the same session." A NEW subject gets a new session on the laptop's bridge environment (create_session; environment = the DESKTOP-O3O9AFK bridge from list_environments; title = the subject; prompt = the LAPTOP CARD). The next step of the same subject (Then You Decide PART 8 clips after PART 7, a redo, a follow-up) goes to that subject's existing laptop session with send_message, even when idle; start a new one only if it is archived or unreachable. Cloud-to-laptop messages and new laptop sessions go through the Laptop hub (next section). First job: "Twin week 4 Flow clips (R4-R6)" session_01Y1Pt3pUbiokaEP6SvMoVpc (12 Flow clips via the Chrome extension).
+
+## Laptop hub (Ralph 2026-12-06: "Yes, set up the hub session and save it")
+Why: the trust that lets a cloud session message or create a session on the laptop is approved per CLOUD SESSION,
+not per device. Tested 2026-12-06: the fresh session "Trusted device issue" was refused
+(`elevated_session_untrusted_device`) although Ralph had approved another session on 2026-12-04. So every new job
+session used to send him a new trust card.
+
+Hub: cloud session **"Laptop hub"**, `session_01Y1Pt3spKDSd4NYSmETsEFk` (created 2026-12-06, repo Mymobileworld).
+Ralph approves it ONCE; it is the only cloud session that talks to the laptop.
+
+How a job session uses it:
+1. Put the inputs in Drive `Laptop handoff/<job>/in` and write the LAPTOP CARD as usual (its "message the cloud
+   session" line names the JOB session's ID, not the hub's).
+2. `send_message` to the hub: `HUB: <subject> | from <job session_id> | new subject or continuation` + the card
+   (or the follow-up note, or Ralph's OK for a paid laptop step word for word).
+3. The hub finds the subject's laptop session (one per subject) or creates one on the DESKTOP-O3O9AFK bridge
+   environment, passes the card, and answers with the laptop session's ID.
+4. The laptop reports "LAPTOP DONE: <job>" straight to the job session (laptop-to-cloud messages need no hub).
+
+Rules: never ask Ralph to approve trust for any other session; if the hub is archived or unreachable, create a new
+hub, have him approve it once, and update this section and the CLAUDE.md rule. Never fire a scheduled task into the
+hub (approved sessions refuse scheduled firings: the Zernio task broke that way on 2026-12-04). The hub never edits
+cards, never spends, and holds a second Chrome job while one laptop session is using Chrome.
 
 ## The 4 steps
 1. The cloud session puts the input files in `Laptop handoff/<job>/in` (Composio upload route, size checked) and
