@@ -63,8 +63,10 @@ for s in SHOTS:
         vf = CROP.get(s, "scale=1080:1920,setsar=1")
         if s in ZOOM:
             z0, z1, fy = ZOOM[s]; za = z0 + (z1 - z0) * done / tot; zb = z0 + (z1 - z0) * (done + dur) / tot; nf = max(1, round(dur * FPS))
-            vf += (f",scale=2160:3840,zoompan=z='{za:.4f}+({zb - za:.4f})*on/{nf}':d=1:x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*{fy}'"
-                   f":s=1080x1920:fps={FPS}")
+            T = f"(t/{dur:.4f})"   # 0..1 across this piece (after setpts reset)
+            Z = f"({za:.4f}+({zb - za:.4f})*{T})"
+            vf += (f",scale=w='2*trunc(540*{Z})':h='2*trunc(960*{Z})':eval=frame:flags=bicubic,"
+                   f"crop=1080:1920:'(iw-1080)/2':'(ih-1920)*{fy}',setsar=1")
         done += dur
         fl.append(f"[sv{k}_{j}]trim=start={p['va']:.5f}:end={vb:.5f},setpts=PTS-STARTPTS,{vf},fps={FPS}[v{n}];"
                   f"[sa{k}_{j}]atrim=start={p['a']:.5f}:end={p['b']:.5f},asetpts=PTS-STARTPTS,aresample=48000,apad,atrim=end={p['b'] - p['a']:.5f}[a{n}]")
