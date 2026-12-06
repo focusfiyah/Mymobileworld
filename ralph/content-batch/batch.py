@@ -28,6 +28,9 @@ HEAD = ("Vertical 9:16 talking-head video, 8 seconds. Image 1 shows the man: sam
         "Image 3 is the room he is in: the whole background is that room only. Image 1 is only for his face; its plain grey backdrop and anything from the place it was taken never appear.")
 ACCENT = ("Accent: US English only, a natural General American accent from the first word to the last, including short words like \"A\" or \"B\". "
           "No British, Indian, Canadian, Australian or any other accent, and the accent never changes mid-line.")   # Ralph 2026-11-23: R3_3 came back with an Indian accent
+FACE_LOCK = ("Face lock: he is the exact man in the reference images in every frame: same face shape and width, same eyes, nose, lips and ears, "
+             "smooth bald head, same rimless glasses, same short black beard shape. Never slimmer, wider, older or younger, never restyled, no grey in the beard.")
+# Ralph 2026-12-06 (tapped "Yes, save it"): in EVERY twin prompt on every tool, before the spoken line (TAAFT reads text after the line aloud)
 TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. "
         "No music, no sound effects, no captions, no on-screen text, no brand names or logos anywhere, no other people.")
 

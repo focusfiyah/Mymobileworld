@@ -3,7 +3,7 @@ Routes (Ralph 2026-12-06, tapped): Flow (42 credits) for the 4 in-ear product sh
 Ralph's own phone clips for the case shots (his hands only)."""
 import json, sys
 sys.path.insert(0, "../../ralph/content-batch")
-from batch import ACCENT
+from batch import ACCENT, FACE_LOCK   # FACE_LOCK: Ralph 2026-12-06, every twin prompt
 COLOR = "matte black"   # Ralph's photos 2026-12-06
 HEAD = ("Vertical 9:16 video, 8 seconds. Image 1 is the man's reference sheet: same face, rimless glasses, smooth bald head and beard, "
         "clean cut exactly as shown. His body is athletic and fit: a completely flat stomach with no belly and no protrusion of any kind, "
@@ -64,10 +64,10 @@ kit, txt = [], []
 for sid, v, route, bud, room, shot, line in SHOTS:
     spoken = line.replace("2 a.m.", "two a.m.")
     if route == "FLOW":
-        p = HEAD + BUD[bud].format(c=COLOR) + ROOM[room] + "Shot: " + shot + " " + VOICE.format(spoken) + ACCENT + " " + TAIL
+        p = HEAD + FACE_LOCK + " " + BUD[bud].format(c=COLOR) + ROOM[room] + "Shot: " + shot + " " + VOICE.format(spoken) + ACCENT + " " + TAIL
         imgs = ["1 Reference Sheet v3", "2 earbuds_ref.jpg (Ralph's real set)", f"3 room_{room.split('_')[0]}.jpg"]
     elif route == "TAAFT":
-        p = TAAFT_HEAD + shot + " " + LIGHT + " He says: " + spoken          # spoken line LAST (TAAFT reads any text after it aloud)
+        p = TAAFT_HEAD + FACE_LOCK + " " + shot + " " + LIGHT + " He says: " + spoken          # spoken line LAST (TAAFT reads any text after it aloud)
         imgs = ["Reference Sheet v3", "Glasses 01"]
     else:
         p = shot; imgs = []
