@@ -1,0 +1,782 @@
+{
+ "unit": "houseoframeau/sleep-earbuds",
+ "repo": "Mymobileworld",
+ "sets": [
+  {
+   "set": 1,
+   "date": "2026-12-06",
+   "files": {
+    "houseoframeau/sleep-earbuds/clips/A1.mkv": [
+     5206824,
+     "164a913aeea708f3188c0c5a32465eebdcb9140e148052bd44c89251f39c3fb6"
+    ],
+    "houseoframeau/sleep-earbuds/clips/A3.mkv": [
+     9323290,
+     "19e7effad146ab1b25873a1b108dcbcebd64214d0ae41c6359ec0f46525f406b"
+    ],
+    "houseoframeau/sleep-earbuds/clips/A4.mkv": [
+     5159836,
+     "871f019744b2ce35449b29de95b1773d403bd7f55d3d702b468c4ba90f45009c"
+    ],
+    "houseoframeau/sleep-earbuds/clips/A6.mkv": [
+     4241765,
+     "8b060a2757e4e86d5059d9a32cd81e90d42abe4cea654d94b9071244bbe9a56a"
+    ],
+    "houseoframeau/sleep-earbuds/clips/B1.mkv": [
+     5707039,
+     "bd766091d70e99b46cc60e3d99323640ad97d8bfdf915e884483deb0e439e503"
+    ],
+    "houseoframeau/sleep-earbuds/clips/B3.mkv": [
+     7493061,
+     "009de3a8ed263e9f7235c92566e6588beb7111eddb425045f961ad1a944c5f21"
+    ],
+    "houseoframeau/sleep-earbuds/clips/B4.mkv": [
+     4188954,
+     "c626e42fb60550cc91ddbc774fc104c0386848517917612c299f22c1a45e36b4"
+    ],
+    "houseoframeau/sleep-earbuds/clips/B6.mkv": [
+     8200612,
+     "1546aaf6aa898e9613a58e5fee09744be038ca5b304d50c440ccdd93885d4b71"
+    ],
+    "houseoframeau/sleep-earbuds/cuts/A.mp4": [
+     151463467,
+     "06745ec96546a53f71a026c492c353892e6042e3887d649db28292fe6f1a6f87"
+    ],
+    "houseoframeau/sleep-earbuds/cuts/B.mp4": [
+     133024269,
+     "c81ba764abb77227ef5cc6cbf6d39b556df35434077864032fc15fa93a04b88b"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/cand/pb_1715054.jpg": [
+     236604,
+     "57242618b2ba35f205f75ed02c824d4127baabdbc189a4a7032c169ca37b2598"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/cand/pb_6995691.jpg": [
+     183730,
+     "362288edf3a56df00b1dba556696f4541b16ecdcaaf89842c18e140569c426fa"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/cand/pb_8765477.jpg": [
+     214708,
+     "f48f1e81ab018b8890e70bc9b9fbad2628cfe8df3c5f0ffa3eacec61ef6556cf"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/cand/pb_9181557.jpg": [
+     558332,
+     "e6802c2f4c0bbd636d980f54e67bcdf42956e4491d339b18c3f072217b2e3f8f"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/cand/px_14440147.jpg": [
+     650206,
+     "288a71010b7c243b65edf0548b10d5378313b12978b9addc0157fd77a6c3d021"
+    ],
+    "houseoframeau/sleep-earbuds/gyms/contact.jpg": [
+     108676,
+     "ba846d61c67dbe2af8a249ed8bbb0eb9fe3c7ddb29341a6a5287ba694f6d30ff"
+    ],
+    "houseoframeau/sleep-earbuds/kit/in/earbuds_ref.jpg": [
+     188011,
+     "47acc1fdd75a46e2f081a7b4bbf1bb6c6fbf82ca42d8a5f49254d5bd81e679ba"
+    ],
+    "houseoframeau/sleep-earbuds/kit/in/room_bedA.jpg": [
+     235120,
+     "c7e90482024e25f0271ea62cd2a0cbd49aa7843f5395b07c402abe445a3b5fb7"
+    ],
+    "houseoframeau/sleep-earbuds/kit/in/room_bedB.jpg": [
+     393898,
+     "0270492219eb1a2e6a9fd3269bb25229b95762f6df9e4cf6db61486703a8d44c"
+    ],
+    "houseoframeau/sleep-earbuds/kit/in/room_gym.jpg": [
+     705483,
+     "b7b9fe828c287c6163e0c00edcebb887fca1912832a7d67ed18bc7650227b063"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A1.mp4": [
+     1658611,
+     "7b8fd15ff44f16baa5f8c7c1d1df8ca650341bc25f825ea79c7c8cf1a25cd18f"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A1_v2.mp4": [
+     1891096,
+     "563719edd767934fb99f0cbd79cf6eb7a2f1644235f56750671ecff6c4d98adf"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A1_v3.mp4": [
+     1711835,
+     "c5bb518b9df93ca0a45c517214388eaf228500e13dbc64643fca246885426622"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A3.mp4": [
+     9021149,
+     "a7e8a6bc942683d6f83bffdf5aadb7d4abd6768c16bd2bec6e0261f27700c6d5"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A4.mp4": [
+     6527340,
+     "bd28e7ac352175f28cf90be3533c0e8a9e235e5ff2279c335af099185181da97"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/A6.mp4": [
+     1408959,
+     "cc8b5ca8ae63efb56c6203e65ccf9829367c91854989a3016ff61cbcdf1057b8"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/B1.mp4": [
+     1883872,
+     "a46bf992b06ddf36a535260054a84589eb8de96e8420bb830be910d67e0970b5"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/B1_v2.mp4": [
+     2008956,
+     "ff1bdde8d34eccd4d4def2e3d9fc0321b89cb7e5b8498c246d3858d44f56f25d"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/B3.mp4": [
+     6888438,
+     "6faa8ff9d4401ff73ec31c9d40c918199c5ceeed264f57727814e01fcb0459a3"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/B4.mp4": [
+     3998626,
+     "b1e12688fbaf3b9eedd053745fdc63f959b2f466762daa8e19ecce209a890d8f"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/B6.mp4": [
+     2626696,
+     "4f888ff63ed72bfde44f6cad96e39635c655bd28e096b257403222b9a502d02e"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A1.jpg": [
+     97901,
+     "ef91356ac22fbca1d385030aefc959308c93d633fbca103fdcd512582b84995c"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A1.wav": [
+     256078,
+     "cb3eff14ccdf51017c8772da2cc116744ec31fc3fdaffd38e03f1b637cb3c0db"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A3.jpg": [
+     121082,
+     "8af50d225a60d824356a2f76d002aaa454c66fa36b15666a653a413d0a8c56d1"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A3.wav": [
+     251300,
+     "d75a834130614ac9d42079628fba954066dd35a4de588561a6130e12a1edd45b"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A4.jpg": [
+     113968,
+     "e3f4958dfd3a48391085f81c70c0cc51aeaca8713f86ca06aacaaec28aab2954"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A4.wav": [
+     251300,
+     "aad3aacb64e9b9bc3c240814e818986b9aa386a71835424027cf2d0a5ee23620"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A6.jpg": [
+     96624,
+     "551cced1860ee7b72b71e9183fe25f64cbe2343754ecfe4b2a0a73f77adec5d3"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/A6.wav": [
+     256078,
+     "754d3315d3ee1051fcecf42a0b2ada45bf481abab0a30fe574f07e5801b568d6"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B1.jpg": [
+     93891,
+     "c94332fb317e76a5158aa88ec1ee079ea452643c4514ce5fc1669df21db5f752"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B1.wav": [
+     256078,
+     "4eee9daad037546264a600f306ae626a1e704bec36d1ea134662244b674fa8c5"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B3.jpg": [
+     88755,
+     "8fcd60a5af6f4bd4591654ebf11b238e5ced8a17e8b0fb8fdd6dd098ae7d1ac1"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B3.wav": [
+     251300,
+     "747adb4eef744c3f756243144d684d95e476dd6676ab614b5db4f5ed4efcfea5"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4.jpg": [
+     104822,
+     "2fa722739de84443981a55d4a61e45dd8b051cbc7a8cd94af694661e8e0ad443"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4.wav": [
+     251300,
+     "1349735fdf6dc2c865b95d3c9190fa8341e0af43b224029982b09d5bae8626cd"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4_2.0.jpg": [
+     19946,
+     "bb07fabf9ef1b63207d7fcb8f8eb0509029ebd30f05173c192b07345f491da52"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4_2.8.jpg": [
+     17737,
+     "6123101c4d89b00182b11b6963d416d44c2b4701f1359990148381fb2e067a74"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4_3.4.jpg": [
+     17301,
+     "f6592aa637e94a93ca2ffa8b47725ce09336f32fe274de9deb25090e5c497c29"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B4_ear.jpg": [
+     49623,
+     "eeb79c5dee51f3249c0b33cc6753a81b4057d3fd814b5ca265d0443ff9a65aa5"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B6.jpg": [
+     137809,
+     "e2d2959feff9612a305bb662afc4fcbb18125501a6194137597335a8d3b2cdc0"
+    ],
+    "houseoframeau/sleep-earbuds/laptop_out/qc/B6.wav": [
+     256078,
+     "f5db205e025523c82a5ffe432f34fd6cc67551fa8fb8a647c502f916e6f12d3f"
+    ],
+    "houseoframeau/sleep-earbuds/overlay/sleeping_face_3d.png": [
+     44597,
+     "c7d1cd5d04ae7214b6ae92b9802b6c860729c755da0020ccec22c7c8171f18fa"
+    ],
+    "houseoframeau/sleep-earbuds/overlay/wrapped_gift_3d.png": [
+     31757,
+     "fc9c446401c9fb347f4e9f47e6023247208126047d9ec32059d5e14e127fb562"
+    ],
+    "houseoframeau/sleep-earbuds/photos/r1.jpg": [
+     46858,
+     "1bfe73bc517d5e2f37663f77800fe8f2e3b3d4f613df9591ce3c66e27c7511a5"
+    ],
+    "houseoframeau/sleep-earbuds/photos/r2.jpg": [
+     63859,
+     "61fdce31664542e631b21e01075d3a960537b27753bd961c570877cfd9eac5a4"
+    ],
+    "houseoframeau/sleep-earbuds/photos/r3.jpg": [
+     72244,
+     "a61817a3cd0f79a27e0c3cb9c0b99364c4db1c60f288769c6cee54b41231231f"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/001.jpg": [
+     9039,
+     "40e2a721638f450ab539fc4b413b8415195eaf4f7b32d3ce6a53874e1ca238e0"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/002.jpg": [
+     12344,
+     "b997431984f3c5eea5fd6e85cef49d6546d285e3976da0cb3737f256612a1b4b"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/003.jpg": [
+     11667,
+     "d210b6d05c017790769a15740d72b031afc88733cac55df42afabb6fa5ea253d"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/004.jpg": [
+     11270,
+     "88e434550e9cff6effea319dd16a62e0d9d3a5bfe408b1ea5a68b9a3879d8286"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/005.jpg": [
+     13248,
+     "55380081910e3eebca5adf1f440167562eda6397e4678abcc8a8dd0353cedd46"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/006.jpg": [
+     11726,
+     "4176daa50706147eccb6c2cad7eaad2c2ed742c1d99c07165ac9a6975e9feb95"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/007.jpg": [
+     11684,
+     "77832a67cb4e01af3872fd44203d36d5b335ce9a9b67b3f20c61a556b7b5e7e7"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/008.jpg": [
+     11661,
+     "aaab772a1f76c689595a1ffcf8824f9968d91c37f972c26eedf669deb9caaeb7"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/009.jpg": [
+     11081,
+     "66fcea8561f9b8573d88c655ad37669d289f42c9dcfe027758875eea036e1344"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/010.jpg": [
+     11429,
+     "555e3fb9a3cd28daeac309ef7533f750c1fcd24953617c523ff4c080598a41f2"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/011.jpg": [
+     11939,
+     "f0e800625f2267df65a6217b16d1816579f14c491647f3944ac7502f6ac7dc67"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/012.jpg": [
+     14435,
+     "edbc1b94f49cbc86f745d6ebd7f50168aa9eac1c02a677acc9712cd825cadc17"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/013.jpg": [
+     16176,
+     "d5d04818f7fa6490132f72997308e04845ccf2c0fe9b119698256b8b14bbe93d"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/014.jpg": [
+     15963,
+     "7f06e9f9bf252b7bfda79831afaff869f5cf26109627a7a9c315903fcd90f8d0"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/015.jpg": [
+     15030,
+     "f569a69a5824ba5e628ce05bed8eb56e8be5160786b175db24b4f7100d969522"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/016.jpg": [
+     15535,
+     "c5e44fc71fbbafb32ba42e88c8662765b006da615228963a04c7b7a7c576920f"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/017.jpg": [
+     14905,
+     "beeee44ace1a207480e45a40bbaec4641f0ec0a73de5eac165e288f644c21b49"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/018.jpg": [
+     16590,
+     "f122e05c8e8904dbc922564d9a3195f32557e49118d484956de2fc5270f993c6"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/019.jpg": [
+     13041,
+     "21f06642ec0ba9518cc805a1fb5889b96cd51e03a6390100d7cdde58b428e3ac"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/020.jpg": [
+     11006,
+     "b19a1bfb2d620ddaac61132905573a1d6eda1380736eb5829048fd8065b11b58"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/021.jpg": [
+     12672,
+     "a46b91bb8dbb090ef76c7de0d570aeb5a10f1a591320d4e714884ddfa134d9ab"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/022.jpg": [
+     11233,
+     "270234ab7a4cbb4759034566fcaaa73cbe4deaea836da4e392d82d2ef66f89d3"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/023.jpg": [
+     12008,
+     "100b03f3bbb0551e6efe27d22a44d8491eb9d20e98aeaf2f1f4df4bee31c9cde"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/024.jpg": [
+     13681,
+     "e671fc1322ed1e448a0d16ed2b68fef2f69bede8a13a6d9db7f6a6a2d28ef528"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/025.jpg": [
+     13370,
+     "c46c33ca76322d02669ba650778c8877e90bf0c0b8faa6c12467a3efe79cf7d7"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/026.jpg": [
+     13015,
+     "6dfdc25f0a9434cee324cbd867b18fbf3bd142a9d8e407a0efa10abb7daf1194"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/027.jpg": [
+     12358,
+     "7f9a493a5e600cf63493ee0c61525214ebbe8dc8dac0d0b36b278ee0f0240042"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/028.jpg": [
+     11350,
+     "1fe0078a92fc9d8045492b51618d9385d5b34ce5923d14eb9825994aba1b0752"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/029.jpg": [
+     14127,
+     "3c1377a5a0d074cb869a3f1dc7af7e35e61e3c347ff8877b50d75e0f1ed9f3db"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/030.jpg": [
+     14897,
+     "9aab2d3401f4daf4f5a5b710841d0808217bc519be5c7d37ac6beda3f56b833a"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/031.jpg": [
+     16465,
+     "394f905db44480fd198caafa152473063df679a5d2e8bca503ea0b02dd3e50ee"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/032.jpg": [
+     16210,
+     "67ac2f2f5ee23f442bcf4dfb6fa43a6dcff34238af112d563cf6e5373c3b4a47"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/033.jpg": [
+     15506,
+     "6fd63f7a0ad00d524afdbc44e936c6461629cee21db8801ea7e2646604b2f882"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/034.jpg": [
+     16027,
+     "3e13e71dd69dcf63777eee297eab882f5b964ad1d1c7bf40b58cbdb5f09d1e46"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/035.jpg": [
+     13907,
+     "9d946901254099c7c116a44698bd1602f8856cdbef8298a7ff33b5ecb5860769"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/036.jpg": [
+     12577,
+     "436a84f4a92d650b236a0e8370af0714e3c2a432a593cfe59494261e891535d6"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/037.jpg": [
+     13438,
+     "26f687fa72b87b1fac7c9477e016604500fc88d6e69f26245b513f7a40e41b37"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/038.jpg": [
+     13410,
+     "8d169ce7a5a9c4d36e42d336d765fbb40232cbe16b4ab327d274b300e2d3f50a"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/039.jpg": [
+     13073,
+     "b29fb3669aff503ca77e7da02f1426f50a16537c4096a7fcdb1cb21b0e4a0cdf"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/040.jpg": [
+     12751,
+     "28bd68fbf9cae6466924935cbdd19fba82633840a09e66eaa00445e50d61b17f"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/041.jpg": [
+     16266,
+     "4a0babbf85e0ceb184787365d18194d5d74aa80b908659b9200ea47effbdf211"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/042.jpg": [
+     16505,
+     "0485c23a9194e152063e757545885f05572e12ae616aedecc2ae4f5cd70bb0e9"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/043.jpg": [
+     14668,
+     "78d5a80ee68ac495aee2c023b65a3d7a40633a0a597b198016d7066a87601ada"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/044.jpg": [
+     16441,
+     "504db8c7aff4011c8d54bc6c92ab32ea5eea1bf93ed2ddccfdc58d8bc26652de"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/045.jpg": [
+     16853,
+     "8e806ee11d6fdd9e7a05ec01afc8ebfd1bb411957041c238e06593e618758a8f"
+    ],
+    "houseoframeau/sleep-earbuds/raw/f/046.jpg": [
+     17028,
+     "cee5edb3af82ee29d6b0ce3202ff9e654ca5b11993dcb1dc1094134cb76ebff4"
+    ],
+    "houseoframeau/sleep-earbuds/raw/full12.jpg": [
+     47345,
+     "7c06dea7c3d1c396422c7531e7a8be4efaf271ffe8ddb11bd8ad26efb5217bf3"
+    ],
+    "houseoframeau/sleep-earbuds/raw/full41.jpg": [
+     57499,
+     "65fc550872027217272fe17d51d8ec5bc8745d010c172577293da9a1a5b5fc2d"
+    ],
+    "houseoframeau/sleep-earbuds/raw/ralph_orig.mp4": [
+     109691609,
+     "214c1ac4cf4abab42137159f2b3b6ff6314ef3c78ec13d8a2c479b7e6d2c88ff"
+    ],
+    "houseoframeau/sleep-earbuds/raw/sheet.jpg": [
+     212479,
+     "820c1c8e9c3c9c744ab6df4a410312c9d6b65790daf1a9fcf0a3019e7130304e"
+    ],
+    "houseoframeau/sleep-earbuds/raw/sheet2.jpg": [
+     72047,
+     "8bf56dea9b019ddbc2f00a55da8ed163d1fa05124680550aae897971f329ff0a"
+    ],
+    "houseoframeau/sleep-earbuds/real/A2.mp4": [
+     5441829,
+     "de3e0c14fbf7652c3980b0b9fd70809d7947a89036fcaf82532130e86daf889e"
+    ],
+    "houseoframeau/sleep-earbuds/real/A5.mp4": [
+     5250243,
+     "65509105081f5026ad614703d40b47454c6ad2e7498c779f99ed785c396445ae"
+    ],
+    "houseoframeau/sleep-earbuds/real/B2.mp4": [
+     4814850,
+     "f6efe286c09127d4d8733e988f4e2c3b6272b6f0cd021d3532a524286c65f0ad"
+    ],
+    "houseoframeau/sleep-earbuds/real/B5.mp4": [
+     3236781,
+     "37ae0d7bba743e09ffa46eb7eadd7668359a6ae31e02f1c57fbb7154f788863c"
+    ],
+    "houseoframeau/sleep-earbuds/real/sheet.jpg": [
+     70366,
+     "a8bddf9b5acdf1ee0088b6de0210c2ecd116a3dd37481fd6527f74bab8c727d6"
+    ],
+    "houseoframeau/sleep-earbuds/real/sheet2.jpg": [
+     44386,
+     "9e24b94691cb277788f3479eb30daa9eeb074fba431f368e686ee4d0cf4a13c3"
+    ],
+    "houseoframeau/sleep-earbuds/research/ralph_photos.jpg": [
+     201474,
+     "845f3f695789eeea428e772dfdc88a96877fd9066b2178fb87904f63398d156f"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s1.webp": [
+     40762,
+     "78a5e98cef79b8cc3c21bf5fad2d9c114094a3175559f9b9c448f337c339c14a"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s10.webp": [
+     24424,
+     "3b6009da861cf3c0b1b54efe5e3513b5e0a1b927da7957902b809c67cc5103d9"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s2.webp": [
+     32066,
+     "a5aa8dc98ea8b7c44ee5b229b8e7d591683eee7ef3492738da543a61b2db4203"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s3.webp": [
+     42556,
+     "4ec5ada45c9539a856ef451c723fab9f0dee673bdb10e2a476663c10c8605811"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s4.webp": [
+     40406,
+     "be72c343f9c9e43e9b8feffc8ecd1c37dc24535543ff422ffd99e6233fda6642"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s5.webp": [
+     29790,
+     "06273cedbb398f8f746e9792718addc66a66345110920c56772c445a8caca138"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s6.webp": [
+     49212,
+     "d456c76c52a8cebbf1ee9218a2a37d41793090a33b38d14a62418f64113e7f6f"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s7.webp": [
+     36270,
+     "903c03741a8e44b1db0602df74e0692b4e9e6f3134bc2b28ff31ed8a0bd1f009"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s8.webp": [
+     35040,
+     "52c97ff7000312bf3ef6f441cef2bdf5c7e8134a4cf64c67130cdc5c655edfbe"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop/s9.webp": [
+     22668,
+     "8b55895f3347d9ebf1c79d36378fe3f944a39e625bafe0b4eba9fc6e63a05ec5"
+    ],
+    "houseoframeau/sleep-earbuds/research/shop_sheet.jpg": [
+     227095,
+     "a55045196aef67d89666d0d6421d46f7c7cbf19523b815660549b01bb1d0b369"
+    ],
+    "houseoframeau/sleep-earbuds/review/A2.mp4": [
+     5441829,
+     "de3e0c14fbf7652c3980b0b9fd70809d7947a89036fcaf82532130e86daf889e"
+    ],
+    "houseoframeau/sleep-earbuds/review/A5.mp4": [
+     5250243,
+     "65509105081f5026ad614703d40b47454c6ad2e7498c779f99ed785c396445ae"
+    ],
+    "houseoframeau/sleep-earbuds/review/A_v1.mp4": [
+     6552109,
+     "1bbfc0ccfda98bfc6a5d0dd512a775eb25982f7f0002ff55851de64a6354400b"
+    ],
+    "houseoframeau/sleep-earbuds/review/A_v2.mp4": [
+     6453818,
+     "864949f3f5c4d4cc1ddb31dcfedf57fac2b96f882b2d8b697c89c6f67cef6878"
+    ],
+    "houseoframeau/sleep-earbuds/review/B2.mp4": [
+     4814850,
+     "f6efe286c09127d4d8733e988f4e2c3b6272b6f0cd021d3532a524286c65f0ad"
+    ],
+    "houseoframeau/sleep-earbuds/review/B5.mp4": [
+     3236781,
+     "37ae0d7bba743e09ffa46eb7eadd7668359a6ae31e02f1c57fbb7154f788863c"
+    ],
+    "houseoframeau/sleep-earbuds/review/B_v1.mp4": [
+     6111578,
+     "c09804c7965b20e2f4e595fe4cfb166888a0bc32762e7d6f886d5a63d817b88a"
+    ],
+    "houseoframeau/sleep-earbuds/review/B_v2.mp4": [
+     5967116,
+     "7c222973c26ccfbaf8fd3c77b8fe1e8a368d4dc281760c3af5d17009984c6d58"
+    ],
+    "houseoframeau/sleep-earbuds/review/shop.jpg": [
+     116094,
+     "d754c9c872ccc0308ba0253ad2ed3770925bd099dbb6fcd53650429d1b252f61"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/pb_4167971.jpg": [
+     235451,
+     "ad4d67cff56c56ca9ba9bf32582b62d75de8b855499cab29a4d4469669be5290"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/pb_4226020.jpg": [
+     202295,
+     "9f00bdaa3781dd19f3153e9f84867ab51010069b5c2282ffd192628147f9f2b7"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/pb_778427.jpg": [
+     264867,
+     "26a145862e856be506df4c5171c1a6c3f6fd3705f827439cef7de35266901155"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/px_15743375.jpg": [
+     307792,
+     "ed04389b9c8599d6361a1894f303c2b7b0fd040952812148f9eca7559e433e2c"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/px_30752776.jpg": [
+     443957,
+     "fca313789ca8c8072b54a2fcbd2651aa7f8dea32330c54cbb6acf0b2a826ba35"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/px_37323045.jpg": [
+     393620,
+     "78e2b7ecf6f7f3329a675493ab8d38aeac0caf98a6601d85dc6751787ae30315"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/cand/px_5824518.jpg": [
+     707762,
+     "15ef0313cd36bb45bb85b31ccc1dd73edacef091863ef2c0b54510c2c4225f0d"
+    ],
+    "houseoframeau/sleep-earbuds/rooms/contact.jpg": [
+     153081,
+     "4e28dd39e50c2dfe80f347cd61406c7919da1d45e15239cf54aaa14eca82854c"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A1.mp3": [
+     76947,
+     "d81944e0c3750c837525beae72bf91c060abe18e7c3d6e87bc916cc03d7415a2"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A2.mp3": [
+     55213,
+     "5948235db93ec695512e264d7e0dbca74677b6044f05ed757e41506318f8d538"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A3.mp3": [
+     94083,
+     "c6551c84b87bf14223628678201c87552a65026c8ae75651d15a13401b8e0173"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A4.mp3": [
+     61065,
+     "c038b539a4fb28fb0a346b37e921131408706a57eab32a77a25295276ff1c3d0"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A5.mp3": [
+     83634,
+     "ac209ef8c767f88f8d8ad732e89cdf47e58a624a78ddbdeb4926d021fc088226"
+    ],
+    "houseoframeau/sleep-earbuds/voice/A6.mp3": [
+     75275,
+     "02149054340dd9a622ebdd4e68d4aa4a24c33b7b974fb3f139da79257bbed1d9"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B1.mp3": [
+     77783,
+     "501347119397b4d8aaeaa1c4342a5568520b53d2daca450ce5a2193708f71e12"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B2.mp3": [
+     49362,
+     "0952ac59cbacbee0fa733c12652517f14c8c7ed6a48db132f16c2fe6c61363cc"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B3.mp3": [
+     91158,
+     "ce945d4289804a71e42107e83b065ecff1faf756158b72f4388e69538691e180"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B4.mp3": [
+     68588,
+     "33a8890f93cf56c394061d3cbd828a0a31eb9f88bae7c20f0f32e7d89d1b66cf"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B5.mp3": [
+     42674,
+     "3003c098a5acf201840ec408e55fc9c662135db0f868c12b83f15811b7fe1f49"
+    ],
+    "houseoframeau/sleep-earbuds/voice/B6.mp3": [
+     89486,
+     "1b5692c770be6277f0f0e8e748edd9d0720f1b528da502d4b155e8faaa4870b5"
+    ],
+    "houseoframeau/sleep-earbuds/work/A1.wav": [
+     151658,
+     "e17b36bed0ce7901e6965dd36bcbc44548989f8b1dc209f3cd1a7bf6178d975b"
+    ],
+    "houseoframeau/sleep-earbuds/work/A2.wav": [
+     108562,
+     "0dbcce8ac1a988c360e18ae6362a102dced7454c8c48ad79f3b1e2b3283f2f51"
+    ],
+    "houseoframeau/sleep-earbuds/work/A3.wav": [
+     185838,
+     "f2acc693761e979e09cec162b3506df6502ad3c9ed0da24f39ff5ddf71ef90e9"
+    ],
+    "houseoframeau/sleep-earbuds/work/A4.wav": [
+     120450,
+     "4446eebbca641d647839200a2f13cfe889b9f299eca7deed312d1339a7622876"
+    ],
+    "houseoframeau/sleep-earbuds/work/A5.wav": [
+     165032,
+     "515eb353a633987f3381df9e6ead96d48d46a0c096afa7adcbf25dc79ec841b3"
+    ],
+    "houseoframeau/sleep-earbuds/work/A6.wav": [
+     148686,
+     "a705d1f75206af9c98b68476192a10b0de44ef4e506889efe741b537b5b199a9"
+    ],
+    "houseoframeau/sleep-earbuds/work/A_f0.jpg": [
+     31660,
+     "9b1b2d6fcddbe9ff60d057f7a7c17660c47508a69dd192fb075f6e706ade5477"
+    ],
+    "houseoframeau/sleep-earbuds/work/A_joined.mkv": [
+     30559793,
+     "0bff98456f0f030fafad0484bca8208445b65f7eba222a8ba9f64cb1f63341a9"
+    ],
+    "houseoframeau/sleep-earbuds/work/A_pre.mp4": [
+     24241982,
+     "344c40a2a92551a25ead8c7f95fa5004ec7afe9e9011910f936edf632d0c8848"
+    ],
+    "houseoframeau/sleep-earbuds/work/B1.wav": [
+     153144,
+     "40e479cdd9484f787e0dbfabb49ef010b6c1b345aba659e58571f76a651f7591"
+    ],
+    "houseoframeau/sleep-earbuds/work/B2.wav": [
+     96674,
+     "771bd7a9f8c8ce93fd0971db4b10d10ebf84169a34c483a07853e1b5cafe5064"
+    ],
+    "houseoframeau/sleep-earbuds/work/B3.wav": [
+     179894,
+     "8df3bc347fcd52d9a35a05b0ac6bb62479506806b7ee18c891fe41517b0554e6"
+    ],
+    "houseoframeau/sleep-earbuds/work/B4.wav": [
+     135312,
+     "099168155b7f1a159cb10fceae3c48262021ca710c37632be3fb2131042f9510"
+    ],
+    "houseoframeau/sleep-earbuds/work/B5.wav": [
+     83298,
+     "6333850d9e32ef9dcaf31b28bbf6170f386aa53c5c75a7e795c0980d2e08a037"
+    ],
+    "houseoframeau/sleep-earbuds/work/B6.wav": [
+     176922,
+     "fe69f317e92c9999cd927d7080060a7953a74972dd4022ef6ad7b25ed21dfd9d"
+    ],
+    "houseoframeau/sleep-earbuds/work/B_joined.mkv": [
+     28006742,
+     "b851c2d9811b4f8a9896ef062c376593462cfce57a03f16abe18970bc1161d5f"
+    ],
+    "houseoframeau/sleep-earbuds/work/B_pre.mp4": [
+     22011672,
+     "36a61f6ff615e68466d476bb84d4994480b85c813203df960e0c81c4ddc72e21"
+    ],
+    "houseoframeau/sleep-earbuds/work/a5tail.jpg": [
+     29496,
+     "ab1a1be0f7323da927870c0e83430d96c3f0789bd70e50db73172d4c4eb26147"
+    ],
+    "houseoframeau/sleep-earbuds/work/hook_A.png": [
+     43037,
+     "28a2bec1d1a87bbd6c6ca3cd7e2323ea26fd9b4155d58eee09f2698eb0c34cf8"
+    ],
+    "houseoframeau/sleep-earbuds/work/hook_B.png": [
+     43664,
+     "caa9f9435d0c42aa574bfc3688ba426afb3ff083b69d2865fba9e7f795905590"
+    ],
+    "houseoframeau/sleep-earbuds/work/sheet_A.jpg": [
+     146386,
+     "47fa2509fbbcaf993dc63aa0e3618c70dfae13a07c317a4e1c5e9974b6f02b16"
+    ],
+    "houseoframeau/sleep-earbuds/work/sheet_B.jpg": [
+     147602,
+     "70a4d3ca509033d6f13b13d07b98df3211ff1a4b7aa77cba83440c1691d6b358"
+    ]
+   },
+   "parts": [
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part01.tar",
+     "size": 95000000,
+     "sha256": "e13bdb4b1e3fba344a1117ee1ebe0fbdc3239273cdb00b855ca96d422be33210",
+     "hosted": "2026-12-06",
+     "drive_id": "1fpyoED19Nfaos3vYxPbhbaQKoPLuS0qw",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part02.tar",
+     "size": 95000000,
+     "sha256": "f09d204a7a2d2947ef42e5ab16505dba6132ff65056302bd7481de24ac45428e",
+     "hosted": "2026-12-06",
+     "drive_id": "11ATPI8SKOyUv-HWo3zGZTmI61P3bwfge",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part03.tar",
+     "size": 95000000,
+     "sha256": "fa6afe295f9a7706f58356bfad8eb616b4a0d44336ffdb8080e04333fb9bc105",
+     "hosted": "2026-12-06",
+     "drive_id": "1q0bSI32xPxp8-ZlAq5UTFhIjlKBQnKBd",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part04.tar",
+     "size": 95000000,
+     "sha256": "8bf493b79f709b0293c0ed8cf4302f75160f4528c8d2ad08aed2e34399bf53f5",
+     "hosted": "2026-12-06",
+     "drive_id": "1cncOYi1hblAE1VJutLdnckU-ovWvOFMm",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part05.tar",
+     "size": 95000000,
+     "sha256": "8a6407dd90c141ffc71682789b4d47be5553fde8208ac2b8ed52e412220910f8",
+     "hosted": "2026-12-06",
+     "drive_id": "1uXOuYd4jygnhFVHzLlcFRmCGVK6p240N",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part06.tar",
+     "size": 95000000,
+     "sha256": "53733fd0b5706adb803a9aa5b9266adc456f7a414ea57ce301c8231d025ce0ee",
+     "hosted": "2026-12-06",
+     "drive_id": "1Lt3KdvF38U1W9LTcWj6cxH1RTzPllxYU",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part07.tar",
+     "size": 95000000,
+     "sha256": "b34432cf88b24e4c48dcbc5cea40bf80db625d92454c2ea11110531e7a8831bf",
+     "hosted": "2026-12-06",
+     "drive_id": "1ewybbSkEYI8HyCXBSadDIFc-WJUoKLgj",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    },
+    {
+     "name": "houseoframeau__sleep-earbuds.set1.part08.tar",
+     "size": 333760,
+     "sha256": "8273e4fd8bde4ec174a8aab4666eca7376950bb0d6ea51cca2ff7d5eadfa5860",
+     "hosted": "2026-12-06",
+     "drive_id": "1eGWz2NYFnozoUi1veGdsRUB5psjYh9vh",
+     "drive_folder": "1EU_I16j92Sq4ZyCpaMP8vE76LPCHCyjS"
+    }
+   ]
+  }
+ ]
+}
