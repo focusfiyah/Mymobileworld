@@ -12,7 +12,7 @@ Run from this folder. Browser checks need NODE_PATH=$(npm root -g).
   CHECK: python3 tools_check.py
   EXPECT: PAGES_OK
   EVIDENCE: pending
-- [ ] B1: Every markdown brief converted with markitdown and read from the .md (manual: list of files + .md paths in BRIEFS.md)
+- [x] B1: Every markdown brief converted with markitdown and read from the .md (manual: list of files + .md paths in BRIEFS.md)
   EVIDENCE: pending
 - [ ] B2: BRIEFS.md lists, per brief: usable / unclear / missing / conflicts with brand, Luigi's copy, free-only tools, Netlify credits (manual)
   EVIDENCE: pending
