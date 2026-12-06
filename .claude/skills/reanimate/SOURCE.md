@@ -1,0 +1,5 @@
+# Source
+github.com/NiazMorshed2007/reanimate @ 3f7a55a (2026-10-31, MIT). Added 2026-12-06 (Ralph tapped "reanimate").
+Changes: description names reference-breakdown / viral-reverse-engineering for story beats; "Ralph's use" section (motion only, our own characters and art).
+SkillSpector --no-llm: 48/100 MEDIUM, CAUTION. Findings: 2 HIGH AE1 = scanner could not fully parse scripts/easing.ts (static parse limit), read by hand: easing math only; LP3 MEDIUM on the broad description; 3 LOW. Manual review: scripts spawn only ffmpeg; network only through Playwright loading the URL you give it (capture --assets saves that page's models/shaders/scripts to .reanimate/); setup.sh runs `bun install` (playwright 1.64.1, ffmpeg-static, pixelmatch, pngjs) and, if needed, `bunx playwright install chromium`. Verdict CAUTION, installed.
+Tested 2026-12-06 in the cloud: setup.sh ready (it downloaded Chrome Headless Shell v1248 into /opt/pw-browsers, a separate folder; the preinstalled Chromium is untouched); frames.ts + compare.ts on a 2 s test clip: identical clip 0.00% PASS, different clip 98.38% FAIL.
