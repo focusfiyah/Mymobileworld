@@ -9,7 +9,7 @@ noted, so it can be re-copied on update.
 | `impeccable/` | github.com/pbakaus/impeccable, `.claude/skills/impeccable/` (skill v4.8.0, engine 0.1.18) | d34c87e | Apache-2.0 (`licenses/impeccable-*`) |
 | `polish/` | github.com/jakubkrehel/make-interfaces-feel-better, `skills/make-interfaces-feel-better/` | 35545ea | MIT |
 | `transitions/` | github.com/Jakubantalik/transitions.dev, `skills/transitions-dev/` + `skills/transitions-polish/SKILL.md` | 6a7d682 | Transitions.dev licence: free set free for personal and commercial use, no redistribution of the library as a product (`licenses/transitions.dev-LICENSE.txt`) |
-| `gsap/` | github.com/greensock/gsap-skills, `skills/gsap-*/SKILL.md` (GreenSock's official skills) | aed9cfd | MIT |
+| ~~`gsap/`~~ (removed 2026-12-07, now the standalone `gsap` skill) | github.com/greensock/gsap-skills, `skills/gsap-*/SKILL.md` (GreenSock's official skills) | aed9cfd | MIT |
 
 ## Changes
 
