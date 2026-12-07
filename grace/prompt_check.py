@@ -188,6 +188,7 @@ if __name__ == "__main__":
         n = int(a[a.index("--refs") + 1]) if "--refs" in a else None
         items = [it for f in a[1:] if not f.startswith("--") and not f.isdigit() for it in prompts_in(f)]
         probs = [f"{lbl}: {x}" for lbl, t, m in items for x in lint(t, n if n is not None else m)]
+        if not items: probs = ["no prompts found (a shots.json needs \"still\"/\"clip\"/\"prompt\" strings at the top level or under \"shots\")"]
         print("PROMPT_LINT_OK" if not probs else "PROMPT LINT FAILED:\n  - " + "\n  - ".join(probs))
     else:
         job, files = a[1], a[2:]
