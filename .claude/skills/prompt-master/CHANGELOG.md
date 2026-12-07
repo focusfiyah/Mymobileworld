@@ -15,3 +15,4 @@
 
 - 2026-11-02: Kling allowed again only for difficult shots (Ralph: "Use Kling if needed. Do not use all credits only on shots that are difficult or need it"); replaced the 2026-10-21 no-Kling lines.
 - 2026-11-03: Ralph's stack: product clips = Flow first, then Wan 3.0 720P + free upscale (Image1.. naming); Kie Omni only for edit turns. Why: Ralph 2026-11-03 "Make wan the default with our upscale".
+- 2026-12-07 (audit): product-clip route says Revana Seedance 2.0 Mini first, Kie Wan 3.0 as the fallback (Ralph 2026-12-01); the deployed SKILL.md had been edited by hand, brought home.

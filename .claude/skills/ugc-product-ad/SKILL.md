@@ -55,7 +55,7 @@ lessons below are specific to making ads:
   anchor + a real in-room photo for scale, and every product detail confirmed by Ralph in the plan before spend; a quote
   includes one likely redo (Shnuggle 2026-10-19: AI tub too big, an invented dot pattern). Details: `grace/PLAYBOOK.md` §6.
 - **Product lock on every product (Ralph 2026-10-21):** product stills from Gemini 3 Pro Image + the reference sheet +
-  a close-up of each real logo, used clean; every clip with the product in frame first a free Flow take, else **Wan 3.0 on Kie at 720P + our free upscale**
+  a close-up of each real logo, used clean; every clip with the product in frame first a free Flow take, else **Seedance 2.0 Mini in reference mode on Revana** (`grace/revana.py`, Ralph 2026-12-01), with **Wan 3.0 on Kie at 720P + our free upscale** as the fallback
   (`scripts/wan_clip.py`, 5 s $0.40; Ralph 2026-11-03, replaces Kie Omni, which stays for edit turns via `scripts/omni_clip.py`); Seedance 2.0 Mini only for clips without the product;
   Kling only for a shot that is difficult or needs it (Mymobileworld CLAUDE.md, Ralph 2026-11-02). A drifted take gets one Omni edit turn before any new take. **Pasting a real label is the last
   resort** (it reads as a sticker), only with Ralph's OK for that shot. Route, prompt template, costs:
