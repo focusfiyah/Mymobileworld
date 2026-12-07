@@ -4,7 +4,7 @@
 
 Hook text (HofR keeps on-screen hook text, no captions) sits whole from frame 0 in the safe zone box
 60,380,960x300 and stays the whole clip. The last 3 s add the CTA box 60,1060,960x200 pointing viewers to the
-challenge's "Go LIVE" link (the link pays per 1K taps). Fast review render: veryfast, all cores.
+challenge's "Go LIVE" link, in the same box (the hook makes way) (the link pays per 1K taps). Fast review render: veryfast, all cores.
 """
 import argparse, subprocess, textwrap, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -26,15 +26,24 @@ def card(text, w, h, size, path):
 ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("start", type=float); ap.add_argument("end", type=float)
 ap.add_argument("hook"); ap.add_argument("out"); ap.add_argument("--cta", default="Your turn: tap Go LIVE")
+ap.add_argument("--y", type=int, default=380, help="top of the hook box (safe zone 360-1340, box 300 high)")
+ap.add_argument("--mute", default="", help="swears to silence, source seconds: a-b,c-d")
 a = ap.parse_args()
 dur = a.end - a.start
 tmp = tempfile.mkdtemp()
-card(a.hook, 960, 300, 84, f"{tmp}/hook.png"); card(a.cta, 960, 200, 76, f"{tmp}/cta.png")
+card(a.hook, 960, 300, 84, f"{tmp}/hook.png"); card(a.cta, 960, 300, 80, f"{tmp}/cta.png")
 vf = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v];"
-      f"[v][1:v]overlay=60:380[h];[h][2:v]overlay=60:1060:enable='gte(t,{max(0, dur-3):.2f})'[o]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.start), "-t", f"{dur:.2f}", "-i", a.src,
+      f"[v][1:v]overlay=60:{a.y}:enable='lt(t,{max(0, dur-3):.2f})'[h];[h][2:v]overlay=60:{a.y}:enable='gte(t,{max(0, dur-3):.2f})'[o]")
+mutes = [m.split("-") for m in a.mute.split(",") if m]
+af = "".join(f"volume=enable='between(t,{float(x)-a.start:.2f},{float(y)-a.start:.2f})':volume=0," for x, y in mutes) + "loudnorm=I=-14:TP=-1.5:LRA=11"
+# step 1: clean trim. Decode from the top (output seek) so a live recording with lost reference frames
+# starts on a whole picture; re-encode fast so step 2's filter times start at 0.
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.src, "-ss", str(a.start), "-t", f"{dur:.2f}",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-c:a", "aac", "-b:a", "256k", f"{tmp}/raw.mp4"],
+               check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/raw.mp4",
                 "-i", f"{tmp}/hook.png", "-i", f"{tmp}/cta.png", "-filter_complex", vf, "-map", "[o]", "-map", "0:a?",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "0", "-r", "30",
-                "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", a.out],
+                "-c:a", "aac", "-b:a", "160k", "-af", af, "-movflags", "+faststart", "-t", f"{dur:.2f}", a.out],
                check=True)
 print("CUT_OK", a.out, f"{dur:.1f}s")
