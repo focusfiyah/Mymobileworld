@@ -1,0 +1,33 @@
+{
+ "week": "2026-12-01",
+ "source": "Dayone-ai products/ai-on-autopilot/research/ig-growth-2026-11-22/remakes/2026-11-30.md (R4-R6), CTA rule 2026-12-01 (follow first, then comment)",
+ "story_money_ok": true,
+ "twin": [
+  {"id": "R4", "kind": "you-decide", "title": "What do you charge?",
+   "hook": ["Your AI video cost $1.40.", "Charge $150 or $40?"],
+   "shots": [
+    {"line": "Your AI product video cost you about a dollar forty to make. Now a brand asks for your price.", "room": "bright home office desk laptop", "angle": "low"},
+    {"line": "Option A: charge forty, because it was cheap and fast.", "room": "bright modern kitchen counter daylight", "angle": "side"},
+    {"line": "Option B: charge one fifty, because they pay for the sales, not your time.", "room": "bright creative studio workspace", "angle": "high"},
+    {"line": "Follow me, then comment A or B to see what happens.", "room": "bright modern living room", "angle": "close"}
+   ]},
+  {"id": "R5", "kind": "you-decide", "title": "$1,000 this month?",
+   "hook": ["One AI product video.", "$1,000 this month?"],
+   "shots": [
+    {"line": "Can one AI product video make you a thousand dollars this month?", "room": "bright coworking space plants", "angle": "low"},
+    {"line": "Option A: post the same product every day for thirty days.", "room": "bright bedroom desk window", "angle": "side"},
+    {"line": "Option B: make one video each for five different products.", "room": "bright cafe table laptop", "angle": "high"},
+    {"line": "Follow me, then comment A or B to see what happens.", "room": "bright minimalist home office", "angle": "close"}
+   ]},
+  {"id": "R6", "kind": "you-decide", "title": "Camera shy",
+   "hook": ["Good at AI but camera shy?", "Two choices."],
+   "shots": [
+    {"line": "You're good at AI, but you'd never put your face online.", "room": "cozy reading nook bookshelf daylight", "angle": "low"},
+    {"line": "Option A: hands-only product videos, no face at all.", "room": "bright craft table hands workspace", "angle": "side"},
+    {"line": "Option B: an AI twin of you that talks for you. Like me.", "room": "bright modern studio apartment", "angle": "high"},
+    {"line": "Both can sell on TikTok Shop. Follow me, then comment A or B to see what happens.", "room": "bright sunroom plants", "angle": "close"}
+   ]}
+ ],
+ "faceless": [],
+ "carousel": []
+}
