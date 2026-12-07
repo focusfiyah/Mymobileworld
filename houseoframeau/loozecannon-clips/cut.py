@@ -27,12 +27,16 @@ ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("start", type=float); ap.add_argument("end", type=float)
 ap.add_argument("hook"); ap.add_argument("out"); ap.add_argument("--cta", default="Your turn: tap Go LIVE")
 ap.add_argument("--y", type=int, default=380, help="top of the hook box (safe zone 360-1340, box 300 high)")
+ap.add_argument("--grid", default="", help="multi-guest LIVE: crop W:H:X:Y of the guest grid, placed low with the hook in the black bar above")
+ap.add_argument("--h", type=int, default=300, help="hook box height")
 ap.add_argument("--mute", default="", help="swears to silence, source seconds: a-b,c-d")
 a = ap.parse_args()
 dur = a.end - a.start
 tmp = tempfile.mkdtemp()
-card(a.hook, 960, 300, 84, f"{tmp}/hook.png"); card(a.cta, 960, 300, 80, f"{tmp}/cta.png")
-vf = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v];"
+card(a.hook, 960, a.h, 84, f"{tmp}/hook.png"); card(a.cta, 960, a.h, 80, f"{tmp}/cta.png")
+base = (f"crop={a.grid},scale=1080:-2,pad=1080:1920:0:{a.y + a.h + 20}:black" if a.grid
+        else "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920")
+vf = (f"[0:v]{base},setsar=1[v];"
       f"[v][1:v]overlay=60:{a.y}:enable='lt(t,{max(0, dur-3):.2f})'[h];[h][2:v]overlay=60:{a.y}:enable='gte(t,{max(0, dur-3):.2f})'[o]")
 mutes = [m.split("-") for m in a.mute.split(",") if m]
 af = "".join(f"volume=enable='between(t,{float(x)-a.start:.2f},{float(y)-a.start:.2f})':volume=0," for x, y in mutes) + "loudnorm=I=-14:TP=-1.5:LRA=11"
