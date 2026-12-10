@@ -1,0 +1,10 @@
+{"client_id": "EX-4 Self-employed, head of household (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": false,
+ "filing_status": "hoh",
+ "taxpayer": {"born": "1980-01-20"},
+ "dependents": [{"born": "2012-05-05", "relationship": "daughter"}],
+ "schedule_c": [{"name": "Photography studio", "gross": 140000, "cogs": 0,
+   "expenses": {"advertising": 4000, "car_truck": 6000, "insurance": 2500, "rent": 18000, "supplies": 7000, "utilities": 3500, "meals": 2000, "other": 14000},
+   "source": "bank statements + 1099-NEC"}],
+ "adjustments": {"se_health_insurance": 6000, "se_retirement": 10000},
+ "payments": {"estimates": [3000, 3000, 3000, 3000]},
+ "prior_year": {"agi": 70000, "total_tax": 14000}}

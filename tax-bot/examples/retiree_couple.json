@@ -1,0 +1,13 @@
+{"client_id": "EX-2 Retired couple (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": false,
+ "filing_status": "mfj",
+ "taxpayer": {"born": "1952-07-10", "ssn_valid": true}, "spouse": {"born": "1958-11-20", "ssn_valid": true},
+ "ssa1099": [{"net_benefits": 31000, "source": "SSA-1099 husband"}, {"net_benefits": 17000, "source": "SSA-1099 wife"}],
+ "r1099": [
+   {"payer": "NYS retirement system", "gross": 40000, "taxable": 40000, "fed_wh": 4000, "code": "7", "ira": false, "govt_pension": true, "source": "1099-R NYS pension"},
+   {"payer": "IRA", "gross": 25000, "taxable": 20000, "qcd": 5000, "fed_wh": 2500, "code": "7", "ira": true, "source": "1099-R IRA"}],
+ "int1099": [{"taxable": 1800, "tax_exempt": 1200, "source": "1099-INT"}],
+ "div1099": [{"ordinary": 9000, "qualified": 7500, "cap_gain_dist": 1500, "foreign_tax": 120, "source": "1099-DIV"}],
+ "capital": {"st_gain": -2000, "lt_gain": 12000, "source": "1099-B"},
+ "itemized": {"real_estate_tax": 11000, "state_local_income_tax": 2500, "mortgage_interest": 4000, "charity_cash": 3000},
+ "payments": {"estimates": [1500, 1500, 1500, 1500]},
+ "prior_year": {"agi": 128000, "total_tax": 11800}}

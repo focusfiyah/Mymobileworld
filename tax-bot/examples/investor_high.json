@@ -1,0 +1,10 @@
+{"client_id": "EX-5 High earner with investments, NYC (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": true,
+ "filing_status": "mfj",
+ "taxpayer": {"born": "1975-03-03"}, "spouse": {"born": "1977-08-08"},
+ "w2": [{"wages": 380000, "fed_wh": 78000, "ss_wages": 184500, "medicare_wages": 380000, "state_wh": 24000, "source": "W-2"}],
+ "int1099": [{"taxable": 6000, "source": "1099-INT"}],
+ "div1099": [{"ordinary": 24000, "qualified": 20000, "source": "1099-DIV"}],
+ "capital": {"st_gain": 4000, "lt_gain": 60000, "source": "1099-B"},
+ "itemized": {"state_local_income_tax": 38000, "real_estate_tax": 14000, "mortgage_interest": 22000, "charity_cash": 15000},
+ "payments": {"estimates": [5000, 5000, 5000, 5000]},
+ "prior_year": {"agi": 450000, "total_tax": 98000}}

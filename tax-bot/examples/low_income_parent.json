@@ -1,0 +1,7 @@
+{"client_id": "EX-7 Single parent, EITC (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": true,
+ "filing_status": "hoh",
+ "taxpayer": {"born": "1993-05-05"},
+ "dependents": [{"born": "2017-03-03", "relationship": "son"}, {"born": "2020-10-10", "relationship": "daughter"}],
+ "w2": [{"payer": "Store", "wages": 24000, "fed_wh": 300, "state_wh": 200, "source": "W-2"}],
+ "payments": {"estimates": []},
+ "prior_year": {"agi": 22000, "total_tax": 0}}

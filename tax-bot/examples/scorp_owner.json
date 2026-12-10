@@ -1,0 +1,7 @@
+{"client_id": "EX-6 S-corp owner (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": false,
+ "filing_status": "single",
+ "taxpayer": {"born": "1983-12-12"},
+ "w2": [{"payer": "Own S-corp", "wages": 70000, "fed_wh": 8000, "ss_wages": 70000, "medicare_wages": 70000, "state_wh": 3500, "source": "W-2 from S-corp"}],
+ "k1": [{"entity": "EX-B Example LLC (S-corp)", "type": "1120S", "ordinary": 117000, "qbi": 117000, "w2_wages": 70000, "interest": 500, "source": "K-1 (1120-S)"}],
+ "payments": {"estimates": [6000, 6000, 6000, 6000]},
+ "prior_year": {"agi": 160000, "total_tax": 30000}}

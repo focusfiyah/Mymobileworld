@@ -1,0 +1,9 @@
+{"client_id": "EX-8 Waiter with tips and a rental (made up)", "tax_year": 2026, "state": "NY", "nyc_resident": false,
+ "filing_status": "single",
+ "taxpayer": {"born": "1990-08-08"},
+ "w2": [{"payer": "Restaurant", "wages": 52000, "fed_wh": 4200, "state_wh": 2100, "source": "W-2 (box 7 tips 18,000)"}],
+ "schedule_1a": {"qualified_tips": 18000},
+ "rental": [{"address": "Rental unit (made up)", "rents": 18000, "expenses": 14500, "depreciation": 6000, "source": "rental ledger"}],
+ "other_income": {"unemployment": 2000, "source": "1099-G"},
+ "payments": {"estimates": []},
+ "prior_year": {"agi": 50000, "total_tax": 3500}}
