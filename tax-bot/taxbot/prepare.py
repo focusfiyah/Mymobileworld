@@ -91,12 +91,21 @@ def prepare_business(org):
     i = ret.info
     cc = []
     if i["entity_type"] != "1120":
+        labels = {k: lab for k, _a, _b, lab in business.K_ITEMS}
         for key, total in i["schedule_k"].items():
+            if not total:
+                continue
             s = sum(o.get(key, 0) for o in i["owners"])
-            cc.append({"item": f"K-1s add up to Schedule K: {key}", "ours": s, "pe": total, "diff": s - total, "ok": s == total})
+            cc.append({"item": f"K-1s add up to Schedule K: {labels.get(key, key).lower()}", "ours": s, "pe": total, "diff": s - total, "ok": s == total})
+    form = i["form"]
+    if org.get("balance_sheet"):
+        a, le = ret.get("Sch L", "15"), ret.get("Sch L", "27")
+        cc.append({"item": "Balance sheet: assets = liabilities + equity", "ours": a, "pe": le, "diff": a - le, "ok": abs(a - le) <= 1})
+    if org.get("book_net_income") is not None:
+        tied = not any("M-1 does not tie" in f[1] for f in ret.flags)
+        cc.append({"item": "Book income reconciles to tax income (Schedule M-1)", "ours": org["book_net_income"], "pe": org["book_net_income"], "diff": 0 if tied else None, "ok": tied})
     ideas = savings.business(org, ret)
     chk = checklist.business(org, ret)
-    form = i["form"]
     if i["entity_type"] == "1120":
         bal = ret.get(form, "36") - ret.get(form, "35")
         head = {"Refund" if bal >= 0 else "Owes": abs(bal), "Taxable income": i["taxable_income"], "Total tax (21%)": i["total_tax"]}

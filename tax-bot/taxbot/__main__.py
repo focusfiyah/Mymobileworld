@@ -23,6 +23,7 @@ def main():
         print(d["id"], json.dumps(h), f"flags={len(d['flags'])} ideas={len(d['ideas'])}")
     else:
         datas = [json.loads(Path(x).read_text()) for x in a.reviews]
+        datas.sort(key=lambda d: (d["kind"] != "individual", d["id"]))
         Path(a.out).write_text(render(datas, a.title))
         print("wrote", a.out, len(datas), "clients")
 

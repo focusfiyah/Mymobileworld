@@ -73,6 +73,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px;border-top:1px solid
 @media(max-width:600px){table{font-size:13px}}
 </style></head><body>
 <div class="wrap">
+<p class="sub" id="intro" hidden style="margin:18px 0 0">Made-up example clients (no real people). Pick one to see what the bot gives you for each return: the result, checks, ways to save, questions for the client and the entry sheet.</p>
 <div class="pick" id="pick" hidden></div>
 <main id="app"><p>Loading the return...</p></main>
 </div>
@@ -124,7 +125,7 @@ function view(d){
   <footer>Prepared by Tax bot for preparer review. Federal figures from our engine (IRS worksheets, 2026 numbers from Rev. Proc. 2025-32 and the draft 2026 Form 1040); New York and the second opinion from PolicyEngine-US. Not filed; the preparer reviews and enters it in the filing software.</footer>`;
 }
 const pick=document.getElementById('pick'),app=document.getElementById('app');
-if(DATA.length>1){pick.hidden=false;pick.innerHTML=DATA.map(d=>`<a href="#${slug(d.id)}">${esc(d.id)}</a>`).join('')}
+if(DATA.length>1){pick.hidden=false;document.getElementById('intro').hidden=false;pick.innerHTML=DATA.map(d=>`<a href="#${slug(d.id)}">${esc(d.id)}</a>`).join('')}
 function show(){
   const want=location.hash.slice(1);
   const d=DATA.find(x=>slug(x.id)===want)||DATA[0];

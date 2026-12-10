@@ -1,5 +1,7 @@
 # Tax bot: first plan
 
+**Superseded 2026-12-10 (same day):** Ralph prepares the returns and the firm he works with files them, so sections 2 (preparer IDs, e-file) and 7 (filing costs) no longer apply. He asked for no limits: individuals and businesses, built creatively. What was built: `README.md`.
+
 Written 2026-12-10 by Azariah for Ralph. Plan only: nothing built, no client data used, $0 spent.
 Every fact below was checked on irs.gov (or the state or law site named) on 2026-12-10. Anything not checked says "to confirm".
 
