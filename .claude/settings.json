@@ -58,6 +58,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f /home/user/tax-bot/tools/originals_guard.py ]; then python3 /home/user/tax-bot/tools/originals_guard.py; fi",
+            "timeout": 10
+          }
+        ]
       }
     ]
   },
