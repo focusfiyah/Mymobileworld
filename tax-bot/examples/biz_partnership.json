@@ -1,7 +1,0 @@
-{"client_id": "EX-P Two-partner consulting LLC (made up)", "entity_type": "1065", "tax_year": 2026, "state": "NY",
- "owners": [{"id": "Partner A", "pct": 60, "guaranteed_payments": 30000, "general_partner": true, "distributions": 50000},
-            {"id": "Partner B", "pct": 40, "general_partner": true, "distributions": 30000}],
- "income": {"gross_receipts": 260000},
- "deductions": {"salaries": 45000, "rents": 18000, "taxes_licenses": 3000, "interest": 2000, "depreciation": 4000,
-                "meals": 3000, "other": 12000},
- "separately_stated": {"dividends": 1000, "qualified_dividends": 800, "lt_gain": 2500, "charity": 1000}}

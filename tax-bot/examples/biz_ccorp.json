@@ -1,7 +1,0 @@
-{"client_id": "EX-C Small C-corp (made up)", "entity_type": "1120", "tax_year": 2026, "state": "NY",
- "income": {"gross_receipts": 900000, "cogs": 400000},
- "deductions": {"officer_comp": 150000, "salaries": 120000, "rents": 36000, "taxes_licenses": 25000, "depreciation": 20000,
-                "advertising": 15000, "employee_benefits": 12000, "meals": 6000, "other": 10000},
- "separately_stated": {"dividends": 10000, "dividend_ownership": "lt20", "interest_income": 2000, "charity": 15000},
- "nol_carryforward": 20000,
- "payments": {"estimates": [6000, 6000, 6000, 6000]}}
