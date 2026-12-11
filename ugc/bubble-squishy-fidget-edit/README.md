@@ -1,6 +1,6 @@
 # 8cm Endless Bubble Popping Squishy Fidget Toy (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty at 2026-11-18 18:25 UTC). $0 so far.
+Status (2026-12-11): BLOCKED, no cut exists. Ralph tapped "mark done" after Grace (group msg 1183) said "Forget about the originals", but no footage of this product ever reached this session: the Drive folder holds only an empty Originals folder and no Telegram copy was routed here. Nothing marked CURRENT, no ✅ sent. Needs: her Telegram clip (to cut) or Ralph closing the job with no video. $0.
 - Product: 8cm Endless Bubble Popping Squishy Fidget Toy (non-toxic, latex-free, lanyard-ready clip, quiet soft squeeze sensory stress reliever, ages 6+ and adults).
 - Request: Grace, Telegram group -5234107715 msg 586 (2026-11-18), asked for a folder for her originals.
 - Drive folder (anyone-with-link editor, link sent to Grace): https://drive.google.com/drive/folders/1jGcEOwbENNgYROX1UjHt2ANWFfMTqmy6 ; Originals 1ycAfXBz0OpGDytJg7B0tQ6D90NiuzYzk
