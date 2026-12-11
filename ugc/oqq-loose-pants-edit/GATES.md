@@ -19,3 +19,12 @@ Scope: Grace's own footage edited at full quality from her Drive original, QC'd,
 - [ ] G6: After Ralph's OK on that exact cut: "CURRENT - OQQ pants Grace edit V1.mp4" in the product folder, Drive size = local, nothing loose
 - [ ] G7: "✅ OQQ High-Waisted Loose Pants V1 (HD) is done and in Drive: <link>" sent to Ralph on Telegram
 - [ ] G8: Brain job note + session log written, Active work line removed, brain check prints BRAIN_OK
+
+ABANDON: G1 Grace said "Forget about the originals" (msg 1183, 2026-12-11) and no footage of this product ever arrived; nothing to edit
+ABANDON: G3 no footage, no cut
+ABANDON: G3b no footage, no cut
+ABANDON: G3c no footage, no cut
+ABANDON: G4 no footage, no cut
+ABANDON: G5 no footage, no cut
+ABANDON: G6 no cut to upload; Drive folder left as is
+ABANDON: G7 a done message would be false with no cut; not sent
