@@ -20,8 +20,8 @@ not converted: the Read tool, Bash text tools on it (pdftotext, pypdf, fitz, pdf
 `read_file_content` on a PDF or Office file; once converted it points to the .md. It runs in every session: each
 repo's `.claude/settings.json` plus `~/.claude/settings.json`, written at startup by Mymobileworld
 `tools/env/user_hooks.py` (tests: `tools/env/pdf_guard/test_pdf_guard.py`). Why: on 2026-11-17 a session read a PDF
-with Read, and on 2026-12-11 Ralph found sessions still reading PDFs: the guard ran only in two repos and missed
-Bash and Drive ("any PDF ... it's not being touched by a session until it's converted into a markdown"). To look at
+with Read, and on 2026-12-11 Ralph found sessions still reading PDFs: the guard ran only in sessions started inside
+three repos and missed Bash and Drive ("any PDF ... it's not being touched by a session until it's converted into a markdown"). To look at
 a PDF's layout (a printable we made), run `md.sh --look FILE "<reason>"` first. Drive files: download them
 (`download_file_content`) and convert; Google Docs, Sheets and Slides can be read directly.
 

@@ -4,7 +4,7 @@ SessionStart hooks, so playwright, camofox, broll and the Telegram hello never r
 the repo hooks (the command exits at once there, so nothing runs twice).
 2026-12-11 (Ralph: "any PDF comes along, it's not being touched by a session until it's converted into a markdown"):
 the MarkItDown guard (markitdown skill scripts/read_guard.py) now runs in every session too, not only in
-Mymobileworld and Dayone-ai; before this, sessions at /home/user, jean-rameau, claude-skills and the vault read PDFs.
+Mymobileworld, Dayone-ai and jean-rameau; before this, sessions at /home/user, claude-skills and the vault read PDFs.
 
   python3 Mymobileworld/tools/env/user_hooks.py     -> USER_HOOKS_OK
 """
