@@ -1,6 +1,6 @@
 # Maange 22-Piece Makeup Brush Set, Coffee Brown (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty, checked 2026-11-18). $0 so far, no paid step planned.
+Status: BLOCKED 2026-12-11: routed "mark done" (Grace msg 1183 "Forget about the originals", Ralph tapped mark done) but no cut exists: no Telegram footage ever reached this job and Originals is empty. No ✅ sent. Waiting on: footage forwarded here (then V1 cut, $0) or Ralph saying the product is dropped. $0 spent.
 - Product: Maange 22-Piece Makeup Brush Set (19 brushes, 2 powder puffs, storage bag), Coffee Brown. NOT the MAANGE 30-Piece set (separate session).
 - Request: Grace, Telegram group -5234107715 msg 586 (Drive folder for her ORIGINAL videos for an edit).
 - Drive: https://drive.google.com/drive/folders/1MNofyYdhlYciiKjWX_UnNGzNGuthdXvr (anyone-with-link editor), Originals 1yWB_OBfrlFjZZTfx0nli_ObVe0hus8JX.
