@@ -50,7 +50,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Read|mcp__Google_Drive__read_file_content",
+        "matcher": "Read|Bash|mcp__Google_Drive__read_file_content",
         "hooks": [
           {
             "type": "command",
@@ -65,6 +65,18 @@
           {
             "type": "command",
             "command": "if [ -f /home/user/tax-bot/tools/originals_guard.py ]; then python3 /home/user/tax-bot/tools/originals_guard.py; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__Google_Drive__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/skills/markitdown/scripts/read_guard.py",
             "timeout": 10
           }
         ]

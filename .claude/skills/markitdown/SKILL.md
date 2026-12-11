@@ -15,12 +15,15 @@ PDF or a sales sheet in far fewer tokens than screenshots or raw XML, and can gr
 converts, and prints `MD_OK <out.md> (<bytes>)`. Put the .md next to the job's research, read it, quote from it.
 Python: `from markitdown import MarkItDown; MarkItDown().convert("file.pdf").text_content`.
 
-A Read hook (`scripts/read_guard.py`, in each repo's `.claude/settings.json`) refuses to open a PDF, Word,
-PowerPoint, Excel or EPUB file that md.sh has not converted, and points to the .md once it has. Why: on
-2026-11-17 the Diaspo income and expenses session read a PDF with the Read tool two days after this became the
-standard (Ralph: "Make sure this is a standard rule"). To look at a PDF's layout (a printable we made), run
-`md.sh --look FILE "<reason>"` first. Drive files: download them (`download_file_content`) and convert; Google
-Docs, Sheets and Slides can be read directly.
+A guard hook (`scripts/read_guard.py`) refuses to touch a PDF, Word, PowerPoint, Excel or EPUB file that md.sh has
+not converted: the Read tool, Bash text tools on it (pdftotext, pypdf, fitz, pdftoppm, cat...) and Drive's
+`read_file_content` on a PDF or Office file; once converted it points to the .md. It runs in every session: each
+repo's `.claude/settings.json` plus `~/.claude/settings.json`, written at startup by Mymobileworld
+`tools/env/user_hooks.py` (tests: `tools/env/pdf_guard/test_pdf_guard.py`). Why: on 2026-11-17 a session read a PDF
+with Read, and on 2026-12-11 Ralph found sessions still reading PDFs: the guard ran only in two repos and missed
+Bash and Drive ("any PDF ... it's not being touched by a session until it's converted into a markdown"). To look at
+a PDF's layout (a printable we made), run `md.sh --look FILE "<reason>"` first. Drive files: download them
+(`download_file_content`) and convert; Google Docs, Sheets and Slides can be read directly.
 
 Done when: the .md exists, `MD_OK` printed, and you have read it (a spot check against the original's first
 page or table, since tables in Word files can lose their header row).
