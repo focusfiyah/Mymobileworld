@@ -51,6 +51,16 @@ check("md.sh allowed", pre("Bash", {"command": f"bash md.sh '{pdf}' out.md"}), F
 check("cp allowed", pre("Bash", {"command": f"cp '{pdf}' /tmp/x/"}), False)
 check("upload allowed", pre("Bash", {"command": f"curl -F file=@'{pdf}' https://example.com"}), False)
 check("plain bash", pre("Bash", {"command": "git log | head -5"}), False)
+check("grep pattern", pre("Bash", {"command": "grep -rn 'pdftotext\\|\\.pdf' GATES*.md"}), False)
+check("grep for pdf file", pre("Bash", {"command": f"grep -c x '{pdf}'"}), False)
+check("ls pdfs", pre("Bash", {"command": "ls *.pdf | head"}), False)
+check("timeout pdftotext", pre("Bash", {"command": f"timeout 60 pdftotext -layout '{pdf}' - | grep Total"}), True)
+check("tesseract", pre("Bash", {"command": f"cd {work} && tesseract 'spec sheet.pdf' out"}), True)
+check("python heredoc fitz", pre("Bash", {"command": f"python3 - <<'X'\nimport fitz\nprint(fitz.open('{work}/b.pdf')[0].get_text())\nX"}), True)
+check("python no doc lib", pre("Bash", {"command": f"python3 tools/redact.py '{pdf}' out"}), False)
+orig = os.path.join(work, "clients/C09/originals/w2.pdf")
+check("tax original read", pre("Read", {"file_path": orig}), True, "redact.py")
+check("tax original no md.sh hint", pre("Read", {"file_path": orig}), True, "Never convert")
 check("docx name no reader", pre("Bash", {"command": "mv a.docx b.docx"}), False)
 # After conversion: Read points to the .md; EMPTY (scanned) and LOOK let it through
 log("OK", os.path.realpath(pdf), "/x/spec.md")
@@ -87,6 +97,7 @@ else:
     check("user hook at /home/user", run(p, sh, {"CLAUDE_PROJECT_DIR": "/home/user"}), True)
     check("user hook in claude-skills", run(p, sh, {"CLAUDE_PROJECT_DIR": "/home/user/claude-skills"}), True)
     check("user hook skips jean-rameau", run(p, sh, {"CLAUDE_PROJECT_DIR": "/home/user/jean-rameau"}), False)
+    check("user hook skips tax-bot", run(p, sh, {"CLAUDE_PROJECT_DIR": "/home/user/tax-bot"}), False)
     check("user hook skips Mymobileworld", run(p, sh, {"CLAUDE_PROJECT_DIR": "/home/user/Mymobileworld"}), False)
 subprocess.run([sys.executable, USER_HOOKS], env=env, check=True, capture_output=True)  # idempotent
 s2 = json.load(open(os.path.join(home, ".claude/settings.json")))["hooks"]

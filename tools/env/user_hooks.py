@@ -13,7 +13,7 @@ import json, os
 HOOKS = "/home/user/Mymobileworld/.claude/hooks"
 SKIP_OWN = 'case "$CLAUDE_PROJECT_DIR" in /home/user/Mymobileworld*|/home/user/Dayone-ai*) exit 0;; esac; '
 # Repos whose own .claude/settings.json already runs the guard (no double run there)
-GUARD_OWN = ('case "$CLAUDE_PROJECT_DIR" in /home/user/Mymobileworld*|/home/user/Dayone-ai*|/home/user/jean-rameau*) '
+GUARD_OWN = ('case "$CLAUDE_PROJECT_DIR" in /home/user/Mymobileworld*|/home/user/Dayone-ai*|/home/user/jean-rameau*|/home/user/tax-bot*) '
              'exit 0;; esac; ')
 GUARD = (GUARD_OWN + 'for f in /home/user/Mymobileworld/.claude/skills/markitdown/scripts/read_guard.py '
          '/home/user/Dayone-ai/.claude/skills/markitdown/scripts/read_guard.py; do '
@@ -33,6 +33,9 @@ d = json.load(open(p)) if os.path.exists(p) else {}
 for event, wanted in WANT.items():
     groups = d.setdefault("hooks", {}).setdefault(event, [])
     for matcher, cmd in wanted:
+        if cmd == GUARD:   # drop an older guard entry whose command text changed
+            groups[:] = [g for g in groups if not any("read_guard.py" in h.get("command", "") and h.get("command") != cmd
+                                                      for h in g.get("hooks", []))]
         if cmd not in [h.get("command") for g in groups for h in g.get("hooks", [])]:
             g = {"hooks": [{"type": "command", "command": cmd, "timeout": 10} if matcher else
                            {"type": "command", "command": cmd}]}

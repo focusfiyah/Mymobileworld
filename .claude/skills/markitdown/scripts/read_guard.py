@@ -22,10 +22,15 @@ LOG = os.path.join(CACHE, "log.tsv")              # written by md.sh: STATUS<TAB
 DRIVE = os.path.join(CACHE, "drive_types.tsv")    # fileId<TAB>mimeType (PostToolUse)
 ASKED = os.path.join(CACHE, "drive_asked.tsv")    # fileIds already denied once for an unknown type
 MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "md.sh")
-# Tools that read a document's text or pages. File moves, uploads, hashing and md.sh itself stay allowed.
-READERS = re.compile(r"\b(pdftotext|pdftoppm|pdftocairo|pdfimages|pdfplumber|pypdf2?|PyPDF2|fitz|pymupdf|pdfminer|"
-                     r"mutool|docx2txt|openpyxl|xlrd|textract|pandoc|tika|strings|cat|less|more|head|tail|xxd|"
-                     r"unzip|zcat|libreoffice|soffice)\b|(import|from) (docx|pptx)\b")
+# Commands that read a document's text or pages, and Python libraries that do. Only blocked when the tool is
+# the command actually run on the file (a grep pattern or file name that mentions them is fine). File moves,
+# uploads, hashing and md.sh itself stay allowed.
+READER_CMDS = {"pdftotext", "pdftoppm", "pdftocairo", "pdfimages", "mutool", "docx2txt", "textract", "pandoc", "tika",
+               "strings", "cat", "less", "more", "head", "tail", "xxd", "od", "base64", "unzip", "zcat",
+               "libreoffice", "soffice", "tesseract"}
+READER_LIBS = re.compile(r"\b(pdfplumber|pypdf2?|PyPDF2|fitz|pymupdf|pdfminer|openpyxl|xlrd|textract)\b|"
+                         r"(import|from) (docx|pptx)\b")
+SKIP_WORDS = {"sudo", "nice", "time", "command", "exec", "env"}
 DOC_MIME = ("application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument",
             "application/vnd.ms-excel", "application/vnd.ms-powerpoint", "application/epub+zip",
             "application/vnd.oasis.opendocument")
@@ -48,7 +53,13 @@ def status_of(real):
     return seen.get(real, (None, None))
 
 
+ORIGINALS = re.compile(r"/clients/[^/]+/originals/")   # tax-bot: client scans with the full SSN
+
+
 def why_for(real):
+    if ORIGINALS.search(real):   # never convert these: tax-bot's originals_guard + tools/redact.py own them
+        return ("This is a tax client's ORIGINAL scan (full SSN). Never convert or read it: run python3 tools/redact.py "
+                "clients/<code>/originals clients/<code>/redacted and work from the redacted copy.")
     status, out = status_of(real)
     if status in ("EMPTY", "LOOK"):
         return None
@@ -61,20 +72,47 @@ def why_for(real):
             f"(layout), run: bash {MD} --look \"{real}\" \"<reason>\" first.")
 
 
-def doc_paths(cmd, cwd):
+def doc_token(t, cwd):
+    """A real document path (not a regex or glob that only mentions .pdf)."""
+    if os.path.splitext(t)[1].lower() not in EXT or any(c in t for c in "*?[]\\|^$"):
+        return None
+    return os.path.realpath(os.path.join(cwd, os.path.expanduser(t)))
+
+
+def bash_docs(cmd, cwd):
+    """Document paths a command reads with a text tool or a Python document library."""
     try:
-        words = shlex.split(cmd, posix=True)
+        lex = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+        lex.whitespace_split = True
+        toks = list(lex)
     except ValueError:
-        words = cmd.split()
-    # whole words (quoted paths with spaces) + tokens inside code such as open('x.pdf')
-    tokens = words + re.findall(r"[^\s'\"(),=;|&<>]+", cmd)
+        toks = cmd.split()
+    segs, cur = [], []
+    for t in toks:
+        if t and set(t) <= set("|&;()<>"):
+            if cur:
+                segs.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    if cur:
+        segs.append(cur)
     found = []
-    for t in tokens:
-        if os.path.splitext(t)[1].lower() in EXT:
-            real = os.path.realpath(os.path.join(cwd, os.path.expanduser(t)))
-            if real not in found:
-                found.append(real)
-    return found
+    for seg in segs:
+        i = 0
+        while i < len(seg) and (seg[i] in SKIP_WORDS or re.match(r"^[A-Za-z_]\w*=", seg[i])):
+            i += 1
+        if seg[i:i + 1] == ["timeout"]:
+            i += 2
+        if i >= len(seg):
+            continue
+        prog = os.path.basename(seg[i])
+        if prog in READER_CMDS:
+            found += [d for d in (doc_token(t, cwd) for t in seg[i + 1:]) if d]
+        elif prog.startswith("python") and READER_LIBS.search(cmd):
+            # inline code (-c or a heredoc): any document path named in the command
+            found += [d for d in (doc_token(t, cwd) for t in re.findall(r"[^\s'\"(),=;|&<>]+", cmd)) if d]
+    return list(dict.fromkeys(found))
 
 
 def walk(x, out):
@@ -141,9 +179,9 @@ def main():
         return
     if tool == "Bash":
         cmd = inp.get("command") or ""
-        if "md.sh" in cmd or "markitdown" in cmd.lower() or not READERS.search(cmd):
+        if "md.sh" in cmd or "markitdown" in cmd.lower():
             return
-        for real in doc_paths(cmd, cwd):
+        for real in bash_docs(cmd, cwd):
             why = why_for(real)
             if why:
                 return deny("This command reads a document's text or pages outside MarkItDown. " + why)
