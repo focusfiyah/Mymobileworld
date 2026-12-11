@@ -1,6 +1,6 @@
 # MAANGE 30-Piece Makeup Brush Set with Storage Bag (Grace)
 
-Status: waiting on Grace's original video (2026-11-18). No edit, no spend yet.
+Status: NOT done (2026-12-11). Grace said "Forget about the originals" (group msg 1183), but no footage for this product ever arrived (no Telegram clip, Drive folder empty), so there is no cut to mark final. Waiting on Ralph: drop the job, or get Grace's Telegram clip. $0 spent.
 
 - Request: Grace, Telegram group -5234107715, msg 586 (2026-11-18): edit of her own footage.
 - Brief (her msg 559, last batch): 7-20 s, no voiceover, she adds music herself, show every feature
