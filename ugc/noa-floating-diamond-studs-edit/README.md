@@ -1,6 +1,6 @@
 # Noa Jewelry Large Floating Double Diamond Studs (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty at 2026-11-18 setup). $0 so far.
+Status: ON HOLD 2026-12-11: Grace said "Forget about the originals" (group msg 1183), but no cut was ever made for this product (Originals folder stayed empty; no Telegram-copy footage reached this session; Drive folder holds only the empty Originals). Nothing to mark CURRENT; no ✅ sent. Needs her Telegram footage to cut a V1, or close the job. $0.
 - Product: Noa Jewelry Large Floating Double Diamond Studs, Pear Cut 5A Cubic Zirconia, 18K Gold Plated, lightweight earrings. (Not the EverTrue Diamond Studs of 11-11.)
 - Request: Grace, Telegram group -5234107715 msg 586 (2026-11-18), asked for a folder for her originals.
 - Drive folder (anyone-with-link editor, link sent to Grace): https://drive.google.com/drive/folders/1oPIZP4RBZIGB7et4U4f7L7v4jt8oXm-P ; Originals 157fIeluijrirgJ9QtQzDX-fbT58wn_Hu
