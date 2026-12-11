@@ -1,6 +1,6 @@
 # Grande Cosmetics Limited Edition Holiday Gift Sets (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty, checked 2026-11-18). $0 so far.
+Status: no footage received (Drive folder empty, checked 2026-12-11). Grace said "Forget about the originals" (group msg 1183); no Telegram draft exists either, so nothing to mark done. Waiting on Ralph: cut from a Telegram video if she sent one, or cancel. $0.
 - Product: Grande Cosmetics Limited Edition Holiday Gift Sets (lash, lip and beauty sets).
 - Request: Grace, Telegram group -5234107715 msg 586 (asked for a Drive folder for her ORIGINAL videos for an edit).
 - Drive: https://drive.google.com/drive/folders/1i2SelugHD83inoigm9BnHQUw8VskOw_w (anyone-with-link editor), Originals 1pbaYyqb19OgiYC9nBNY4SrIGL9jC194M.
