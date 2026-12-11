@@ -1,6 +1,6 @@
 # LGXNDS Creatine Monohydrate (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty, checked 2026-11-18). Cost so far $0; plan $0 (free ffmpeg edit).
+Status: CLOSED 2026-12-11, nothing made, $0. Grace never sent LGXNDS footage (Originals folder empty 2026-11-18, 11-19, 12-11; no Telegram copy reached this session) and said in group msg 1183 "Forget about the originals". No edit cut exists, so no ✅ was sent. Drive still holds the Oct AI ad as CURRENT (v6, 2026-10-19). Reopen if she sends footage.
 - Request: Grace, Telegram group -5234107715 msg 586 (2026-11-18), batch: she adds her ORIGINAL videos for an edit.
 - Brief (her usual, msg 559 2026-11-17): 7-20 s, 9:16, she adds music herself (silent cut, no VO), show every product feature. No on-screen text.
 - Features to show (from ugc/lgxnds-creatine/research/product_facts.md, real tub): LGXNDS tub front label "100% PURE MICRONIZED", "5G CREATINE PER SCOOP" badge, scoop inside the tub, unflavored powder (mixes in water or a shake), 30 servings / 150 g. Only what her footage actually shows goes in.
