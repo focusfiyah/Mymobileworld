@@ -37,7 +37,7 @@ Ralph to open that session himself.
    gives Ralph a **LAPTOP CARD** (template below), on the review page and in the chat.
 2. On the laptop Ralph opens a local session in the "AZ sessions" folder and pastes the card. It does the work and
    saves the results + HANDOFF.md in `Laptop handoff/<job>/out`.
-3. When it finishes, the laptop session sends the cloud session `send_message` "laptop done: <one-line result>" itself (cloud session ID in the card). Ralph tapped Always allow for send_message once on the laptop. Only if that fails does he type **"laptop done"** in the cloud session (Ralph 2026-12-05, tapped "Yes, save it").
+3. When it finishes, the laptop session sends the cloud session `send_message` "LAPTOP DONE: <one-line result>" itself (cloud session ID in the card) and ends with a `RESULT:` line. Whether or not that message gets through, the cloud session reads the laptop session itself (get_session / list_events on the laptop session ID, plus the Drive `/out` folder) as soon as it next runs or Ralph says any word: Ralph never types "laptop done" (rule "Session links", Ralph 2026-12-11). On 2026-12-10 the Tax YouTube laptop session's message back was refused (its cloud session had no trust tap) and then stopped on "MCP tool call requires approval", so the "Always allow" tap of 2026-12-05 did not carry over; the card's one-time setting below fixes the second part.
 4. The cloud session downloads `/out`, checks sizes, runs the usual QC, AI finish, review page, Drive and posting,
    and writes the lesson into the job's Brain note.
 
@@ -45,7 +45,11 @@ Ralph to open that session himself.
 - **Google Drive for desktop** signed in to Ralph's Google account, so "Laptop handoff" appears as a folder on the
   laptop (path is usually `G:\My Drive\Laptop handoff`). Not tested yet: the first card checks it. If the local
   session cannot see it, Ralph drags the files in and out by hand for that job.
-- Blender installed. Nothing else.
+- Blender installed.
+- **send_message allowed on the laptop (Ralph 2026-12-11, tapped "Yes, on the next laptop job"):** the next LAPTOP CARD carries the line
+  "ONE-TIME SETUP" below; the laptop session adds `mcp__claude-code-remote__send_message` to `permissions.allow` in
+  `C:\Users\ralph\.claude\settings.json` (keep every other key; Ralph approves the edit there once), then says SETUP_DONE.
+  After that, drop the line from cards. Status: not done yet (2026-12-11).
 
 ## LAPTOP CARD template
 ```
@@ -59,7 +63,8 @@ Then write HANDOFF.md in that out folder: what you did, every setting and script
 Make ONLY the files listed here: no extra clips or remakes, even of one that looks wrong (note it in HANDOFF.md). Hard cap: <N> credits.
 Talk to the cloud session at every step: send_message to <cloud session_id> when you start, after each batch (stills, clips, renders) and when anything fails; wait for its QC reply before spending credits on the next step (Ralph 2026-12-06).
 Weather (rain, snow, fog) only outdoors or behind window glass, never inside a room or over a person (Ralph 2026-12-06).
-Do not post anything or spend money. When done, message the cloud session yourself (send_message to <cloud session_id>, starting "LAPTOP DONE: <job>"); if that fails, tell Ralph: "type laptop done in the cloud session".
+Do not post anything or spend money. When done, message the cloud session yourself (send_message to <cloud session_id>, starting "LAPTOP DONE: <job>") and end with one line "RESULT: <what is done, where, what failed>". If the message is refused or held, do NOT ask Ralph to relay anything: the cloud session reads your transcript and the out folder itself.
+ONE-TIME SETUP (only until SETUP_DONE is recorded in tools/laptop/README.md): add "mcp__claude-code-remote__send_message" to permissions.allow in C:\Users\ralph\.claude\settings.json (keep every other key), ask Ralph to approve that edit here, then say SETUP_DONE.
 ```
 
 ## Lessons
@@ -69,6 +74,9 @@ Do not post anything or spend money. When done, message the cloud session yourse
   Claude desktop app update; if it ever attaches, the cloud session can run Blender there directly and the card
   step is skipped.
 - 2026-12-05 (TAAFT test): the laptop session has send_message and reported back itself; its first call waited on the laptop's permission prompt, so Ralph taps Always allow once. Two laptop sessions must not drive Chrome at the same time: hold one until the other is done.
+
+## Session links (Ralph 2026-12-11)
+Only the cloud session that creates a laptop session takes the one trust tap; it and its own laptop session talk directly, and the cloud session reads the laptop session's transcript and `/out` itself, so Ralph never copies, pastes or types "laptop done". Full rule: `rules/working-rules.md` "Session links". Tests: Brain note "Session links".
 
 ## Paid steps in a laptop session (2026-12-04, first Flow job)
 The laptop session's permission check will not spend credits on an OK that came from another session
