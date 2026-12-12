@@ -1,0 +1,31 @@
+LAPTOP CARD: twin-w5 Flow clips (2026-12-12)
+
+Goal: make the 12 week 5 AI twin clips (R7_1 ... R9_4) in Google Flow with Ralph's account through the Claude in Chrome extension, the same way as week 4 in this session, and save them to Drive. Ralph already OK'd up to 150 Flow credits for this batch (2026-12-12, "Go, up to 150 credits").
+
+Inputs: G:\My Drive\Laptop handoff\twin-w5\in\
+  - 1_ralph_face_plain.jpg (image 1 in EVERY clip), 2_ralph_reference_sheet.jpg (image 2 in EVERY clip)
+  - R7_1_room.jpg ... R9_4_room.jpg (image 3, one per clip)
+  - PROMPTS.txt: one block per clip (file name, 3 images in order, exact prompt) for Flow.
+  - PROMPTS_TAAFT.txt: the same 12 shots written for TAAFT (spoken line last). Use a block ONLY for a shot Flow refuses or when Flow is short on credits.
+  If the G: drive is not there, download the in folder from https://drive.google.com/drive/folders/1OcnJWud8u-Edf0RDlVjlmdVdS9kYF4h2
+
+First (one time): add "mcp__claude-code-remote__send_message" to permissions.allow in C:\Users\ralph\.claude\settings.json so your messages back to the cloud session go through (Ralph approves that edit once).
+
+Settings: Flow, new project "Twin week 5". Ingredients to Video, Veo 3.1 Lite (about 10 credits a clip; never a pricier model), 9:16, 1 output per prompt. Read the credit count before the first clip and after the last.
+
+Do:
+  1. Upload the 14 images into the Flow project ONCE (if the extension upload fails twice, send Ralph ONE message: "Drag the 14 pictures from twin-w5\in into the Flow window", then wait). Then pick from the project library; never upload again.
+  2. Make R7_1 first. Download it at 1080p, copy it to the out folder, and send the cloud session (send_message to the session that sent you this card) "R7_1 test in out". Wait up to 15 minutes for its QC reply (face, accent, room). Go on when it says OK; if it asks for changes, follow them; if no reply comes, go on.
+  3. For each remaining block in PROMPTS.txt, in order: images 1, 2, 3 in that order, paste the prompt EXACTLY, generate, download at 1080p, save as the block's file name.
+  4. Look at each clip once: the bald man with rimless glasses and black t-shirt, talking in the right room, about 8 s, with sound. If Flow refused or the clip is clearly broken, make that shot from PROMPTS_TAAFT.txt on TAAFT (theresanaiforthat.com/@taaft/video-generator, free), save as <shot>_taaft.mp4, and note it. Never remake a Flow clip on Flow without the cloud session's OK.
+  5. Copy all mp4 files to G:\My Drive\Laptop handoff\twin-w5\out\ (or https://drive.google.com/drive/folders/18W4anw6COL1S7Wu62e0PGF5wzRbnq7ME).
+  6. Write HANDOFF.md in that out folder: credits before and after, one line per clip (Flow / TAAFT / refused / looks wrong + why).
+
+Keep: Flow's own output as it is (1080x1920, its length and audio). No editing, text or trimming: the cloud session does voice, pace, cards and QC.
+
+Hard limits: at most 15 generations on Flow = 150 credits. No other models, no posting, no buying, no Flow or Google setting changes. Do not click Claude permission pop-ups yourself.
+
+Stop and ask Ralph (one short message) only if: the upload fails as in step 1, Flow asks for payment, or Flow logs out.
+
+End: send the cloud session one message "twin-w5 clips in out", and end your turn with one line:
+RESULT: <clips made / TAAFT used / refused>, credits before -> after, files in twin-w5\out

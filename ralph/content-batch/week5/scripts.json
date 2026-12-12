@@ -1,0 +1,102 @@
+{
+ "week": "2026-12-07",
+ "source": "Dayone-ai products/ai-on-autopilot/research/ig-growth-2026-11-22/remakes/2026-12-07.md (R7-R9, approved by Ralph 2026-12-12 with the twin review fixes); lines word for word",
+ "story_money_ok": true,
+ "twin": [
+  {
+   "id": "R7",
+   "kind": "you-decide",
+   "title": "$300 a day?",
+   "hook": [
+    "They say AI makes $300 a day.",
+    "Quit or test?"
+   ],
+   "shots": [
+    {
+     "line": "They say AI makes three hundred dollars a day.",
+     "room": "bright modern apartment large window city view",
+     "angle": "walk"
+    },
+    {
+     "line": "A: quit your job and go all in.",
+     "room": "bright open plan office desks daylight",
+     "angle": "side"
+    },
+    {
+     "line": "B: keep your job and test it for one week first. One of these is how people actually get paid.",
+     "room": "empty bright kitchen interior dining table",
+     "angle": "high"
+    },
+    {
+     "line": "Follow me, then comment A or B to see what happens.",
+     "room": "bright living room bookshelf plants",
+     "angle": "close"
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "kind": "you-decide",
+   "title": "Five photos or one video?",
+   "hook": [
+    "A shop pays you $100.",
+    "5 photos or 1 AI video?"
+   ],
+   "shots": [
+    {
+     "line": "A shop owner pays you a hundred dollars.",
+     "room": "bright small boutique shop interior shelves",
+     "angle": "low"
+    },
+    {
+     "line": "A: five clean product photos.",
+     "room": "bright photography studio white backdrop softbox",
+     "angle": "side"
+    },
+    {
+     "line": "B: one AI video of the product in use. Same price. Only one of these tends to sell more.",
+     "room": "bright cafe table laptop window",
+     "angle": "high"
+    },
+    {
+     "line": "Follow me, then comment A or B to see what happens.",
+     "room": "bright modern bedroom window",
+     "angle": "close"
+    }
+   ]
+  },
+  {
+   "id": "R9",
+   "kind": "you-decide",
+   "title": "$0 and one tool",
+   "hook": [
+    "$0 and one AI tool.",
+    "Shops or commission?"
+   ],
+   "shots": [
+    {
+     "line": "You have zero dollars and one AI tool.",
+     "room": "bright minimalist home office desk",
+     "angle": "low"
+    },
+    {
+     "line": "A: make product videos for small shops and get paid per video.",
+     "room": "empty small shop interior counter shelves",
+     "angle": "walk"
+    },
+    {
+     "line": "B: make your own videos and earn TikTok Shop commission. Both work. One pays you faster.",
+     "room": "bright home studio desk camera",
+     "angle": "high"
+    },
+    {
+     "line": "Follow me, then comment A or B to see what happens.",
+     "room": "bright coworking space plants",
+     "angle": "close"
+    }
+   ]
+  }
+ ],
+ "faceless": [],
+ "carousel": []
+}
