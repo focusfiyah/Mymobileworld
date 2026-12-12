@@ -1,6 +1,6 @@
 # Week 5 twin videos: R7 "$300 a day?", R8 "Five photos or one video?", R9 "$0 and one tool"
 
-Status: QC done 2026-12-12; Ralph tapped "3 Flow redos" (R7_3, R7_4, R9_3, 30 credits, cap 140 of 150) and "Keep TAAFT clip" for R8_1. Redo sent to laptop session session_01Y1Pt3pUbiokaEP6SvMoVpc; waiting on R7_3_v2, R7_4_v2, R9_3_v2 in Drive twin-w5/out. Then STS + cut. Spent $0 cash, 110 Flow credits.
+Status: 2026-12-12: QC done; 3 accent redos (R7_3, R7_4, R9_3) running on the laptop (credits 940 before). STS done on 9 clips (twin/sts, ralph/twin-shorts/sts.py): 720 ElevenLabs credits (quote ~700 for all 12; last 3 need ~240 more, asked). Next: STS on the 3 redos, assemble, pace, cards, finish, review page. $0 cash.
 Scripts + captions: Dayone-ai products/ai-on-autopilot/research/ig-growth-2026-11-22/remakes/2026-12-07.md
 Captions: Instagram says FLAG, TikTok says CHECK; each opens on the choice, who + follow/comment ask on the next line.
 
