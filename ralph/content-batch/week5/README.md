@@ -1,6 +1,6 @@
 # Week 5 twin videos: R7 "$300 a day?", R8 "Five photos or one video?", R9 "$0 and one tool"
 
-Status: 2026-12-12: QC done; 3 accent redos (R7_3, R7_4, R9_3) running on the laptop (credits 940 before). STS done on 9 clips (twin/sts, ralph/twin-shorts/sts.py): 720 ElevenLabs credits (quote ~700 for all 12; last 3 need ~240 more, asked). Next: STS on the 3 redos, assemble, pace, cards, finish, review page. $0 cash.
+Status: 2026-12-12: R7-R9 drafts on review page https://claude.ai/artifact/PXwWiBYRu8dg42wRzzxGZi (TWIN_OK x3), waiting on Ralph. 5 lines are ElevenLabs TTS in his clone (accent flags on Flow redos + dropped "A"); R8_1 TAAFT trimmed; R9_1 repeated "one" cut. Spent $0 cash, Flow 140 credits (1,050 -> 910, 15 of 15 gens), ElevenLabs 889 credits. Next: his OK -> Drive "Content batch week 5" + separate posting session.
 Scripts + captions: Dayone-ai products/ai-on-autopilot/research/ig-growth-2026-11-22/remakes/2026-12-07.md
 Captions: Instagram says FLAG, TikTok says CHECK; each opens on the choice, who + follow/comment ask on the next line.
 

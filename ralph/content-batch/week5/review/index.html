@@ -1,0 +1,100 @@
+<title>Week 5 twin cuts</title>
+<meta name="claude:search" content="Review page for three short vertical AI twin videos (R7, R8, R9), each a 'you decide' A or B story. Videos are stacked one above the other with their TikTok and Instagram captions, copy buttons, and a short quality-check summary. Dark page like a video review sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review sheet for three cuts
+   IDEA an editor's screening sheet: each cut, its captions, its checks
+   PICTURE the three videos themselves, full column width, stacked
+   COLOUR ground #111418, panel #1a1f25, ink #eef1f4, accent #e8251a for flags, green #3ccf7a for pass
+   TYPE Inter Tight 700 + Inter
+   LAYOUT one 560px column on laptop and phone: title, summary, then each cut stacked */
+:root{color-scheme:dark;--bg:#111418;--panel:#1a1f25;--line:#2b323a;--ink:#eef1f4;--muted:#a3adb8;--ok:#3ccf7a;--flag:#ff6b5e;--acc:#7cc4ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding-block:28px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,6vw,40px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 28px}
+.sum ul{margin:6px 0 0;padding-left:20px}
+.sum li{margin:3px 0}
+.cut{margin:0 0 40px}
+video{display:block;width:100%;max-width:520px;aspect-ratio:9/16;background:#000;border-radius:12px;margin:12px 0}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.cap h3{font:600 14px/1.3 Inter,sans-serif;margin:0 0 6px;color:var(--muted)}
+.cap pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Inter,sans-serif;margin:0 0 10px;color:var(--ink)}
+button{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--acc);border:0;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.notes{margin:8px 0 0;padding-left:20px}
+.notes li{margin:4px 0}
+.ok{color:var(--ok);font-weight:600}
+.fl{color:var(--flag);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <h1>Week 5 twin cuts: R7, R8, R9</h1>
+  <p class="muted">Three "you decide" stories for @realgoodhustles, ending follow first, then comment A or B. Drafts for your OK; nothing is posted.</p>
+
+  <section class="sum">
+    <strong>Where it stands</strong>
+    <ul>
+      <li><span class="ok">TWIN_OK on all 3</span>: hook from frame 0, US accent, no pause over 0.3 s, face matches you, bright, follow then comment.</li>
+      <li>Spent: <b>$0 cash</b>. Flow 140 of the 150 credits you OK'd (1,050 → 910). ElevenLabs 889 credits (voice on 9 clips + 6 reads by your clone; quote was about 700).</li>
+      <li>5 lines are your clone reading the script (the Flow takes leaned Canadian/Australian or dropped "A"): R7 "B. Keep your job…", R7 ending, R8 "A. Five clean product photos", R9 "A. Make product videos…", R9 "B. Make your own videos…". Lips on those match a little less closely.</li>
+    </ul>
+  </section>
+
+  <div id="cuts"></div>
+
+  <section class="sum">
+    <strong>Fixes made before you saw it</strong>
+    <ul>
+      <li>R8 opening shot is the TAAFT clip (Flow's audio failed): brightened, upscaled, and cut right after "a hundred dollars" (it babbled after the line).</li>
+      <li>R9 opening: Flow said "one, one AI tool"; the extra "one" is cut out under a punch-in.</li>
+      <li>Sound check: R7 and R9 clean. R8 flags "many hits" from its fast speech (week 4's R4 and R5 had the same); softer whooshes tried, kept. Music is lower in R8 and R9 so the accent check reads the voice clearly.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+const C=[
+ {id:"R7",t:"$300 a day?",len:"15.1 s",
+  tt:"Quit your job, or TEST it first? 🤔\nFor new AI side hustlers wondering if $300 a day is real: follow me, then comment A or B to see what happens. Comment CHECK for the free check.\n#aisidehustle #aivideo #tiktokshop",
+  ig:"Quit your job, or TEST it first? 🤔\nFor new AI side hustlers wondering if $300 a day is real: follow me, then comment A or B to see what happens. Comment FLAG for the free check.\n#aisidehustle #aivideo #tiktokshop",
+  n:["Rooms: bright apartment, open office, kitchen, living room.","Ending and the B line are your clone's read."]},
+ {id:"R8",t:"Five photos or one AI video?",len:"13.8 s",
+  tt:"Five photos or one AI VIDEO? 📸\nFor anyone doing AI videos for small shops: follow me, then comment A or B to see which one sells. Comment CHECK for the free check.\n#aisidehustle #aivideo #tiktokshop",
+  ig:"Five photos or one AI VIDEO? 📸\nFor anyone doing AI videos for small shops: follow me, then comment A or B to see which one sells. Comment FLAG for the free check.\n#aisidehustle #aivideo #tiktokshop",
+  n:["Rooms: boutique, photo studio, cafe, sage bedroom.","Opening shot is TAAFT (beard a touch fuller); the A line is your clone's read."]},
+ {id:"R9",t:"$0 and one tool",len:"17.5 s",
+  tt:"Sell videos to shops, or earn COMMISSION? 💸\nFor side hustlers starting at $0: follow me, then comment A or B to see which path pays first. Comment CHECK for the free check.\n#aisidehustle #tiktokshop #aivideo",
+  ig:"Sell videos to shops, or earn COMMISSION? 💸\nFor side hustlers starting at $0: follow me, then comment A or B to see which path pays first. Comment FLAG for the free check.\n#aisidehustle #tiktokshop #aivideo",
+  n:["Rooms: home office, small shop, home studio, coworking.","A and B lines are your clone's read; the first word starts soft (under the hook)."]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cuts").innerHTML=C.map(c=>`
+<section class="cut" id="${c.id}">
+  <h2>${c.id} · ${esc(c.t)}</h2>
+  <p class="muted">${c.len} · 1080×1920 · preview copy (the full-quality file goes to Drive after your OK)</p>
+  <video src="${c.id}.mp4" poster="${c.id}.jpg" controls playsinline preload="metadata"></video>
+  <div class="cap"><h3>TikTok caption</h3><pre>${esc(c.tt)}</pre><button data-c="${c.id}" data-k="tt">Copy TikTok caption</button></div>
+  <div class="cap"><h3>Instagram / Facebook caption</h3><pre>${esc(c.ig)}</pre><button data-c="${c.id}" data-k="ig">Copy Instagram caption</button></div>
+  <ul class="notes">${c.n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+</section>`).join("");
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-c]");if(!b)return;
+  const c=C.find(x=>x.id===b.dataset.c);const old=b.textContent;
+  try{await navigator.clipboard.writeText(c[b.dataset.k]);b.textContent="Copied";}catch(_){b.textContent="Press and hold the text to copy";}
+  setTimeout(()=>b.textContent=old,1800);
+});
+}
+</script>

@@ -77,7 +77,8 @@ def hook_layer2():
 
 
 ROOM = room_panel(); HOOK2 = hook_layer2()
-CARDS = {n: page_card(n) for n in {s[3] for s in PLAN if s[3] and not s[3].startswith(("anim:", "card:"))}}
+import os  # default PLAN pages load only if present (media restored); a --plan with text cards needs none
+CARDS = {n: page_card(n) for n in {s[3] for s in PLAN if s[3] and not s[3].startswith(("anim:", "card:"))} if os.path.exists(f"{HERE}/pages/{n}.png")}
 HOOK = hook_layer()
 PANEL_H, WIN_TOP, WIN_H = 820, 140, 640
 
