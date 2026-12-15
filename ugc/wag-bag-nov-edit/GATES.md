@@ -90,15 +90,17 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: 2026-12-15 orig/dec1.mov = Drive size 172,657,304 B, 1080x1920, 196.1 s. Takes: demo x3 (0-41 s), NASA powder x3 (42-79), power goes out x3-4 (79-107), 1800s sanitation x3+ (107-140), 12 kit vs box of 50 x2 (141, 166), sold out / Pentagon / link x2 (150, 180). Same outfit all the way (black top, pink headband). tr/dec1_medfull + dec1_d1/dec1_d2 (re-checks of two stretches the first pass skipped)
 - [x] G29: Grace told the plan (3 videos, filmed order, take 1/2/3 of each line, duplicate one take at the end), no ✅
   EVIDENCE: 2026-12-15 group reply to 1248
-- [ ] G30: 3 cuts (dec_v1-v3), her voice, no music, filmed line order, 1080x1920, no stray frames
+- [x] G30: 3 cuts (dec_v1-v3), her voice, no music, filmed line order, 1080x1920, no stray frames
   CHECK: python3 check.py all dec_v1 dec_v2 dec_v3
   EXPECT: ALL_CUTS_OK
-- [ ] G31: No gaps in any of the 3 (lead <= 0.15 s, no quiet run over 0.25 s)
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6b504cbda9cc5754ae58fd1add93881e8ee22ec193cf6146fd802b54e086781f; exit=0; EXPECT=matched; output-sha256=33fd599a6caa3cf24cde3fdde1e6669a2454fcc1e0aa2ad67bd5ef443a4edfb3; output-bytes=139; shell=/bin/sh; cwd=/home/user/Mymobileworld/ugc/wag-bag-nov-edit; path=f470710ecdef/16 entries
+- [x] G31: No gaps in any of the 3 (lead <= 0.15 s, no quiet run over 0.25 s)
   CHECK: python3 check.py gaps dec_v1 dec_v2 dec_v3
   EXPECT: GAPS_ALL_OK
-- [ ] G32: The 3 cuts are different (no take used in two cuts except the two reused end takes, which must differ in the order or neighbouring takes), every line re-transcribed whole, frame sheets looked at, earshot run
-  EVIDENCE:
-- [ ] G33: Review page (dark, per the 2026-12-10 rule) with the 3 stacked and gap numbers; Ralph told by phone push (no email, paused); claims flagged to Ralph only (Pentagon 90 days, NASA powder, sanitation line)
-  EVIDENCE:
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cbd87e170378b175cdaa7de9e18006f65e0040dfb196ae186623f2a762961b2c; exit=0; EXPECT=matched; output-sha256=8b5ec08d5d3eddd93539a4ac5dab9d34de9a0ac96fdcd9e968e0542f9ab87c10; output-bytes=465; shell=/bin/sh; cwd=/home/user/Mymobileworld/ugc/wag-bag-nov-edit; path=f470710ecdef/16 entries
+- [x] G32: The 3 cuts are different (no take used in two cuts except the two reused end takes, which must differ in the order or neighbouring takes), every line re-transcribed whole, frame sheets looked at, earshot run
+  EVIDENCE: 2026-12-15 check.py distinct DISTINCT_OK (video 3 = box take 1 + closing take 2, a mix neither other video has); qc/tr2_dec_v1/v2/v3 (medium.en): every line in filmed order, "1800s" in each; qc/dec_all.jpg viewed: same person, black top, pink headband, room in all; earshot critique qc/critique_dec_v*.txt: loudness/sync fine, "no music" + "hit density" skipped (Grace wants voice only, box rustle)
+- [x] G33: Review page (dark, per the 2026-12-10 rule) with the 3 stacked and gap numbers; Ralph told by phone push (no email, paused); claims flagged to Ralph only (Pentagon 90 days, NASA powder, sanitation line)
+  EVIDENCE: 2026-12-15 https://claude.ai/artifact/9SLqU3JZzN6C7cVACyARSQ version 9; rendered in a light-mode Chromium: body rgb(20,23,29), text rgb(232,235,241), color-scheme dark; older sections made dark in the same update; push requested; hub session told
 - [ ] G34: After Ralph's OK: CURRENT in WagBag Final Edits (sizes match), one ✅ per version to Ralph and the group (reply 1248)
   EVIDENCE:

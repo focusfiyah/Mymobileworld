@@ -2,10 +2,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* layout: one narrow column, video full width on top, notes and checks below */
-:root{--bg:#f6f7f9;--fg:#1d2230;--muted:#5d6577;--line:#dde1e8;--card:#ffffff;--accent:#2f5bd3;--ok:#1d7a46;
+:root{color-scheme:dark;--bg:#14171d;--fg:#e8ebf1;--muted:#9aa3b5;--line:#2c323d;--card:#1c2028;--accent:#8aa6ff;--ok:#5fcf8f;
 --display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--fg:#e8ebf1;--muted:#9aa3b5;--line:#2c323d;--card:#1c2028;--accent:#8aa6ff;--ok:#5fcf8f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171d;--fg:#e8ebf1;--muted:#9aa3b5;--line:#2c323d;--card:#1c2028;--accent:#8aa6ff;--ok:#5fcf8f;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 h1{font-family:var(--display);font-size:1.6rem;margin:0;text-wrap:balance}
@@ -22,7 +20,30 @@ img{border-radius:6px;display:block}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
 <main>
-<header><h1>Cleanwaste Wag Bag, November edits</h1><p class="sub">Grace's own footage at full quality (1080x1920), her voice kept. Batch 2 (2026-11-20): 8 more edits, all in Drive from her November footage, no gaps between her lines. Batch 1 is below. Cost $0. Preview copies are smaller; the Drive files are full HD.</p></header>
+<header><h1>Cleanwaste Wag Bag, November edits</h1><p class="sub">Grace's own footage at full quality (1080x1920), her voice kept. December Wag Bag clip (2026-12-15) on top: 3 edits for Ralph to look at. Earlier batches are below and are all in Drive. Cost $0. Preview copies are smaller; the Drive files are full HD.</p></header>
+<section><h2>New: December Wag Bag clip, 3 edits (Grace msgs 1247/1248)</h2>
+<p>Grace: "It's one clip but it should be able to make about three videos because I repeat most of the clips three times. Towards the end it may be two instead but that's okay just duplicate one." She confirmed the plan ("Yes thanks", msg 1250).</p>
+<ul><li>Each video is one full pass in the order she filmed it: rip it open, place it inside a bucket or toilet, do your business, seal it; the NASA powder line; the power goes out line; the 1800s line; the box of 12 or 50 line; sold out, Pentagon and the link.</li>
+<li>Video 1 uses take 1 of every line, video 2 take 2, video 3 take 3. The box-size line and the closing line only have 2 takes, so video 3 reuses one of each (box take 1, closing take 2). That mix is not in either of the other two.</li>
+<li>Her voice at normal speed, no music, no gaps between lines. Same outfit, headband and room in all three.</li></ul>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%">
+<tr style="text-align:left;border-bottom:1px solid var(--line)"><th>Video</th><th>Length</th><th>Longest gap</th><th>Before first word</th></tr>
+<tr><td>December 1</td><td>49.9 s</td><td>0.25 s</td><td>0.10 s</td></tr>
+<tr><td>December 2</td><td>52.0 s</td><td>0.25 s</td><td>0.11 s</td></tr>
+<tr><td>December 3</td><td>50.8 s</td><td>0.23 s</td><td>0.07 s</td></tr></table></div></section>
+<section><h2>December 1, 49.9 s</h2><video src="b4_dec_v1.mp4" poster="b4_dec_v1.jpg" controls playsinline preload="metadata"></video></section>
+<section><h2>December 2, 52.0 s</h2><video src="b4_dec_v2.mp4" poster="b4_dec_v2.jpg" controls playsinline preload="metadata"></video></section>
+<section><h2>December 3, 50.8 s</h2><video src="b4_dec_v3.mp4" poster="b4_dec_v3.jpg" controls playsinline preload="metadata"></video></section>
+<section class="flag"><h2>For Ralph: please look at</h2><ul>
+<li><b>Claims the listing does not back:</b> "the Pentagon telling military bases to prepare to go 90 days without outside help" and "these sold out before and they could sell out again". The NASA-developed powder and the gel, leak and odor lines are on the listing.</li>
+<li><b>The 1800s line</b> (cholera and typhoid) is a history claim, and "shitting anywhere" is in every video as she said it, like the earlier batches.</li>
+<li><b>Her wording differs a little between takes.</b> Videos 2 and 3 end "I tried to link it somewhere below this video" (video 1: "I'll link it"). Video 3's demo says "place it inside a bucket or toilet, then do your business and seal it". Video 2 opens with a soft "So" before "rip it open". These are her takes as filmed.</li></ul></section>
+<section><h2>December checks</h2><ul>
+<li><span class="ok">Passed</span> All 3: 1080x1920, her voice, -14 LUFS, no stray frames, no gap over 0.25 s, no take used twice except the two reused end takes in video 3</li>
+<li><span class="ok">Passed</span> Re-transcribed all 3: every line of her filmed order is there and whole, and the 1800s line reads "1800s" in each</li>
+<li><span class="ok">Passed</span> Frame sheets: the same person, black top, pink headband and room in every shot of all 3</li>
+<li>Sound check (earshot): loudness and sync fine. It flags "no music" and "many hits" (box rustle under her voice). I skipped both because Grace wants her voice only and no music.</li></ul></section>
+<h2 style="font-family:var(--display);margin:12px 0 0">Earlier batches (all in Drive)</h2>
 <section><h2>1600s vs 2000s: 3 more (Grace msgs 677/678: "it's supposed to be a total of five videos")</h2><p>1600VS2000.1 has 5 opener takes, so 5 videos, each with its own opener and the rest in the same hat. The first two are in Drive (below); these are the other three.</p>
 <div style="overflow-x:auto"><table style="border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%">
 <tr style="text-align:left;border-bottom:1px solid var(--line)"><th>Version</th><th>Opener take at</th><th>Length</th><th>Longest gap</th></tr>
