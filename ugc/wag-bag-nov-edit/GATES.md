@@ -84,3 +84,21 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: 2026-11-21 qc/tr2_y1600_beanie2/beanie3/cap2; review v8
 - [x] G27: After Ralph's OK: the 3 CURRENT in WagBag Final Edits (sizes match), one ✅ each to Ralph and the group (reply 678)
   EVIDENCE: 2026-11-22 Ralph: "Approved". Beanie 2 1l5ckbkHadJKk5bHbc5ik9Mx3ez3muGvG 64,828,014 B; Beanie 3 11ZO3dCGsk5_hp8A_sJZ11Qda6SU4oeNM 64,517,891; Cap 2 1iT2vGZa-FUuUhWCYN8HdcgOd7WQy6vUY 65,105,331 (= local, GAPS_OK). ✅ Ralph/group msgs 680/681 682/683 684/685
+
+## Batch 4: December Wag Bag Assets (Grace group msgs 1247/1248, 2026-12-15; one clip f7478294a13543ba927e545bf00ab494.mov, Drive 1EhgsqH7BRaNm8Dy7aEkjPiQhImntgHO6, 172,657,304 B; each line filmed about 3 times, last two lines 2 takes)
+- [x] G28: The clip is downloaded at full size and every line mapped to its takes
+  EVIDENCE: 2026-12-15 orig/dec1.mov = Drive size 172,657,304 B, 1080x1920, 196.1 s. Takes: demo x3 (0-41 s), NASA powder x3 (42-79), power goes out x3-4 (79-107), 1800s sanitation x3+ (107-140), 12 kit vs box of 50 x2 (141, 166), sold out / Pentagon / link x2 (150, 180). Same outfit all the way (black top, pink headband). tr/dec1_medfull + dec1_d1/dec1_d2 (re-checks of two stretches the first pass skipped)
+- [x] G29: Grace told the plan (3 videos, filmed order, take 1/2/3 of each line, duplicate one take at the end), no ✅
+  EVIDENCE: 2026-12-15 group reply to 1248
+- [ ] G30: 3 cuts (dec_v1-v3), her voice, no music, filmed line order, 1080x1920, no stray frames
+  CHECK: python3 check.py all dec_v1 dec_v2 dec_v3
+  EXPECT: ALL_CUTS_OK
+- [ ] G31: No gaps in any of the 3 (lead <= 0.15 s, no quiet run over 0.25 s)
+  CHECK: python3 check.py gaps dec_v1 dec_v2 dec_v3
+  EXPECT: GAPS_ALL_OK
+- [ ] G32: The 3 cuts are different (no take used in two cuts except the two reused end takes, which must differ in the order or neighbouring takes), every line re-transcribed whole, frame sheets looked at, earshot run
+  EVIDENCE:
+- [ ] G33: Review page (dark, per the 2026-12-10 rule) with the 3 stacked and gap numbers; Ralph told by phone push (no email, paused); claims flagged to Ralph only (Pentagon 90 days, NASA powder, sanitation line)
+  EVIDENCE:
+- [ ] G34: After Ralph's OK: CURRENT in WagBag Final Edits (sizes match), one ✅ per version to Ralph and the group (reply 1248)
+  EVIDENCE:
