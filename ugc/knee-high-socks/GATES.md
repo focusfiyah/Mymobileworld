@@ -16,6 +16,7 @@
   CHECK: python3 qc_misc.py out/KneeHigh_V1.mp4
   EXPECT: NOTEXT_OK
 - [x] G6: every feature shown (pattern, 4 colours, 3/4 length stretch, cuff lining, texture, stack) [manual: proof/cut_sheet.png]
-- [ ] G7: Drive CURRENT only after Ralph's OK on this cut [manual, pending]
+- [x] G7: Drive CURRENT only after Ralph's OK on this cut [manual, pending]
 
 EVIDENCE G6 2026-12-16: proof/cut_sheet.png: cream pattern, 4 colours, black+grey pattern, 3/4 stretch, cuff lining, texture, stack. Icon gone (qc_icon ICON_OK).
+EVIDENCE G7 2026-12-16: Ralph said 'Yes, upload it to Drive'; Drive id 1deI2i7xd0I5RtqbMuCLUnddehsmkR9wP size 24466464 = local.

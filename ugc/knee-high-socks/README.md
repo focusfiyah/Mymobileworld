@@ -1,6 +1,6 @@
 # Knee-High Socks 4 Pairs (Grace, edit of her own footage)
 
-Status: 2026-12-16 V1 cut built, 17.1 s, $0, waiting on Ralph's OK on the review page https://claude.ai/artifact/HgnqHPXBJgVXzDBLtxAjDw. Nothing in Drive CURRENT yet. Re-run: python3 cut.py
+Status: 2026-12-16 DONE: V1 (HD) 17.1 s, $0, Ralph OKed ("Yes, upload it to Drive"), CURRENT in Drive https://drive.google.com/file/d/1deI2i7xd0I5RtqbMuCLUnddehsmkR9wP/view (24,466,464 B = local). Telegram done line sent. Re-run: python3 cut.py
 
 - Product: 4 pairs Women's 3/4 Knee-High Socks, vintage knit, soft breathable, random colors (cream, black, grey).
 - Request: Grace, Telegram group -5234107715 msg 1261, 2026-12-16.
