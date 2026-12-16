@@ -19,10 +19,10 @@ Scope: research, script and plan for an AI-twin fashion video of the 3-piece sui
   EXPECT: no_price_ok
   EVIDENCE: automatic-evidence=v1; definition-sha256=9f3f0bd060ed23e435816a541fc894a5e0674436ad4b7c58cf144e0f831a94be; exit=0; EXPECT=matched; output-sha256=b1eaaec02a65b65b8e3e25c6f9b6b0305bc245de5e4e3564933b6148bbcb8d86; output-bytes=12; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-twin; path=57774e25895a/16 entries
 
-- [x] G4: the script ends with follow first, then comment
-  CHECK: tail -1 script.txt | grep -qi "^follow me, then comment" && echo ending_ok
+- [x] G4: the script closes with the orange cart line
+  CHECK: tail -1 script.txt | grep -qi "^it.s in the orange cart" && echo ending_ok
   EXPECT: ending_ok
-  EVIDENCE: automatic-evidence=v1; definition-sha256=a19fcfe47b158383e86a08833a078883832287938ef2fa1aa6dc847669a48217; exit=0; EXPECT=matched; output-sha256=a8c02da20ad4bec16fa3a123f6599bcff4e61f2ebdd07b3dbc77e946350cb7dd; output-bytes=10; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-twin; path=57774e25895a/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2497fd3f1938a13c9b88101891adac22da327b89c93b30c084d63b663c1282b4; exit=0; EXPECT=matched; output-sha256=a8c02da20ad4bec16fa3a123f6599bcff4e61f2ebdd07b3dbc77e946350cb7dd; output-bytes=10; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-twin; path=57774e25895a/16 entries
 
 - [x] G5: the script reads at grade 6 or lower
   CHECK: python3 ../../.claude/skills/tiktok-shop-coach/scripts/tiktok.py readability script.txt | awk '/Grade level/{ if ($4+0<=6) print "grade_ok" }'
