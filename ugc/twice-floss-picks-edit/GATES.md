@@ -14,5 +14,5 @@ Scope: one silent HD edit (7-20 s) of Grace's own original showing every feature
   EVIDENCE: 2026-12-16 CUTS_OK cuts=8 missing=[] stray=[] yavg=144
 - [x] G4: Frame sheet viewed: features shown (3 strands, strong mint, baking-soda coated waxed floss label, 300 count, pouch of picks); one setting; no text/music added; REMOVED.md checked; earshot skipped (silent)
   EVIDENCE: 2026-12-16 qc/v1_3fps.jpg viewed
-- [ ] G5: Review page sent to Ralph (push); Grace told pending (no done/check)
-- [ ] G6: After Ralph's OK: CURRENT file in product folder (size = local), ✅ done message to Ralph + Grace group
+- [x] G5: Review page sent, Ralph OK with cleaner end (2026-12-16 "ok cleaner pouch")
+- [x] G6: Drive 1sl2W_-aXldvfzD9wofRskV-xVNMQQU2- 12,934,021 B = local; done msgs sent

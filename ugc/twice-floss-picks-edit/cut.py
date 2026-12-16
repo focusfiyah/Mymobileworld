@@ -11,7 +11,6 @@ SEGS = [
   (17.6,19.2),  # picks turned, strands side view
   (20.4,22.0),  # picks tilted, floss visible
   (26.2,27.6),  # pouch window full of picks
-  (29.4,30.8),  # pouch + picks, 300 badge, end
 ]
 def render(tag, src="orig/floss_orig.mov", preset="medium"):
     f = "".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fps=30,scale=1080:1920:flags=lanczos,setsar=1[v{i}];" for i,(a,b) in enumerate(SEGS))
