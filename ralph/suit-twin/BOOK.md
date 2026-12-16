@@ -26,3 +26,5 @@ pace.py (pauses 0.15 s, 1.1x), accent_check, twin_check clips + cut (TWIN_OK), e
 TOTAL: $0 cash + up to 88 Flow credits + about 500 ElevenLabs plan characters
 
 Approved by Ralph 2026-12-16 (tapped): "Yes, cap 88 credits (Recommended)"
+
+2026-12-16: S1 x2 failed in Frames mode (ring, framed glasses; 20 credits). Ralph tapped "Ingredients + hands low (Recommended)": talking shots go Ingredients to Video, hands still at sides in S1.
