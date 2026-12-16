@@ -28,3 +28,4 @@ TOTAL: $0 cash + up to 88 Flow credits + about 500 ElevenLabs plan characters
 Approved by Ralph 2026-12-16 (tapped): "Yes, cap 88 credits (Recommended)"
 
 2026-12-16: S1 x2 failed in Frames mode (ring, framed glasses; 20 credits). Ralph tapped "Ingredients + hands low (Recommended)": talking shots go Ingredients to Video, hands still at sides in S1.
+2026-12-16: S1 try 3 (Ingredients) PASS, face 0.47; thin top bar on glasses accepted. Ralph tapped "Keep S1, make S2-S6 (Recommended)": 56 credits, job 86 of 88.
