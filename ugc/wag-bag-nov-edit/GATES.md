@@ -108,5 +108,5 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
 ## Batch 4b: mirror (Grace msg 1259, 2026-12-16)
 - [x] G35: dec_v1m-v3m = hflip of the approved renders; check.py all + gaps pass; box text reads correctly on the frame sheets
   EVIDENCE: ALL_CUTS_OK, GAPS_ALL_OK (longest 0.25/0.25/0.23); qc/mirror/sheet_v1.jpg, sheet_v2m.jpg, sheet_v3m.jpg looked at: CLEANWASTE, THE ORIGINAL WAG BAG, FOR ALL WALKS OF LIFE read the right way. Review page v10.
-- [ ] G36: After Ralph's OK: mirrored files are CURRENT in WagBag Final Edits (sizes match), the 2026-12-15 December 1-3 renamed v1 (2026-12-15) into Older versions, one ✅ per video to Ralph + group (reply 1259)
-  EVIDENCE:
+- [x] G36: After Ralph's OK: mirrored files are CURRENT in WagBag Final Edits (sizes match), the 2026-12-15 December 1-3 renamed v1 (2026-12-15) into Older versions, one ✅ per video to Ralph + group (reply 1259)
+  EVIDENCE: 2026-12-16 Ralph 'Approved'. CURRENT December 1/2/3 mirrored = 10Bt9b_iOt63YO-qRTEDA9NOUWVH0yAkk, 1fzwudYRXD5MLK3r3yxr8Aqk8yf2V7RoA, 1-TJilGBwPeeg-OfCC-HzTwq9oGQef4Kh, sizes 59878659/62451853/60802623 = local; old ones renamed v1 (2026-12-15) and moved to Older versions (Composio PATCH; Drive connector refused the move); gapmeter longest 0.25/0.25/0.23; ✅ msgs to group (reply 1259) + Ralph.
