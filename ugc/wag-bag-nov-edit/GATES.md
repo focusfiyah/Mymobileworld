@@ -104,3 +104,9 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: 2026-12-15 https://claude.ai/artifact/9SLqU3JZzN6C7cVACyARSQ version 9; rendered in a light-mode Chromium: body rgb(20,23,29), text rgb(232,235,241), color-scheme dark; older sections made dark in the same update; push requested; hub session told
 - [x] G34: After Ralph's OK: CURRENT in WagBag Final Edits (sizes match), one ✅ per version to Ralph and the group (reply 1248)
   EVIDENCE: 2026-12-15 Ralph 'Ok'. Drive CURRENT - Wag Bag Nov December 1/2/3 (14aIwhfmF_RmLY8qnJDKu8E_UV33qTMR4, 1VugRs4P-HlCrkSkR9tTBSDs4NNDBAQ7p, 1ANPSgS1hmuGjC1s0zzwR9Q_ARnQCViBb) sizes 59570372/62409803/61035959 = local; gapmeter on Drive copies longest 0.25/0.25/0.23; Telegram ✅ group msgs 1252,1254,1256 (reply 1248) + Ralph 1253,1255,1257.
+
+## Batch 4b: mirror (Grace msg 1259, 2026-12-16)
+- [x] G35: dec_v1m-v3m = hflip of the approved renders; check.py all + gaps pass; box text reads correctly on the frame sheets
+  EVIDENCE: ALL_CUTS_OK, GAPS_ALL_OK (longest 0.25/0.25/0.23); qc/mirror/sheet_v1.jpg, sheet_v2m.jpg, sheet_v3m.jpg looked at: CLEANWASTE, THE ORIGINAL WAG BAG, FOR ALL WALKS OF LIFE read the right way. Review page v10.
+- [ ] G36: After Ralph's OK: mirrored files are CURRENT in WagBag Final Edits (sizes match), the 2026-12-15 December 1-3 renamed v1 (2026-12-15) into Older versions, one ✅ per video to Ralph + group (reply 1259)
+  EVIDENCE:
