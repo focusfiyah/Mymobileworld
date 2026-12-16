@@ -36,3 +36,12 @@ Scope: research, script and plan for an AI-twin fashion video of the 3-piece sui
 
 - [x] G7: the plan page is published, dark in light mode, with one TOTAL line
   EVIDENCE: 2026-12-16 artifact CkcS8Lv9FZLicrAQ9Yw7FV; rendered in light mode body rgb(15,17,21); TOTAL line present
+
+## DELIVERY stage (2026-12-16)
+- [x] G8: the approved final is in Drive at the local size
+  EVIDENCE: Drive 1LWs8Q3pgDlVuJFQ5vnGxj0IJHQ_JPO38 "CURRENT - Suit twin V1.mp4" size 90151413 = local cut/suit_twin_v1_final.mp4; folder 1QNXUfiuwwAc9Hrox0zqXWgwYpuIdGGDu
+- [x] G9: the cut says every script line (transcript of the final cut matched all 7 lines)
+- [x] G10: job media stored in Drive
+  CHECK: python3 ../../tools/media/media.py check | tail -1
+  EXPECT: MEDIA_OK
+- [x] G11: twin check on the cut: 6 of 8 PASS; hook-text row N/A (no on-screen text by Ralph's default), accent row FLAG accepted by Ralph by ear ("Cut it, I'll listen", then "Approve it")
