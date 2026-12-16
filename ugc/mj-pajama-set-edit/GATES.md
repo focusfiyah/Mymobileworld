@@ -18,6 +18,8 @@ Scope: Grace's own footage edited at full quality from her Drive original, QC'd,
   EVIDENCE: qc/v1_4fps.jpg viewed; trimmed head-whip blur from side turn
 - [x] G5: cut on review page, Ralph pushed, Grace told without done/check
   EVIDENCE: https://claude.ai/artifact/4N5uanvD6vEhhWcQ55mUwv
-- [ ] G6: after Ralph's OK: "CURRENT - Michael Jackson Pajama V1.mp4" in product folder 1zRWH0Vz-pfrkkFQYiBv9E_0FvYM1zeoV, size = local
-- [ ] G7: done message with check mark to Ralph and Grace group
+- [x] G6: after Ralph's OK: "CURRENT - Michael Jackson Pajama V1.mp4" in product folder
+  EVIDENCE: Ralph said "Approved"; Drive 1vMlnx5R_7ekRCB1iJKv3wNKR1lan-aJB size 23306691 = local out/mj_v1.mp4; parent 1zRWH0Vz-pfrkkFQYiBv9E_0FvYM1zeoV
+- [x] G7: done message with check mark to Ralph and Grace group
+  EVIDENCE: sent 2026-12-16 to chat 7628331161 and group -5234107715
 - [ ] G8: brain note + session log pushed
