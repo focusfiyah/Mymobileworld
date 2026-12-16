@@ -29,3 +29,7 @@ Approved by Ralph 2026-12-16 (tapped): "Yes, cap 88 credits (Recommended)"
 
 2026-12-16: S1 x2 failed in Frames mode (ring, framed glasses; 20 credits). Ralph tapped "Ingredients + hands low (Recommended)": talking shots go Ingredients to Video, hands still at sides in S1.
 2026-12-16: S1 try 3 (Ingredients) PASS, face 0.47; thin top bar on glasses accepted. Ralph tapped "Keep S1, make S2-S6 (Recommended)": 56 credits, job 86 of 88.
+- Voice OK: Ralph tapped "Yes, make the voice (Recommended)" (2026-12-16)
+- Accent redo OK: Ralph tapped "Redo the 4 lines (Recommended)" (2026-12-16), ~180 chars
+- S1/S2 fix: Ralph tapped "Text-to-speech, fitted (Recommended)" (2026-12-16), ~130 chars
+- Ralph tapped "Cut it, I'll listen (Recommended)": STS S1/S2 kept, borderline scores shown on review (2026-12-16)
