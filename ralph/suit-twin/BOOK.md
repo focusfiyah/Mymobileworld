@@ -24,3 +24,5 @@ ElevenLabs (plan credits, $0 cash): speech-to-speech into "Ralph Azariah" (5YVjM
 pace.py (pauses 0.15 s, 1.1x), accent_check, twin_check clips + cut (TWIN_OK), earshot sound check, AI finish, no text on screen, AI label on.
 
 TOTAL: $0 cash + up to 88 Flow credits + about 500 ElevenLabs plan characters
+
+Approved by Ralph 2026-12-16 (tapped): "Yes, cap 88 credits (Recommended)"
