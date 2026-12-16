@@ -4,3 +4,8 @@
 - Facts: polyester, woven, medium or light weight, medium stretch or none, H-type contour, "regular fit", notch collar, button closure, straight ankle-length pants, dry clean only. Colors: Black, Navy, Grey, Beige, Champagne, Hunt Green, Royal Blue, Red, Brown, Silver. Sizes XS to XXXL.
 - Reviews read (12): 4 say size up (pants snug, blazer/vest small), 2 say no tailoring needed, 1 got the wrong color, 1 says pants needed a small adjustment; others praise quality and look.
 - FLAGS: (1) the shared link opens on the Red variant (red lapels, red vest, red pants); Black thumbnail looked greyed with Red + XS picked, so Black stock must be checked. (2) title says double breasted but the listing text says notch collar + button closure and the URL says slim fit: look at the real black photos before any prompt. (3) polyester, dry clean: no wool, silk or luxury claims.
+
+## Update 2026-12-16 (Ralph: it is the NAVY suit)
+- Navy selected on the page: sizes XS, S, M, L, XL, XXL crossed out (sold out); only XXXL open; Navy also greyed in the color list. Black, Grey, Beige, Champagne and Silver looked open.
+- The Navy listing photo shows a BLACK single-breasted jacket with navy peak lapels, navy vest and navy pants, white shirt, black tie, a brooch and a pocket chain (twin wears no jewelry: leave out).
+- The share link came from a sample order page (enter_from=sample_order_detail_page): ask Ralph whether he has the real suit.
