@@ -18,3 +18,5 @@ Caption draft: "One suit, every big night. Follow me, then comment where you'd w
 TOTAL: $0 cash. Flow 30 credits (+10 for one likely redo = cap 40). ElevenLabs about 50 characters only if the spoken end line is picked.
 
 Sent to Ralph: https://claude.ai/artifact/U3iHXTwnHsqtDDkKqKhLNs, 2026-12-17
+Approved by Ralph 2026-12-17 (tapped): "Fully silent", "Grey marble lobby (Recommended)", "Approve, cap 40 credits (Recommended)".
+Ending: silent, music only; follow + comment ask in the caption only. No ElevenLabs.
