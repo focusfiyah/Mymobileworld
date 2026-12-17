@@ -122,5 +122,5 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: qc/tr_dec16_v1..v3 all lines whole (2nd model on doubtful spots: 'and', zip bag fixed in v3); ALL_CUTS_OK, GAPS_ALL_OK (0.21/0.23/0.20); gray-frame scan none; distinct: dec16 no clash (only old dec_v*m copies clash, by design).
 - [x] G41: review page dark, Ralph sees it before Drive; Grace told it's pending (no ✅)
   EVIDENCE: review page v11 (dark page, Dec 16 on top); Grace told pending msg (reply 1369), no ✅.
-- [ ] G42: After Ralph's OK: CURRENT in Drive (sizes match), one ✅ per video to Ralph + group
-  EVIDENCE:
+- [x] G42: After Ralph's OK: CURRENT in Drive (sizes match), one ✅ per video to Ralph + group
+  EVIDENCE: 2026-12-17 Ralph 'Aprroved'. CURRENT - Wag Bag Nov December 16 #1/#2/#3 = 12DVqi8gYYlr_-UHNhmZxig9hNyigdAVX, 1ABQmSxhYJxbcG_K1ZqVDDjSFydE7qvKa, 1YOl2UYH8PIVCYc54xTGj3QOCWkDP0tTZ; sizes 77171001/79672825/79233211 = local; gapmeter 0.21/0.23/0.20; ✅ to group (reply 1367) + Ralph.
