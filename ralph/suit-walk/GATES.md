@@ -31,3 +31,28 @@ Scope: plan, storyboard prompts and review page for the 8 s twin suit walk, show
 
 - [x] G6: the page was published and its body rendered dark in a light-mode browser (manual: artifact link + measured rgb)
   EVIDENCE: https://claude.ai/artifact/U3iHXTwnHsqtDDkKqKhLNs version 1797466173-bd48; Playwright colorScheme light: body rgb(15,17,21), text rgb(232,234,238), 2 of 2 images loaded (2026-12-17)
+
+## CUT stage (2026-12-17)
+
+- [x] G7: the cut is 1080x1920, 7.5-9 s, with audio
+  CHECK: python3 -c "import subprocess,json;d=json.loads(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height:format=duration','-of','json','cut/suit_walk_v1.mp4'],capture_output=True,text=True).stdout);v=[s for s in d['streams'] if s['codec_type']=='video'][0];a=[s for s in d['streams'] if s['codec_type']=='audio'];t=float(d['format']['duration']);print('cut_ok' if v['width']==1080 and v['height']==1920 and a and 7.5<=t<=9 else 'bad')"
+  EXPECT: cut_ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0a6645f35ba0828133c3b0d0b68d2222d49209e07f0b125120c8e40553519c19; exit=0; EXPECT=matched; output-sha256=7e85402983dab18ccd4ec8ec57bb61444ec082603f17a6722030e84cd845013f; output-bytes=7; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-walk; path=64a2c5b49b1c/16 entries
+
+- [x] G8: the face matches Ralph and the cut is bright (twin_check rows)
+  CHECK: cd ../.. && python3 tools/twin/twin_check.py cut ralph/suit-walk/cut/suit_walk_v1.mp4 --critique ralph/suit-walk/work/critique_v1.json 2>/dev/null | grep -E "^PASS  (face matches|bright)" | wc -l
+  EXPECT: 2
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a43dad8a756680f0d342dbc1d2f9b5ec396c3ad7965a7ec102e293dbd8d1bbb3; exit=0; EXPECT=matched; output-sha256=53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3; output-bytes=2; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-walk; path=64a2c5b49b1c/16 entries
+
+- [x] G9: earshot sound check ran and has no critical issue
+  CHECK: cd ../.. && .claude/skills/earshot/scripts/es critique ralph/suit-walk/cut/suit_walk_v1.mp4 --video ralph/suit-walk/cut/suit_walk_v1.mp4 --out ralph/suit-walk/work/critique_v1.json 2>&1 | grep VERDICT
+  EXPECT: 0 critical
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c6eed380d9806e7ddc6f82abb56f04d2bb0c22034ac3247d3f870c9e31de0b5f; exit=0; EXPECT=matched; output-sha256=3d20985abfe2cbf660391ba5fa02b16e6d651cd06b4734e2d66fe968de45c09c; output-bytes=104; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-walk; path=64a2c5b49b1c/16 entries
+
+- [x] G10: Flow credits used stay within the 40 cap (recorded in the book)
+  CHECK: grep -q "20 + 12 = 32 of 40" BOOK.md && echo credits_ok
+  EXPECT: credits_ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4d5a6c0c9d441854a84292ba870451296233b5da2f8e12ee0147a299d8d4cc05; exit=0; EXPECT=matched; output-sha256=903538826707cf25b50db1a02a47cf1d076800b865d4902ab2a71e9ae6927863; output-bytes=11; shell=/bin/sh; cwd=/home/user/Mymobileworld/ralph/suit-walk; path=64a2c5b49b1c/16 entries
+
+- [x] G11: the cut is on the dark review page, checked in light mode (manual)
+  EVIDENCE: https://claude.ai/artifact/U3iHXTwnHsqtDDkKqKhLNs version 1797471668-9c91; light-mode render body rgb(15,17,21); hook text and accent rows N/A (no text, no voice, Ralph's picks); 2x edges and frame 0 looked at (2026-12-17)
