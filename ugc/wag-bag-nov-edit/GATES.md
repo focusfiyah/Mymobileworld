@@ -110,3 +110,17 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: ALL_CUTS_OK, GAPS_ALL_OK (longest 0.25/0.25/0.23); qc/mirror/sheet_v1.jpg, sheet_v2m.jpg, sheet_v3m.jpg looked at: CLEANWASTE, THE ORIGINAL WAG BAG, FOR ALL WALKS OF LIFE read the right way. Review page v10.
 - [x] G36: After Ralph's OK: mirrored files are CURRENT in WagBag Final Edits (sizes match), the 2026-12-15 December 1-3 renamed v1 (2026-12-15) into Older versions, one ✅ per video to Ralph + group (reply 1259)
   EVIDENCE: 2026-12-16 Ralph 'Approved'. CURRENT December 1/2/3 mirrored = 10Bt9b_iOt63YO-qRTEDA9NOUWVH0yAkk, 1fzwudYRXD5MLK3r3yxr8Aqk8yf2V7RoA, 1-TJilGBwPeeg-OfCC-HzTwq9oGQef4Kh, sizes 59878659/62451853/60802623 = local; old ones renamed v1 (2026-12-15) and moved to Older versions (Composio PATCH; Drive connector refused the move); gapmeter longest 0.25/0.25/0.23; ✅ msgs to group (reply 1259) + Ralph.
+
+## Batch 5: December 16th clips (Grace msgs 1346/1367, 2026-12-17)
+- [x] G37: Grace's edit transcribed and sent to her as a copy block (msgs 1370/1371); scripts/grace_dec16_edit_transcript.txt
+  EVIDENCE: Telegram ok 1370, 1371.
+- [ ] G38: 3 cuts dec16_v1-v3 in her edit's line order, no take her edit used (audio-matched: R@2.4 B@16.3 T@34.3 D@52.2 S@71.8 N@87.7 P@125.8 Z@160.3 H@197.7 in dec16b; K@7.4 W@61.4 L@84.1 G@97.6 F@115 in dec16a) except lines with no spare take (flagged)
+  EVIDENCE:
+- [ ] G39: mirrored (originals read backwards); box text reads right on each frame sheet
+  EVIDENCE:
+- [ ] G40: every line present and whole (re-transcribed); check.py all/gaps/distinct OK
+  EVIDENCE:
+- [ ] G41: review page dark, Ralph sees it before Drive; Grace told it's pending (no ✅)
+  EVIDENCE:
+- [ ] G42: After Ralph's OK: CURRENT in Drive (sizes match), one ✅ per video to Ralph + group
+  EVIDENCE:
