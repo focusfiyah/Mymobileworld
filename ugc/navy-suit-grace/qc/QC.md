@@ -15,3 +15,14 @@
 | Text in the video | none (build_cut.py draws no text) |
 | AI finish | ai_finish.sh last on both versions (grain 6, sharpen 0.6, saturation 0.92) |
 | Different from the twin | order, chest-down framing, grade (brightness +0.03, contrast 1.04, 7000 K), music (Mixkit 872 "Gimme that Groove!"), voice, script |
+
+## V2 (2026-12-17, after Grace's colour note)
+| Check | Result |
+|---|---|
+| S4 gone | not in shots_v2.json; 7b second angle is S1 5.1-6.52 |
+| No face | 471 frames scanned, 18 flagged, all hands or fabric (work/v2_hits.png) |
+| Colours | every shot: black jacket, navy peak lapels, navy vest and trousers |
+| Words | all of the V2 script, "two" heard as "too" |
+| Splice at 8.57 s | 12 ms fades; largest jump near it 0.37 (inside "Now") vs 0.73 elsewhere in speech: no click |
+| Frozen/black | 0 |
+| Loudness | -14.5 LUFS, peak -1.4 dB |

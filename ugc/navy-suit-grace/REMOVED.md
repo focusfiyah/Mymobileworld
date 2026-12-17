@@ -5,3 +5,4 @@
 - On-screen text, captions, product cards: none.
 - Mixkit "Cat Walk" (371): not used (it is the twin's track).
 - "Don't let him show up in that old suit." and "The jacket, vest and pants all come together.": cut from the script (line audit).
+- S4 (street, jacket + jeans) and the line "Jacket and jeans on Friday.": removed in V2, Grace 2026-12-17 ("Why is the suit a different color here?": the jacket read grey and the lapels showed no navy).
