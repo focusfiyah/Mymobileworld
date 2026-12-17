@@ -22,3 +22,4 @@ Approved by Ralph 2026-12-17 (tapped): "Fully silent", "Grey marble lobby (Recom
 Ending: silent, music only; follow + comment ask in the caption only. No ElevenLabs.
 Clips OK by Ralph 2026-12-17 (tapped): "Make all 3 (Recommended)". Cap 40 Flow credits.
 B3 route change OK by Ralph 2026-12-17 (tapped): "Flow Omni, 12 credits (Recommended)". Running total 20 + 12 = 32 of 40.
+Final OK by Ralph 2026-12-17 (tapped): "Approve it (Recommended)", "Drive folder only (Recommended)". Not posted.
