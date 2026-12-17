@@ -21,3 +21,4 @@ Sent to Ralph: https://claude.ai/artifact/U3iHXTwnHsqtDDkKqKhLNs, 2026-12-17
 Approved by Ralph 2026-12-17 (tapped): "Fully silent", "Grey marble lobby (Recommended)", "Approve, cap 40 credits (Recommended)".
 Ending: silent, music only; follow + comment ask in the caption only. No ElevenLabs.
 Clips OK by Ralph 2026-12-17 (tapped): "Make all 3 (Recommended)". Cap 40 Flow credits.
+B3 route change OK by Ralph 2026-12-17 (tapped): "Flow Omni, 12 credits (Recommended)". Running total 20 + 12 = 32 of 40.
