@@ -50,5 +50,5 @@ Scope: a Grace TikTok version of the suit video, re-edited from the twin footage
   EXPECT: earshot_ok
   EVIDENCE: automatic-evidence=v1; definition-sha256=e169afbdb239e74fbdd970b9067da8716c84b105d4edb004729902265edf4ef9; exit=0; EXPECT=matched; output-sha256=13528e9183a569008bbaafe15eb02bf4a6dedebb6b348a9a19598a7bc6025790; output-bytes=11; shell=/bin/sh; cwd=/home/user/mymobileworld/ugc/navy-suit-grace; path=333525b3d983/16 entries
 
-- [ ] G11: files in Drive "Grace Tiktok assets/Men's Navy 3-Piece Suit (Grace)" with a CURRENT - file, shared anyone-with-link editor
-  MANUAL: folder link + permission check result
+- [x] G11: files in Drive "Grace Tiktok assets/Men's Navy 3-Piece Suit (Grace)" with a CURRENT - file, shared anyone-with-link editor
+  EVIDENCE: 2026-12-17 folder 1K89eB4B72roy7AY3yqV6fGA2ret5fO0T; "CURRENT - Navy suit V1 (no music).mp4" 1df15y_8tkOzYS2F_BSv3PQOfz1nwkjr8 77,883,687 bytes = local; "CURRENT - Navy suit V1 (music).mp4" 1TtqA-RvKCNEm7P-09XDg4VDQHrYvurol 77,902,279 bytes = local; get_file_permissions: anyoneWithLink writer
