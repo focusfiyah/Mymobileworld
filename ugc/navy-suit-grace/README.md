@@ -1,0 +1,4 @@
+# Navy 3-piece suit, Grace version (faceless re-edit of ralph/suit-twin)
+Status: 2026-12-17 01:05 UTC DONE. Ralph approved both versions ("approve both and add them to the file"). Drive "Grace Tiktok assets/Men's Navy 3-Piece Suit (Grace)" https://drive.google.com/drive/folders/1K89eB4B72roy7AY3yqV6fGA2ret5fO0T : CURRENT - Navy suit V1 (no music).mp4 + CURRENT - Navy suit V1 (music).mp4 (78 MB each, 30 Mbps re-encode of the 144 MB finish so Kie's host takes it). No-music version + caption sent to Grace on Telegram (group), done message to Ralph. $0 cash, ElevenLabs +156 chars. Gates 11 of 11.
+- Footage: ralph/suit-twin/clips (restore: python3 tools/media/media.py get ralph/suit-twin <links.json>). Crops: tools/crops.sh (tops from tools/chin.py, MediaPipe chin line + tiled search for small faces). Storyboard: tools/storyboard.py.
+- Script: scripts.md (H077). Research: research/. Plan: BOOK.md. Gates: GATES.md. Removed: REMOVED.md.
