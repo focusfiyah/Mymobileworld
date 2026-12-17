@@ -1,6 +1,6 @@
 # Cleanwaste Wag Bag November edits (Grace's own footage, 2026-11-19)
 
-Status: 2026-12-17 batch 5 PREP: Grace uploaded 2 originals to "December 16th" (orig/dec16a.mov 140.8 s, dec16b.mov 212.8 s; transcripts tr/dec16a_med, tr/dec16b_med: repeated takes of kit contents + rip/bucket/business/seal/NASA lines). Her msg 1346: wait for her instructions and script before editing. Waiting on Grace. $0.
+Status: 2026-12-17 batch 5: Grace's December 16th clips (msgs 1346/1367/1369): her edit transcribed + sent; 3 mirrored edits dec16_v1-v3 (her order, takes she did not use) done, checks pass, on review page v11, waiting on Ralph's OK; then Drive CURRENT + ✅ each. $0.
 - Request: Grace, Telegram group -5234107715 msg 598: 3 edits now (total 10 later): 2 grey shirt (one WITH WagBag2, one only 1,3,4), 1 black shirt.
 - Source: Drive "November Wag Bag Assets" 1XFgvGUCgiOur-NgC80uUl82dap__y2pY (in her Wag Bag folder 1ZgU9Z8oQkT_Wca_EkXtfd6AbDFHZZgG8). Download: drive.usercontent.google.com/download?id=<id>&export=download&confirm=t into orig/wb1..wb4.mov. wb1 1CcgFRQmh4GYoG9TECTH22bdg7gPqqfF6 (hook+pain, 228 s), wb2 13US1PGtTIscgEC0QSceymt2UPu6lLJfB (demo, grey only, 14.6 s), wb3 1G50X1qK93rWtdLlQvv8JS8mmICqtuthn (powder/gel + 12 or 50 box, 126 s), wb4 1CX2A5b6T6Y69H1SX8MX8f6kckss2OJCX (sold out / Pentagon / orange cart, 81 s). All HEVC 1080x1920 30 fps, she talks on camera.
 - Each file = many takes joined as separate clips. Shirt: grey first, black after (wb1 grey < 126.8 s, wb3 grey < 65.3, wb4 grey < 32.25).

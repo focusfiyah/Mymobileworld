@@ -114,13 +114,13 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
 ## Batch 5: December 16th clips (Grace msgs 1346/1367, 2026-12-17)
 - [x] G37: Grace's edit transcribed and sent to her as a copy block (msgs 1370/1371); scripts/grace_dec16_edit_transcript.txt
   EVIDENCE: Telegram ok 1370, 1371.
-- [ ] G38: 3 cuts dec16_v1-v3 in her edit's line order, no take her edit used (audio-matched: R@2.4 B@16.3 T@34.3 D@52.2 S@71.8 N@87.7 P@125.8 Z@160.3 H@197.7 in dec16b; K@7.4 W@61.4 L@84.1 G@97.6 F@115 in dec16a) except lines with no spare take (flagged)
-  EVIDENCE:
-- [ ] G39: mirrored (originals read backwards); box text reads right on each frame sheet
-  EVIDENCE:
-- [ ] G40: every line present and whole (re-transcribed); check.py all/gaps/distinct OK
-  EVIDENCE:
-- [ ] G41: review page dark, Ralph sees it before Drive; Grace told it's pending (no ✅)
-  EVIDENCE:
+- [x] G38: 3 cuts dec16_v1-v3 in her edit's line order, no take her edit used (audio-matched: R@2.4 B@16.3 T@34.3 D@52.2 S@71.8 N@87.7 P@125.8 Z@160.3 H@197.7 in dec16b; K@7.4 W@61.4 L@84.1 G@97.6 F@115 in dec16a) except lines with no spare take (flagged)
+  EVIDENCE: dec16_v1-v3 built in her order from unused takes; exceptions (only 1-2 takes): kits full take (v3), selling L1 + grab G2 in all 3, bucket B2 in v1+v3, history H4 in v2+v3 (H3 has broken source frames 206.7-207.2); flagged on review v11.
+- [x] G39: mirrored (originals read backwards); box text reads right on each frame sheet
+  EVIDENCE: grade starts hflip; qc/dec16/sheet_dec16_v1..v3.jpg looked at: The Original WAG BAG, CLEANWASTE, 12-PACK read right.
+- [x] G40: every line present and whole (re-transcribed); check.py all/gaps/distinct OK
+  EVIDENCE: qc/tr_dec16_v1..v3 all lines whole (2nd model on doubtful spots: 'and', zip bag fixed in v3); ALL_CUTS_OK, GAPS_ALL_OK (0.21/0.23/0.20); gray-frame scan none; distinct: dec16 no clash (only old dec_v*m copies clash, by design).
+- [x] G41: review page dark, Ralph sees it before Drive; Grace told it's pending (no ✅)
+  EVIDENCE: review page v11 (dark page, Dec 16 on top); Grace told pending msg (reply 1369), no ✅.
 - [ ] G42: After Ralph's OK: CURRENT in Drive (sizes match), one ✅ per video to Ralph + group
   EVIDENCE:
