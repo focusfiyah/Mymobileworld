@@ -6,3 +6,4 @@ Ralph 2026-12-17: "send the video to House of Remo" (tapped "Suit twin V1", "Hof
 - Drive: "Suit twin fashion video (2026-12-16)" / "HofR - Suit twin V1 (hook text).mp4" (1b7KgEI1YZX5hI0VBpKgpJH3GN4vwu1_l, 85,958,692 bytes = local).
 - Build: python3 ralph/suit-twin/hofr/build.py (from repo root).
 - After he posts: add it to houseoframeau/videos.json.
+- Review page: https://claude.ai/artifact/FDwcqz5npxaYpB2dC3p6z9 (dark, checked in light mode).
