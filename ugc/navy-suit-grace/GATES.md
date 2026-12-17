@@ -27,24 +27,28 @@ Scope: a Grace TikTok version of the suit video, re-edited from the twin footage
 - [x] G5: the plan page is published, dark in light mode, with the crop storyboard, script and gate result
   EVIDENCE: 2026-12-17 https://claude.ai/artifact/PSxXhCB4qdekHcgRFWjCa1 v1; Playwright light mode 420px: body rgb(18,20,22), scrollWidth 420; 8 storyboard stills + silent preview, script, gate table
 
-- [ ] G6: Ralph's OK is recorded on the book before the voice call
+- [x] G6: Ralph's OK is recorded on the book before the voice call
   CHECK: cd ../.. && python3 grace/gate.py ugc/navy-suit-grace 2>&1 | grep -q "BOOK: approved" && echo book_ok
   EXPECT: book_ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=48ce7453b845d7d7e0c85cf9a948583f41230b8c42a35db8fa1a8759b2b57a51; exit=0; EXPECT=matched; output-sha256=a47e7f8530c11e82733648849ccb7fa293db9857b54456fa7d51ec0210db8e9e; output-bytes=8; shell=/bin/sh; cwd=/home/user/mymobileworld/ugc/navy-suit-grace; path=333525b3d983/16 entries
 
-- [ ] G7: the final cut exists, 1080x1920, 15-25 s, with audio
+- [x] G7: the final cut exists, 1080x1920, 15-25 s, with audio
   CHECK: python3 -c "import subprocess,json;p=json.loads(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height:format=duration','-of','json','cut/CURRENT.mp4'],capture_output=True,text=True).stdout);v=[s for s in p['streams'] if s['codec_type']=='video'][0];a=[s for s in p['streams'] if s['codec_type']=='audio'];d=float(p['format']['duration']);print('cut_ok' if v['width']==1080 and v['height']==1920 and a and 15<=d<=25 else (v,d))"
   EXPECT: cut_ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cce7fc0afc6dd9f4d6e5e7720257ed20db34553426ee8f412a2d1ff497dc6fec; exit=0; EXPECT=matched; output-sha256=7e85402983dab18ccd4ec8ec57bb61444ec082603f17a6722030e84cd845013f; output-bytes=7; shell=/bin/sh; cwd=/home/user/mymobileworld/ugc/navy-suit-grace; path=333525b3d983/16 entries
 
-- [ ] G8: no face anywhere in the final cut (detector scan + every flagged frame looked at)
-  MANUAL: work/final_hits.png reviewed, count of real faces = 0
+- [x] G8: no face anywhere in the final cut (detector scan + every flagged frame looked at)
+  EVIDENCE: 2026-12-17 tools/chin.py on all 512 frames of cut/CURRENT.mp4 (stereo rebuild): 23 flagged, each looked at in work/final_hits.png: hands or jacket fabric; real faces = 0
 
-- [ ] G9: the cut gate passes (compare vs the top winner recorded)
+- [x] G9: the cut gate passes (compare vs the top winner recorded)
   CHECK: cd ../.. && python3 grace/gate.py ugc/navy-suit-grace --stage cut 2>&1 | head -1
   EXPECT: GATE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f3edd8fa40732824b0408e11719640e6153c419077d7c34dbe43b6930c5a141e; exit=0; EXPECT=matched; output-sha256=b4f6bb2295b31bed47ca6d21ff0ffa944ba3155c4d38827b2a8a3393e3c25609; output-bytes=8; shell=/bin/sh; cwd=/home/user/mymobileworld/ugc/navy-suit-grace; path=333525b3d983/16 entries
 
-- [ ] G10: earshot sound check run on the final cut
+- [x] G10: earshot sound check run on the final cut
   CHECK: test -s qc/earshot.txt && echo earshot_ok
   EXPECT: earshot_ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e169afbdb239e74fbdd970b9067da8716c84b105d4edb004729902265edf4ef9; exit=0; EXPECT=matched; output-sha256=13528e9183a569008bbaafe15eb02bf4a6dedebb6b348a9a19598a7bc6025790; output-bytes=11; shell=/bin/sh; cwd=/home/user/mymobileworld/ugc/navy-suit-grace; path=333525b3d983/16 entries
 
 - [ ] G11: files in Drive "Grace Tiktok assets/Men's Navy 3-Piece Suit (Grace)" with a CURRENT - file, shared anyone-with-link editor
   MANUAL: folder link + permission check result

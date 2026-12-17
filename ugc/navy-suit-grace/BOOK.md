@@ -26,27 +26,27 @@ VO music test: free second render with no music under the voice next to the musi
 | Banned-phrase check | gate.py | OK |
 | Audience, research, creator pathway, line audit | audience.md, RESEARCH.md, creator_pathway.md (#31 The Old Way Callout), line_audit.md | OK |
 
-## 3. Script (final, Humanized), 346 characters
-Maybe the problem is not your husband.
-It's that same old suit he wears to every party.
+## 3. Script (final, Humanized), 376 characters, hook swapped to H132 on Ralph's tap 2026-12-17
+You will want this ready before New Year's Eve.
+My husband wears the same old suit to every party.
 So I got him this three-piece set.
 Vest and tie for dinner. Jacket and jeans on Friday.
 Now he's the best-dressed man in every room, and I'm a little jealous.
-New Year's Eve is two weeks away.
+Don't let him ring in the new year in that old suit.
 It comes in ten colors, so get him two.
 It's in the orange cart.
-Source of each line: research/line_sources.md (hook H077 word for word, blank filled; pain from voc.md; brag per PLAYBOOK §1; urgency = 2026-12-31; ten colors from the listing).
+Source of each line: research/line_sources.md (hook H132 word for word, blank filled with New Year's Eve; pain from voc.md; brag per PLAYBOOK §1; urgency callback = 2026-12-31; ten colors from the listing).
 
 ## 4. Shot list (all faceless crops below the chin, checked: no face, mouth or beard in any frame)
 | # | Window (s) | VO words | On screen | Face? | VO or lip sync | Prompt notes |
 |---|---|---|---|---|---|---|
-| 1 | 0-2 | Maybe the problem is not your husband. | S2a: hands buttoning the one button, chest-down, hallway | no | VO | no prompt (existing clip), crop 1.85x |
-| 2 | 2-4.5 | It's that same old suit he wears to every party. | S5a: close-up, hand on the button, lapels | no | VO | crop 1.07x, starts at 1.5 s (beard before) |
+| 1 | 0-2 | You will want this ready before New Year's Eve. | S2a: hands buttoning the one button, chest-down, hallway | no | VO | no prompt (existing clip), crop 1.85x |
+| 2 | 2-4.5 | My husband wears the same old suit to every party. | S5a: close-up, hand on the button, lapels | no | VO | crop 1.07x, starts at 1.5 s (beard before) |
 | 3 | 4.5-6.5 | So I got him this three-piece set. | S1a: hallway walk-in, jacket, vest, pants, shoes | no | VO | crop 1.71x |
 | 4 | 6.5-8 | Vest and tie for dinner. | S3: vest + tie at the rooftop table | no | VO | crop 1.81x, 0-3.9 s only (he leans in after) |
 | 5 | 8-9.5 | Jacket and jeans on Friday. | S4: jacket open over white tee, jeans, white sneakers walking | no | VO | crop of 720p, 2.6x (softest shot) |
 | 6 | 9.5-13 | Now he's the best-dressed man in every room, and I'm a little jealous. | S1b: walking closer down the hallway | no | VO | second half of S1 |
-| 7 | 13-15 | New Year's Eve is two weeks away. | S2b: standing, buttoned, hands down | no | VO | second half of S2 |
+| 7 | 13-15 | Don't let him ring in the new year in that old suit. | S2b: standing, buttoned, hands down | no | VO | second half of S2 |
 | 8 | 15-20 | It comes in ten colors, so get him two. It's in the orange cart. | S5b: close-up, hand flat on the jacket | no | VO | second half of S5 |
 Outfit: navy suit set as in the twin video (black single-breasted jacket, navy peak lapels, navy U vest, navy trousers, white shirt, black tie)  Setting: hotel hallway, rooftop dinner, street (existing footage)  Person details: no face anywhere; hands only  Real product confirmed: footage approved by Ralph on the twin job (QC_CLIPS.md)
 Different from the twin: shot order (twin S1-S2-S3-S4-S5-S6), framing (chest-down crops, no face), grade (brighter, a touch cooler neutral), music (a new Mixkit track, not "Cat Walk" 371), voice (Grace, not Ralph), script.
@@ -58,9 +58,9 @@ Free fixes planned: bicubic scaling (lanczos rang on the source's sharp edges); 
 ## 6. Cost (one total)
 | Item | Qty x unit | $ |
 |---|---|---|
-| ElevenLabs Grace VO (plan characters, starter plan) | ~350-400 chars x 1 take | 0.00 |
+| ElevenLabs Grace VO (plan characters, starter plan) | 376 chars x 1 take | 0.00 |
 | Crops, cut, grade, music (Mixkit free), QC | free tools | 0.00 |
-Total Kie: $0  ElevenLabs: ~350-400 chars (a redo would be another ~350, asked first)  Contingency redos (each asked separately): $0
+Total Kie: $0  ElevenLabs: 376 chars (a redo would be another 376, asked first)  Contingency redos (each asked separately): $0
 Month so far (`python3 grace/spend.py`): $4.84 of $100
 
 TOTAL: $0
@@ -68,9 +68,9 @@ TOTAL: $0
 **Approve?**
 
 ## 7. Questions (all of them, now)
-1. Script OK as written, with hook H077 "Maybe the problem is not your husband" (or swap to H132 "You will want this ready before New Year's Eve")?
-2. Go ahead with the one Grace voice call (~350-400 ElevenLabs characters, $0 cash)?
-3. The product is out of Grace's three core lanes (gift for him): OK to make it for her account?
+1. Hook: ANSWERED 2026-12-17, Ralph tapped "Swap to H132".
+2. Voice: ANSWERED, Ralph tapped "Yes, run the voice (Recommended)".
+3. Lane: ANSWERED, Ralph tapped "Yes, make it for Grace (Recommended)".
 
 ## 8. Prompts (final, written with prompt-master; every reference named)
 | Item | Model | Prompt file / text |

@@ -87,7 +87,18 @@
   "note": "research/line_audit.md: Grace script method (PLAYBOOK \u00a74, 2026-11-09), per script: Buyer, Pain, Connection, Outsider test, Common enemy, Contradiction check, Pain points <= 3, Selling points <= 3, every line GREEN/YELLOW (RED lines cut), repetition pass"
  },
  "compare": {
-  "proof": [],
+  "proof": [
+   "qc/compare/compare.md",
+   "qc/QC.md"
+  ],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
+ },
+ "book_ok": {
+  "by": "Ralph",
+  "date": "2026-12-17",
+  "quote": "Swap to H132; Yes, run the voice (Recommended); Yes, make it for Grace (Recommended)",
+  "total": 0.0,
+  "sha256": "902c07ee25190b646b39f93ab6378f2f2cd1742571733a73fdb1f2ae664a4ba3",
+  "spent_at_approval": 0.0
  }
 }

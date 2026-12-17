@@ -2,10 +2,10 @@
 - §1 Grace's point of view: she talks about the suit she got for her husband (Ralph 2026-12-16), never "I wore it". No "reviewer", no "the label says".
 - §1 No price, no deal numbers; "on sale" not said. No sizes (Ralph: "Don't worry about the sizes").
 - §1 Honest line sells: "Now he's the best-dressed man in every room, and I'm a little jealous." (brag-style confession, no downside).
-- §1 No false scarcity: urgency is New Year's Eve, a real date 14 days away (2026-12-31).
+- §1 No false scarcity: urgency is New Year's Eve, a real date 14 days away (2026-12-31), in the hook and the callback line.
 - §1 CTA sells more units: "It comes in ten colors, so get him two." (10 colors is on the listing). Close "It's in the orange cart."
 - §1 Grace's notes 2026-11-14: features as uses (vest and tie for dinner, jacket and jeans on Friday), no forced humor transition, no "Girls".
-- §3 Hook from the library, word for word, blank filled: H077 "Maybe the problem is not __" -> "your husband". Brief rule: word for word, only blanks.
+- §3 Hook from the library, word for word, blank filled: H132 "You will want this ready before __" -> "New Year's Eve" (Ralph tapped "Swap to H132" 2026-12-17). Brief rule: word for word, only blanks.
 - §4 Grace script method: buyer, Big Fish, hook, connection, value (max 3), close; line audit in research/line_audit.md.
 - §4 Structure: hook, pain, solution, honest line, urgency, close.
 - §5 Pacing: about 20 s, cut on every line, whole cut 1.1x like the twin build.
