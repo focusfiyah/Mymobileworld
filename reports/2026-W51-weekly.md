@@ -21,7 +21,7 @@ No skill changes this week (audit zips from Dec 7 still waiting for upload).
 
 ## Health
 - branch_sync: SYNC clean except three old branches: ccr-acd456f4-a0kvi6, claude/cool-lovelace-vo4cdx, lgxnds-creatine-edit. No SKILL DRIFT.
-- account_drift: many skills are not on claude.ai (28 blender-* plus animated-story-short, agent-reach and others) and 7 changed ones from the audit still need upload. Say if you want the blender-* set uploaded or declined.
+- account_drift: printed 87 UPLOAD lines (39 last week). That looks like this session's claude.ai skill list being short, not 87 real gaps, so treat it as not verified. The audit zips from Dec 7 (and markitdown) are the real ones to upload.
 - media check MEDIA_OK. grace tests all pass except test_twin_lock (container Pillow problem; passed earlier with a working image library).
 - Spend: December Kie $3.20 + other $1.64 = $4.84 of $100.
 - Scheduled tasks: finished ones from last week appear deleted; nothing finished is left enabled. Open: "Diaspo Medicare link comment" ends Jan 2 (self-disables), January restart reminder Jan 4. Three older prompts still say "push + email".
