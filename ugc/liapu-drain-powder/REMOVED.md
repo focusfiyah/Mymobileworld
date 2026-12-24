@@ -5,3 +5,6 @@
 - AI clips or stills mixed into Grace's real footage: none (Ralph 2026-10-28).
 - AI finish (grain/sharpen): not applied to real footage.
 (Add everything Ralph or Grace removes in later rounds.)
+- 2026-12-24 (Ralph): Grace's voice and "Grace's hands": out. This is House of Rameau, Ralph's voice, Ralph's hands.
+- 2026-12-24: the rule "no AI in the footage" is lifted for this job: Ralph wants live footage mixed with AI.
+- 2026-12-24: V1's opening shot (95.6-100 s) called a "gunk ring": wrong, it is the powder. Never use it as the dirty "before".

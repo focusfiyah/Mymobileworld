@@ -1,4 +1,5 @@
 # Coach research, Liapu drain powder (2026-12-24)
+> Correction 2026-12-24: the white-crusted drain at 95-101 s is the powder, not gunk. V2 opens on the slow-shower pain instead. Now for House of Rameau, Ralph voice, live + AI.
 Tools: `tiktok.py shop "drain cleaner powder"` WORKED (shop.log, 25 products). `tiktok.py tag draincleaner` and `viral` returned BLOCKED_OR_EMPTY (tag_drain.log, viral.log), so the same page was opened in camofox (30 video links read, tag_ranked.txt) and 11 videos pulled with `tiktok.py video` (coach/video, coach/video2, video.log, video2.log).
 
 ## Shop (shop.log)

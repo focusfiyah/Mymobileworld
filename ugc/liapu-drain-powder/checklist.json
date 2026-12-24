@@ -46,7 +46,7 @@
  },
  "readability": {
   "proof": [
-   "research/readability_v1.txt"
+   "research/readability_v2.txt"
   ],
   "note": "tiktok.py readability output for each script (grade must be <= 6)"
  },
@@ -89,5 +89,6 @@
  "compare": {
   "proof": [],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
- }
+ },
+ "text_overlay_ok": "House of Rameau versions keep the on-screen hook text, no captions (Ralph 2026-10-29: 'for HofR we are going to keep on screen text')"
 }

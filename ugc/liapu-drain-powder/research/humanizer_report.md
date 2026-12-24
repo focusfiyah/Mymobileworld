@@ -1,4 +1,2 @@
-# Humanizer pass on the V1 script and caption (2026-12-24)
-Tells scanned: em dashes (0), "game changer / obsessed / must-have" (0), rule-of-three padding (one real list: hair, grease, soap scum, from the bottle), "not just X but Y" (0), vague hype (0), "label says" (0), stacked adjectives (0), semicolons (0).
-Changed: "That's hair, grease and soap scum building up where you can't see it." (was a longer explainer with "that's what makes drains smell and slow down", cut: not shown on screen and a causal claim). "Do your drains before New Year's company shows up." (was "Hang on, do your drains before..." - filler removed). Kept two contractions and one small confession so it sounds like Grace talking to a friend.
-Caption (for Ralph's yes, no price): "Do the drains before the New Year's guests do. #ad" (brand partner tag per house rule; hashtags later).
+# Humanizer pass, V2 (2026-12-24)
+No em dashes, hype words, "not just X but Y", or stacked adjectives. The one list (hair, grease, soap scum) is the bottle's own. Kept contractions and one dry aside so it sounds like Ralph talking. Changed: "is designed to" -> "is made to"; "before your guests arrive" -> "before they need your shower".

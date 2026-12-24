@@ -18,3 +18,7 @@ Sources: [L] TikTok Shop listing read by WebFetch of Ralph's link 2026-12-24; [B
 | Competitors on the shop: Yugou foaming opener 13.6K sold, YUJIAS powder 10.9K, Serein 34 | [S] | context only |
 | Name mismatch: listing "Drain Unclogger Powder Cleaner", bottle "Pipeline Dredging Agent" | [L] vs [B] | VO says "this powder" |
 | Seller / store: Liapu.EP (ALLSTAR MALL INC) | [L] | not used |
+
+## Correction 2026-12-24 (after Ralph's note)
+- The file is a joined edit (hard cuts at 23.3, 46.8, 68.3, 83.2, 94.6, 141.2 s region). At 94.6 s it jumps from the bottle to the powder already on the drain, so the pouring action itself is not in this file; the powder before water (94.6-101.9 s) is.
+- Water before the powder: tap off at about 31.5 s, tub floor clear by about 38 s. No standing water, so the footage does not show a clog. After the powder: tap off about 139 s, drain ring clear of powder at 139.2-141 s.

@@ -1,4 +1,5 @@
 # Research, Liapu drain unclogger powder for Grace (2026-12-24)
+> Correction 2026-12-24: the white-crusted drain at 95-101 s is the powder, not gunk. V2 opens on the slow-shower pain instead. Now for House of Rameau, Ralph voice, live + AI.
 Built from: product_truth.json, product_facts.md, coach_research.md, viral/viral-2026-12-24.json, tag_ranked.txt, audience.md, audience/voc.md.
 
 ## Product differentiation

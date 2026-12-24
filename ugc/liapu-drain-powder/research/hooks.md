@@ -1,7 +1,5 @@
-# Hook options, V1 (spoken line AND on-screen text option; text burns in only on Ralph's yes)
-Modeled on: @getyourstephon_ 5.3M gross-reveal (drain at frame 0), @jej9temcp0 1.5M culprit-by-place VO.
-
-1. H062 "You know that moment when __?" -> "You know that moment when you look at your tub drain and wish you hadn't?" (USED). On-screen text option: "do not look at your tub drain".
-2. H011 "I am done pretending this does not bother me" -> "I'm done pretending this drain doesn't bother me." On-screen text option: "pretending it's fine?". (An "I" opener: only if Grace says it is true.)
-3. H008 "If you also hate when __, look at this" -> "If you also hate what's hiding around your tub drain, look at this." On-screen text option: "what's around your drain".
-Curiosity loop: line 2 opens "what is it" (hair, grease, soap scum), line 5 opens "watch it fizz".
+# Hook options, V2 (spoken line AND on-screen hook text; HofR keeps the hook text on screen)
+Modeled on @tl00166 (drains "taking forever to clear", same product type) and @getyourstephon_ 5.3M (gross drain).
+1. H062 "You know that moment when __?" -> "You know that moment when you're in the shower and the water's up to your ankles?" (USED). On-screen text: "why is the water up to my ankles"
+2. H007 "I have been putting up with this for way too long". On-screen text: "I ignored this drain" (only if true for Ralph)
+3. H008 "If you also hate when __, look at this" -> "If you also hate when the tub won't drain, look at this". On-screen text: "your tub does this too"
