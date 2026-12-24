@@ -87,7 +87,10 @@
   "note": "research/line_audit.md: Grace script method (PLAYBOOK \u00a74, 2026-11-09), per script: Buyer, Pain, Connection, Outsider test, Common enemy, Contradiction check, Pain points <= 3, Selling points <= 3, every line GREEN/YELLOW (RED lines cut), repetition pass"
  },
  "compare": {
-  "proof": [],
+  "proof": [
+   "qc/compare/compare/compare.md",
+   "qc/QC.md"
+  ],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
  },
  "text_overlay_ok": "House of Rameau versions keep the on-screen hook text, no captions (Ralph 2026-10-29: 'for HofR we are going to keep on screen text')",

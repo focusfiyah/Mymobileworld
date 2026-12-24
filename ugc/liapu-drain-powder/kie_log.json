@@ -55,5 +55,74 @@
   "quoted_usd": 0.04,
   "attempts": 1,
   "error": null
+ },
+ {
+  "t": "2026-12-24 04:38:25",
+  "taskId": "gen_77cbc346dd1c42af8d40",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, in the same drawn 3D diagram style, then: the backed-up blue water wobbles above the clump and only a slow trickle gets past it. The clump stays stuck in the bend. Slow gentle camera push-in toward the bend. One continuous shot, no cuts. No hand, no people, no bottle or product at any time. No text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086892849-830v81sb3cq.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pipe_clogged",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:40:29",
+  "taskId": "gen_bf85b3eb696c49fd850e",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, in the same drawn 3D diagram style, then: white granules drop in from the top of the pipe with fresh blue water, small bubbles form around the clump, and the clump loosens into small pieces that wash around the bend and away with the water. The pipe itself never changes shape. The camera is locked off. One continuous shot, no cuts. No hand, no people, no bottle or product at any time. No text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086892849-830v81sb3cq.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pipe_working",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:41:52",
+  "taskId": "gen_75df1c48190f42deab6d",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, then: white dry granules keep falling in a thin steady stream from the open bottle neck into the drain, and the small pile grows slightly. The hand in the yellow rubber glove keeps the same one grip on the bottle and holds it steady; the bottle does not turn, so no label ever comes into frame. The camera pushes in slightly. One continuous shot, no cuts. Only one hand is in frame the whole time. No water, no text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086894453-aj3hxr4r2mi.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pour",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
  }
 ]
