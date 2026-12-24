@@ -26,3 +26,12 @@
 | Reused footage | none |
 | Audio | byte-identical to V1's music mix |
 | Hook, loudness, black, frozen | HOOK_OK, -14.4 LUFS, none, none |
+
+## FINAL (2026-12-24, cut/CURRENT.mp4: V2, no music, --final render)
+| Check | Result |
+|---|---|
+| File | 1080x1920, 32.6 s, 57,334,653 bytes, Drive size equal |
+| Hook, loudness, black, frozen | HOOK_OK, -14.4 LUFS, peak -2.8 dB, none, none |
+| Words | faster-whisper: all ten lines match the script ("Grab a couple" included) |
+| Frames | whole video looked at, 2 a second: no feet, tag on both pipe shots |
+| earshot | 17 of 23. Critical "no music" = Ralph's choice (adds it in TikTok). Major "too many hits" = speech and water, skipped |
