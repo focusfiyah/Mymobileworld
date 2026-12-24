@@ -31,5 +31,15 @@
   "status": "submitted",
   "session": "b8f5ba70-c202-5a4f-b7cb-6625ac7e166d",
   "taskId": "gen_e2ec2bdc62714d67b32c"
+ },
+ {
+  "t": "2026-12-24 04:34:59",
+  "id": "d565dd4867f1",
+  "key": "1111c60c581a0fa3",
+  "model": "revana/seedance-2.0-mini",
+  "label": "clip_pipe_clogged",
+  "usd": 0.21,
+  "status": "started",
+  "session": "b8f5ba70-c202-5a4f-b7cb-6625ac7e166d"
  }
 ]
