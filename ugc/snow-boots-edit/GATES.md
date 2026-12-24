@@ -14,9 +14,9 @@ Scope: Grace's own footage edited at full quality from her Drive originals (all 
   EVIDENCE: 2026-12-24 CUT_OK v1 16.30s; cuts.py CUTS_OK yavg=131
 - [x] G4: Every shot viewed on a frame sheet + frames around each cut; REMOVED.md checked; earshot skipped/ run with reason
   EVIDENCE: 2026-12-24 qc/v1_3fps.jpg + qc/v1_cuts.jpg viewed; fixed shot 1 tail (turn-away, end 8.4->7.9); hands whole, colours normal after HLG tone-map; earshot skipped: silent cut
-- [ ] G5: Cut on a review page, Ralph told (push); Grace answered without done/checkmark
-  EVIDENCE: 2026-12-24 https://claude.ai/artifact/S9wH8sy17d4UWSUhnU8KD2 ; push sent; Grace reply pending
-- [ ] G6: After Ralph's OK on that exact cut: "CURRENT - ..." in the product folder 1lUc3-IIosNBUx7XUnK1f2sYNF8IGIpjJ, Drive size = local
-  EVIDENCE: pending
-- [ ] G7: "✅ ... is done and in Drive" sent to Ralph on Telegram
-  EVIDENCE: pending
+- [x] G5: Cut on a review page, Ralph told (push); Grace answered without done/checkmark
+  EVIDENCE: 2026-12-24 https://claude.ai/artifact/S9wH8sy17d4UWSUhnU8KD2 ; push sent; Telegram note to Grace group msg 1487
+- [x] G6: After Ralph's OK on that exact cut: "CURRENT - ..." in the product folder 1lUc3-IIosNBUx7XUnK1f2sYNF8IGIpjJ, Drive size = local
+  EVIDENCE: 2026-12-24 Ralph replied 'Approved'; Drive 100nXUjFvGwt0GeqdhhVGsl-frUQgozSU size 20815436 = local out/boots_v1.mp4; folder holds only Originals + this file
+- [x] G7: "✅ ... is done and in Drive" sent to Ralph on Telegram
+  EVIDENCE: 2026-12-24 sent to Ralph private chat and Grace group (see run output)
