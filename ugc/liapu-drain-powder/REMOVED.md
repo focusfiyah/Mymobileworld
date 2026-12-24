@@ -9,3 +9,4 @@
 - 2026-12-24: the rule "no AI in the footage" is lifted for this job: Ralph wants live footage mixed with AI.
 - 2026-12-24: V1's opening shot (95.6-100 s) called a "gunk ring": wrong, it is the powder. Never use it as the dirty "before".
 - 2026-12-24 (Ralph: "Definitely don't need to show any feet. That's not necessary."): NO feet or legs anywhere. The AI shower still (stills/shower.png) and its clip are dropped. Shot 1 is his real footage of water filling the tub.
+- 2026-12-24 (Ralph on V1: "The cuts where the camera is shaking and moving, we don't need to do that. It needs to be like faster cuts"): no real shot where the camera swings, pans or shakes; real shots cut fast. KEEP as is: voice, audio, both pipe illustrations.

@@ -1,15 +1,15 @@
 # A/B compare
 
 **A**: https://www.tiktok.com/@getyourstephon_/video/7616930820829367565 (5,300,000 views, saves 0.12%)
-**B**: cut/v1_nomusic.mp4
+**B**: cut/v2_music.mp4
 
 | | A | B |
 |---|---|---|
 | duration_s | 54.8 | 32.6 |
 | words | 55 | 0 |
 | words_per_sec | 1.0 | None |
-| cuts | 3 | 5 |
-| cuts_per_10s | 0.5 | 1.5 |
+| cuts | 3 | 15 |
+| cuts_per_10s | 0.5 | 4.6 |
 | first_word_at_s | 2.7 | None |
 | spoken_first_3s | Oh, that's disgusting. |  |
 

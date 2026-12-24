@@ -16,3 +16,13 @@
 | AI finish | on the AI clips only; real footage gets a light neutral lift |
 | REMOVED.md | checked: no feet, no Grace voice, powder never shown as dirt, no captions, no price |
 | Cost | $0.72 of the $0.99 lock |
+
+## V2 (2026-12-24, after Ralph's note: no shaky or moving camera, faster cuts)
+| Check | Result |
+|---|---|
+| Shots | 26 real (V1: 10) + the same 3 AI clips; real shots about 0.8-1.5 s |
+| Camera movement, real shots (work/shake.py) | median 165 -> 11 px/s; share over 150 px/s 53% -> 4% (what is left is water and the hand) |
+| Method | calmest window per slot + per-frame lock (stab.py), crop 1.0-1.4x (one shot 1.03 unlocked); slow push of 3-6% on the dry-tub and label shots |
+| Reused footage | none |
+| Audio | byte-identical to V1's music mix |
+| Hook, loudness, black, frozen | HOOK_OK, -14.4 LUFS, none, none |
