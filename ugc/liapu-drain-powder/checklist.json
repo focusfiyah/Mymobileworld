@@ -90,5 +90,13 @@
   "proof": [],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
  },
- "text_overlay_ok": "House of Rameau versions keep the on-screen hook text, no captions (Ralph 2026-10-29: 'for HofR we are going to keep on screen text')"
+ "text_overlay_ok": "House of Rameau versions keep the on-screen hook text, no captions (Ralph 2026-10-29: 'for HofR we are going to keep on screen text')",
+ "book_ok": {
+  "by": "Ralph",
+  "date": "2026-12-24",
+  "quote": "Yes, approve the plan, go ahead",
+  "total": 0.99,
+  "sha256": "ab5484fe0b2cb6f6b5f140b8bc04ace236ced7d22cadbd77225c791ef2597cca",
+  "spent_at_approval": 0.0
+ }
 }
