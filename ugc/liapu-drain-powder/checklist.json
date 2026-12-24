@@ -93,7 +93,12 @@
   ],
   "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
  },
- "text_overlay_ok": "House of Rameau versions keep the on-screen hook text, no captions (Ralph 2026-10-29: 'for HofR we are going to keep on screen text')",
+ "text_overlay_ok": {
+  "by": "Ralph",
+  "date": "2026-10-29",
+  "quote": "for HofR we are going to keep on screen text",
+  "scope": "House of Rameau: hook text only, plus the 'illustration' tag shown in the plan he approved 2026-12-24; no captions"
+ },
  "book_ok": {
   "by": "Ralph",
   "date": "2026-12-24",
