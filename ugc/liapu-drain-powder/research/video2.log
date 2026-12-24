@@ -1,0 +1,14 @@
+/home/user/Mymobileworld/.claude/skills/tiktok-shop-coach/scripts/tiktok.py:126: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  "posted": datetime.datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d") if ts else None,
+OK https://www.tiktok.com/@misbah_rani39/video/7719921191506496782
+   -> ugc/liapu-drain-powder/research/coach/video2/7719921191506496782  (116s, 3,000,000 views, transcript=yes)
+OK https://www.tiktok.com/@jakemillercleaning/video/7705061333200391437
+   -> ugc/liapu-drain-powder/research/coach/video2/7705061333200391437  (26s, 609,800 views, transcript=yes)
+OK https://www.tiktok.com/@jzwlbnhrffv/video/7718004372822609166
+   -> ugc/liapu-drain-powder/research/coach/video2/7718004372822609166  (38s, 523,300 views, transcript=NO)
+OK https://www.tiktok.com/@lauryheating/video/7603830722691960078
+   -> ugc/liapu-drain-powder/research/coach/video2/7603830722691960078  (18s, 14,000 views, transcript=yes)
+OK https://www.tiktok.com/@homeroot.daily/video/7707964669742304526
+   -> ugc/liapu-drain-powder/research/coach/video2/7707964669742304526  (14s, 69,200 views, transcript=yes)
+OK https://www.tiktok.com/@tools0198/video/7715766442385296671
+   -> ugc/liapu-drain-powder/research/coach/video2/7715766442385296671  (19s, 2,300,000 views, transcript=yes)
