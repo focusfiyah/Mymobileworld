@@ -22,3 +22,7 @@ Sources: [L] TikTok Shop listing read by WebFetch of Ralph's link 2026-12-24; [B
 ## Correction 2026-12-24 (after Ralph's note)
 - The file is a joined edit (hard cuts at 23.3, 46.8, 68.3, 83.2, 94.6, 141.2 s region). At 94.6 s it jumps from the bottle to the powder already on the drain, so the pouring action itself is not in this file; the powder before water (94.6-101.9 s) is.
 - Water before the powder: tap off at about 31.5 s, tub floor clear by about 38 s. No standing water, so the footage does not show a clog. After the powder: tap off about 139 s, drain ring clear of powder at 139.2-141 s.
+
+## Added 2026-12-24 from the listing's own images (refs/listing_directions.webp, listing_attention.webp)
+Directions: about 50 g, about 500 ml water, wait 30-60 minutes, rinse, repeat if needed. Warnings: heats with water, keep 60 cm back, never water in the bottle, wear protection. This replaces 'how to use: not listed'.
+Ralph's own facts: slow drain before, runs right now, more time filming than using.

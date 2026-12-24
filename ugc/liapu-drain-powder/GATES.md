@@ -1,4 +1,4 @@
-# Gates: Liapu drain powder, House of Rameau V2 (Ralph's voice, live + AI)
+# Gates: Liapu drain powder, House of Rameau V3 (Ralph's voice, live + AI)
 
 OWNS: **
 
@@ -9,15 +9,15 @@ Scope: research + plan to Ralph's OK with no spend (this round), then the cut fr
   EXPECT: GATE OK
 
 - [ ] G2: the hook is library H062 word for word with the blank filled
-  CHECK: sed -n '/^## V2/{n;p}' scripts.md | grep -qx "You know that moment when you're in the shower and the water's up to your ankles?" && echo hook_ok
+  CHECK: sed -n '/^## V3/{n;p}' scripts.md | grep -qx "You know that moment when you're in the shower and the water's up to your ankles?" && echo hook_ok
   EXPECT: hook_ok
 
 - [ ] G3: the script has no digits, dollar sign or banned claim words and ends with the orange cart line
-  CHECK: B=$(sed -n '/^## V2/,$p' scripts.md | tail -n +2); if echo "$B" | grep -Eiq '[0-9$]|unclog|instant|kills|bacteria|cure|order it now|label says|reviewer'; then echo bad; elif echo "$B" | tail -1 | grep -qx "It's in the orange cart."; then echo script_ok; fi
+  CHECK: B=$(sed -n '/^## V3/,$p' scripts.md | tail -n +2); if echo "$B" | grep -Eiq '[0-9$]|unclog|instant|kills|bacteria|cure|order it now|label says|reviewer'; then echo bad; elif echo "$B" | tail -1 | grep -qx "It's in the orange cart."; then echo script_ok; fi
   EXPECT: script_ok
 
 - [ ] G4: reading grade is 6 or lower
-  CHECK: grep -oE "Grade level \(Flesch-Kincaid\): [0-9.]+" research/readability_v2.txt | awk '{print ($NF<=6)?"grade_ok":"grade_high"}'
+  CHECK: grep -oE "Grade level \(Flesch-Kincaid\): [0-9.]+" research/readability_v3.txt | awk '{print ($NF<=6)?"grade_ok":"grade_high"}'
   EXPECT: grade_ok
 
 - [ ] G5: the original is in Drive Originals and the full file matches Drive's size
@@ -25,11 +25,11 @@ Scope: research + plan to Ralph's OK with no spend (this round), then the cut fr
   EXPECT: orig_ok
 
 - [ ] G6: every real shot window lies inside the 143 s original and none before-shot uses the powder
-  CHECK: python3 -c "import json;w=json.load(open('work/windows.json'));print('windows_ok' if len(w)==8 and all(0<=a<b<=143.1 for _,a,b in w) else w)"
+  CHECK: python3 -c "import json;w=json.load(open('work/windows.json'));print('windows_ok' if len(w)==9 and all(0<=a<b<=143.1 for _,a,b in w) else w)"
   EXPECT: windows_ok
 
-- [ ] G7: the round 2 plan page is live, dark in light mode, all footage frames load
-  EVIDENCE: 2026-12-24 round 2 page checked in Chromium light mode at 420 px (see README link)
+- [ ] G7: the final plan page is live, dark in light mode, all footage frames load
+  EVIDENCE: 2026-12-24 final page checked in Chromium light mode at 420 px (see README link)
 
 - [ ] G8: Ralph's OK is recorded on the book before the voice call
   CHECK: cd ../.. && python3 grace/gate.py ugc/liapu-drain-powder 2>&1 | grep -q "BOOK: approved" && echo book_ok
