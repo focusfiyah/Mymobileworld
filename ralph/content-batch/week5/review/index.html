@@ -46,9 +46,10 @@ th{color:var(--muted);font-weight:600}
   <section class="sum">
     <strong>Where it stands</strong>
     <ul>
-      <li><span class="ok">TWIN_OK on all 3</span>: hook from frame 0, US accent, no pause over 0.3 s, face matches you, bright, follow then comment.</li>
-      <li>Spent: <b>$0 cash</b>. Flow 140 of the 150 credits you OK'd (1,050 → 910). ElevenLabs 889 credits (voice on 9 clips + 6 reads by your clone; quote was about 700).</li>
-      <li>5 lines are your clone reading the script (the Flow takes leaned Canadian/Australian or dropped "A"): R7 "B. Keep your job…", R7 ending, R8 "A. Five clean product photos", R9 "A. Make product videos…", R9 "B. Make your own videos…". Lips on those match a little less closely.</li>
+      <li><b>New in this round: lips now match the words.</b> The 5 lines your clone reads had picture from the Flow take with the voice laid over it, so the mouth was off (you caught it). Those 5 shots were re-lip-synced to the voice (Kie lip sync, $0.72 of the $0.84 you OK'd); the other 7 shots were already in sync. Checked frame by frame: the lips now close on "m", "b" and "p" sounds, and the mouth, beard and teeth have no smear.</li>
+      <li><span class="ok">TWIN_OK on R8 and R9</span>: hook from frame 0, US accent, no pause over 0.3 s, face matches you, bright, follow then comment. <b>R7: 8 of 9 checks pass.</b> The accent check flags its first 3 seconds at 0.89 (cut-off 0.90); that window is mostly music before you speak. The voice is identical to the R7 you already heard, and every window that starts on speech passes.</li>
+      <li>Spent: <b>$0 cash</b>. Flow 140 of the 150 credits you OK'd (1,050 → 910). ElevenLabs 889 credits (voice on 9 clips + 6 reads by your clone; quote was about 700). Lip sync fix: <b>$0.72</b> on Kie (month so far $4.84 of $100).</li>
+      <li>5 lines are your clone reading the script (the Flow takes leaned Canadian/Australian or dropped "A"): R7 "B. Keep your job…", R7 ending, R8 "A. Five clean product photos", R9 "A. Make product videos…", R9 "B. Make your own videos…". Those are the 5 shots that were re-lip-synced.</li>
     </ul>
   </section>
 
@@ -59,7 +60,7 @@ th{color:var(--muted);font-weight:600}
     <ul>
       <li>R8 opening shot is the TAAFT clip (Flow's audio failed): brightened, upscaled, and cut right after "a hundred dollars" (it babbled after the line).</li>
       <li>R9 opening: Flow said "one, one AI tool"; the extra "one" is cut out under a punch-in.</li>
-      <li>Sound check: R7 and R9 clean. R8 flags "many hits" from its fast speech (week 4's R4 and R5 had the same); softer whooshes tried, kept. Music is lower in R8 and R9 so the accent check reads the voice clearly.</li>
+      <li>Sound check: R7 and R9 clean. R8 flags "many hits" from its fast speech (week 4's R4 and R5 had the same); softer whooshes tried, kept. Music is lower in R8 and R9 (and a little lower in R7 this round) so the accent check reads the voice clearly.</li>
     </ul>
   </section>
 </div>
@@ -85,7 +86,7 @@ document.getElementById("cuts").innerHTML=C.map(c=>`
 <section class="cut" id="${c.id}">
   <h2>${c.id} · ${esc(c.t)}</h2>
   <p class="muted">${c.len} · 1080×1920 · preview copy (the full-quality file goes to Drive after your OK)</p>
-  <video src="${c.id}.mp4" poster="${c.id}.jpg" controls playsinline preload="metadata"></video>
+  <video src="${c.id}.mp4?v=2" poster="${c.id}.jpg" controls playsinline preload="metadata"></video>
   <div class="cap"><h3>TikTok caption</h3><pre>${esc(c.tt)}</pre><button data-c="${c.id}" data-k="tt">Copy TikTok caption</button></div>
   <div class="cap"><h3>Instagram / Facebook caption</h3><pre>${esc(c.ig)}</pre><button data-c="${c.id}" data-k="ig">Copy Instagram caption</button></div>
   <ul class="notes">${c.n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>

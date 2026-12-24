@@ -87,12 +87,45 @@
    "ok": "Ralph 2026-12-01: \"just need to test another to see if that is a common thing or just a one off\"; balance $0.08 left"
   },
   {
+   "date": "2026-12-13",
+   "what": "Kie lip sync week5 R7_4 (2.9s, task 57990811fc7e267fd87907c6c01b55e6) (Kie billed 144 credits = $0.72 for all 5)",
+   "usd": 0.099
+  },
+  {
+   "date": "2026-12-13",
+   "what": "Kie lip sync week5 R8_2 (2.0s, task 6ee48617bbcf2ecc303bf29101f36092) (Kie billed 144 credits = $0.72 for all 5)",
+   "usd": 0.068
+  },
+  {
+   "date": "2026-12-13",
+   "what": "Kie lip sync week5 R9_3 (6.0s, task f8fa42dfcdbae53f9142b61ff193a9a3) (Kie billed 144 credits = $0.72 for all 5)",
+   "usd": 0.203
+  },
+  {
+   "date": "2026-12-13",
+   "what": "Kie lip sync week5 R9_2 (4.2s, task 85dae80450a78b1c8255eadda23913ea) (Kie billed 144 credits = $0.72 for all 5)",
+   "usd": 0.142
+  },
+  {
+   "date": "2026-12-13",
+   "what": "Kie lip sync week5 R7_3 (6.1s, task 400f7a29ada513eba6258edc1c92ea4a) (Kie billed 144 credits = $0.72 for all 5)",
+   "usd": 0.208
+  },
+  {
    "date": "2026-12-23",
    "job": "Dayone-ai channels/one-take/ep09-sydney-harbour-bridge",
    "service": "kie.ai + revana.si",
    "what": "One-take video 9 Sydney Harbour Bridge: 8 Veo 3.1 Lite clips on Kie $1.20 + 9 Nano Banana Pro stills on Revana $0.36",
    "usd": 1.56,
    "ok": "Ralph 2026-12-23: per-step OKs, last \"Yep, go based off your recommendation of dropping shot 5.\" (hard stop $1.56)"
+  },
+  {
+   "date": "2026-12-23",
+   "job": "Dayone-ai channels/one-take/ep10-china-sea-bridge",
+   "service": "kie.ai + revana.si",
+   "what": "One-take video 10 China sea bridge: 5 Veo 3.1 Lite clips on Kie $0.75 + 5 Nano Banana Pro stills on Revana $0.20",
+   "usd": 0.95,
+   "ok": "Ralph 2026-12-23: \"Yes, go ahead, spend up to $1.18\""
   }
  ]
 }

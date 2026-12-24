@@ -16,9 +16,9 @@ converts, and prints `MD_OK <out.md> (<bytes>)`. Put the .md next to the job's r
 Python: `from markitdown import MarkItDown; MarkItDown().convert("file.pdf").text_content`.
 
 A guard hook (`scripts/read_guard.py`) refuses to touch a PDF, Word, PowerPoint, Excel or EPUB file that md.sh has
-not converted: the Read tool, Bash text tools on it (pdftotext, pypdf, fitz, pdftoppm, cat...) and Drive's
-`read_file_content` on a PDF or Office file; once converted it points to the .md. It runs in every session: each
-repo's `.claude/settings.json` plus `~/.claude/settings.json`, written at startup by Mymobileworld
+not converted: the Read tool, Bash text tools run on it (pdftotext, cat, tesseract... or Python pypdf/fitz) and Drive's
+`read_file_content` on a PDF or Office file; once converted it points to the .md. It runs in every session: the
+`.claude/settings.json` of Mymobileworld, Dayone-ai, jean-rameau and tax-bot plus `~/.claude/settings.json`, written at startup by Mymobileworld
 `tools/env/user_hooks.py` (tests: `tools/env/pdf_guard/test_pdf_guard.py`). Why: on 2026-11-17 a session read a PDF
 with Read, and on 2026-12-11 Ralph found sessions still reading PDFs: the guard ran only in sessions started inside
 three repos and missed Bash and Drive ("any PDF ... it's not being touched by a session until it's converted into a markdown"). To look at
