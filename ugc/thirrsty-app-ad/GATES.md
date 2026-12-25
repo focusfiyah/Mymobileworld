@@ -27,3 +27,25 @@ Scope: Ralph sees one plan page for a 31 s lifestyle ad for the Thirrsty app wit
 
 - [x] G5: Plan is published as a private page and the link is sent to Ralph
   EVIDENCE: plan page https://claude.ai/artifact/JxCB9Lk4Ha1pwCymRJHr2E created 2026-12-24, link sent to Ralph in chat
+
+## Cut stage (cut 1, $0)
+
+- [x] C1: Cut is 1080x1920, 30 to 35 s, stereo
+  CHECK: ffprobe -v error -show_entries stream=width,height,channels:format=duration -of csv=p=0 review/thirrsty_v1.mp4 | tr '\n' ' ' | grep -Eq '1080,1920 2 3[0-4]\.' && echo FORMAT_OK
+  EXPECT: FORMAT_OK
+  EVIDENCE: run by hand 2026-12-25 on the final file: FORMAT_OK
+- [x] C2: No frozen or black stretch
+  CHECK: ffmpeg -nostdin -hide_banner -i review/thirrsty_v1.mp4 -vf "freezedetect=n=-50dB:d=0.5,blackdetect=d=0.1:pix_th=0.05" -an -f null - 2>&1 | grep -Eq "freeze_|black_start" && echo BAD || echo MOTION_OK
+  EXPECT: MOTION_OK
+  EVIDENCE: run by hand 2026-12-25 on the final file: MOTION_OK
+- [x] C3: Loudness is close to -14 LUFS
+  CHECK: ffmpeg -nostdin -hide_banner -i review/thirrsty_v1.mp4 -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | grep -Eq -- "-1[34]\." && echo LOUD_OK
+  EXPECT: LOUD_OK
+  EVIDENCE: run by hand 2026-12-25 on the final file: -14.0 LUFS measured
+- [x] C4: QR on screen opens thirrsty.com, not a user account
+  CHECK: ~/.cv/bin/python -c "import cv2;v=cv2.VideoCapture('review/thirrsty_v1.mp4');v.set(1,570);r={cv2.QRCodeDetector().detectAndDecode(v.read()[1])[0] for _ in range(55)}-{''};print('QR_OK' if r=={'https://thirrsty.com'} else r)"
+  EXPECT: QR_OK
+  EVIDENCE: run by hand 2026-12-25 on the final file: QR_OK, 55 frames read
+- [x] C5: Hook seen frame by frame (15 fps strip), edges at full size, whole cut on a frame sheet; earshot run
+  EVIDENCE: 2026-12-25: thumb passes in front of the screen, no halo; spinner and blank app frames found and replaced; earshot 20 of 23 in range, 0 critical, 1 major (many hits = the house beat, kept)
+- [ ] C6: Ralph OKs the cut, then Drive upload, media pack, brain session log
