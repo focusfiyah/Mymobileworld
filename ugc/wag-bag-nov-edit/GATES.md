@@ -84,3 +84,43 @@ Scope: 3 edits of Grace's "November Wag Bag Assets" (Drive 1XFgvGUCgiOur-NgC80uU
   EVIDENCE: 2026-11-21 qc/tr2_y1600_beanie2/beanie3/cap2; review v8
 - [x] G27: After Ralph's OK: the 3 CURRENT in WagBag Final Edits (sizes match), one ✅ each to Ralph and the group (reply 678)
   EVIDENCE: 2026-11-22 Ralph: "Approved". Beanie 2 1l5ckbkHadJKk5bHbc5ik9Mx3ez3muGvG 64,828,014 B; Beanie 3 11ZO3dCGsk5_hp8A_sJZ11Qda6SU4oeNM 64,517,891; Cap 2 1iT2vGZa-FUuUhWCYN8HdcgOd7WQy6vUY 65,105,331 (= local, GAPS_OK). ✅ Ralph/group msgs 680/681 682/683 684/685
+
+## Batch 4: December Wag Bag Assets (Grace group msgs 1247/1248, 2026-12-15; one clip f7478294a13543ba927e545bf00ab494.mov, Drive 1EhgsqH7BRaNm8Dy7aEkjPiQhImntgHO6, 172,657,304 B; each line filmed about 3 times, last two lines 2 takes)
+- [x] G28: The clip is downloaded at full size and every line mapped to its takes
+  EVIDENCE: 2026-12-15 orig/dec1.mov = Drive size 172,657,304 B, 1080x1920, 196.1 s. Takes: demo x3 (0-41 s), NASA powder x3 (42-79), power goes out x3-4 (79-107), 1800s sanitation x3+ (107-140), 12 kit vs box of 50 x2 (141, 166), sold out / Pentagon / link x2 (150, 180). Same outfit all the way (black top, pink headband). tr/dec1_medfull + dec1_d1/dec1_d2 (re-checks of two stretches the first pass skipped)
+- [x] G29: Grace told the plan (3 videos, filmed order, take 1/2/3 of each line, duplicate one take at the end), no ✅
+  EVIDENCE: 2026-12-15 group reply to 1248
+- [x] G30: 3 cuts (dec_v1-v3), her voice, no music, filmed line order, 1080x1920, no stray frames
+  CHECK: python3 check.py all dec_v1 dec_v2 dec_v3
+  EXPECT: ALL_CUTS_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6b504cbda9cc5754ae58fd1add93881e8ee22ec193cf6146fd802b54e086781f; exit=0; EXPECT=matched; output-sha256=33fd599a6caa3cf24cde3fdde1e6669a2454fcc1e0aa2ad67bd5ef443a4edfb3; output-bytes=139; shell=/bin/sh; cwd=/home/user/Mymobileworld/ugc/wag-bag-nov-edit; path=f470710ecdef/16 entries
+- [x] G31: No gaps in any of the 3 (lead <= 0.15 s, no quiet run over 0.25 s)
+  CHECK: python3 check.py gaps dec_v1 dec_v2 dec_v3
+  EXPECT: GAPS_ALL_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cbd87e170378b175cdaa7de9e18006f65e0040dfb196ae186623f2a762961b2c; exit=0; EXPECT=matched; output-sha256=8b5ec08d5d3eddd93539a4ac5dab9d34de9a0ac96fdcd9e968e0542f9ab87c10; output-bytes=465; shell=/bin/sh; cwd=/home/user/Mymobileworld/ugc/wag-bag-nov-edit; path=f470710ecdef/16 entries
+- [x] G32: The 3 cuts are different (no take used in two cuts except the two reused end takes, which must differ in the order or neighbouring takes), every line re-transcribed whole, frame sheets looked at, earshot run
+  EVIDENCE: 2026-12-15 check.py distinct DISTINCT_OK (video 3 = box take 1 + closing take 2, a mix neither other video has); qc/tr2_dec_v1/v2/v3 (medium.en): every line in filmed order, "1800s" in each; qc/dec_all.jpg viewed: same person, black top, pink headband, room in all; earshot critique qc/critique_dec_v*.txt: loudness/sync fine, "no music" + "hit density" skipped (Grace wants voice only, box rustle)
+- [x] G33: Review page (dark, per the 2026-12-10 rule) with the 3 stacked and gap numbers; Ralph told by phone push (no email, paused); claims flagged to Ralph only (Pentagon 90 days, NASA powder, sanitation line)
+  EVIDENCE: 2026-12-15 https://claude.ai/artifact/9SLqU3JZzN6C7cVACyARSQ version 9; rendered in a light-mode Chromium: body rgb(20,23,29), text rgb(232,235,241), color-scheme dark; older sections made dark in the same update; push requested; hub session told
+- [x] G34: After Ralph's OK: CURRENT in WagBag Final Edits (sizes match), one ✅ per version to Ralph and the group (reply 1248)
+  EVIDENCE: 2026-12-15 Ralph 'Ok'. Drive CURRENT - Wag Bag Nov December 1/2/3 (14aIwhfmF_RmLY8qnJDKu8E_UV33qTMR4, 1VugRs4P-HlCrkSkR9tTBSDs4NNDBAQ7p, 1ANPSgS1hmuGjC1s0zzwR9Q_ARnQCViBb) sizes 59570372/62409803/61035959 = local; gapmeter on Drive copies longest 0.25/0.25/0.23; Telegram ✅ group msgs 1252,1254,1256 (reply 1248) + Ralph 1253,1255,1257.
+
+## Batch 4b: mirror (Grace msg 1259, 2026-12-16)
+- [x] G35: dec_v1m-v3m = hflip of the approved renders; check.py all + gaps pass; box text reads correctly on the frame sheets
+  EVIDENCE: ALL_CUTS_OK, GAPS_ALL_OK (longest 0.25/0.25/0.23); qc/mirror/sheet_v1.jpg, sheet_v2m.jpg, sheet_v3m.jpg looked at: CLEANWASTE, THE ORIGINAL WAG BAG, FOR ALL WALKS OF LIFE read the right way. Review page v10.
+- [x] G36: After Ralph's OK: mirrored files are CURRENT in WagBag Final Edits (sizes match), the 2026-12-15 December 1-3 renamed v1 (2026-12-15) into Older versions, one ✅ per video to Ralph + group (reply 1259)
+  EVIDENCE: 2026-12-16 Ralph 'Approved'. CURRENT December 1/2/3 mirrored = 10Bt9b_iOt63YO-qRTEDA9NOUWVH0yAkk, 1fzwudYRXD5MLK3r3yxr8Aqk8yf2V7RoA, 1-TJilGBwPeeg-OfCC-HzTwq9oGQef4Kh, sizes 59878659/62451853/60802623 = local; old ones renamed v1 (2026-12-15) and moved to Older versions (Composio PATCH; Drive connector refused the move); gapmeter longest 0.25/0.25/0.23; ✅ msgs to group (reply 1259) + Ralph.
+
+## Batch 5: December 16th clips (Grace msgs 1346/1367, 2026-12-17)
+- [x] G37: Grace's edit transcribed and sent to her as a copy block (msgs 1370/1371); scripts/grace_dec16_edit_transcript.txt
+  EVIDENCE: Telegram ok 1370, 1371.
+- [x] G38: 3 cuts dec16_v1-v3 in her edit's line order, no take her edit used (audio-matched: R@2.4 B@16.3 T@34.3 D@52.2 S@71.8 N@87.7 P@125.8 Z@160.3 H@197.7 in dec16b; K@7.4 W@61.4 L@84.1 G@97.6 F@115 in dec16a) except lines with no spare take (flagged)
+  EVIDENCE: dec16_v1-v3 built in her order from unused takes; exceptions (only 1-2 takes): kits full take (v3), selling L1 + grab G2 in all 3, bucket B2 in v1+v3, history H4 in v2+v3 (H3 has broken source frames 206.7-207.2); flagged on review v11.
+- [x] G39: mirrored (originals read backwards); box text reads right on each frame sheet
+  EVIDENCE: grade starts hflip; qc/dec16/sheet_dec16_v1..v3.jpg looked at: The Original WAG BAG, CLEANWASTE, 12-PACK read right.
+- [x] G40: every line present and whole (re-transcribed); check.py all/gaps/distinct OK
+  EVIDENCE: qc/tr_dec16_v1..v3 all lines whole (2nd model on doubtful spots: 'and', zip bag fixed in v3); ALL_CUTS_OK, GAPS_ALL_OK (0.21/0.23/0.20); gray-frame scan none; distinct: dec16 no clash (only old dec_v*m copies clash, by design).
+- [x] G41: review page dark, Ralph sees it before Drive; Grace told it's pending (no ✅)
+  EVIDENCE: review page v11 (dark page, Dec 16 on top); Grace told pending msg (reply 1369), no ✅.
+- [x] G42: After Ralph's OK: CURRENT in Drive (sizes match), one ✅ per video to Ralph + group
+  EVIDENCE: 2026-12-17 Ralph 'Aprroved'. CURRENT - Wag Bag Nov December 16 #1/#2/#3 = 12DVqi8gYYlr_-UHNhmZxig9hNyigdAVX, 1ABQmSxhYJxbcG_K1ZqVDDjSFydE7qvKa, 1YOl2UYH8PIVCYc54xTGj3QOCWkDP0tTZ; sizes 77171001/79672825/79233211 = local; gapmeter 0.21/0.23/0.20; ✅ to group (reply 1367) + Ralph.

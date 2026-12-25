@@ -16,14 +16,14 @@ stop spending; 13 of 27 Vans clips came back with a pale side tab; Cleanwaste: 3
 1. **References first, free:** the product reference sheet (real photos, PLAYBOOK §6), plus a tight close-up crop of
    EACH logo/label/print the camera will see, cut from the brand's real photo. Ralph confirms every product detail in
    the plan before spend.
-2. **Stills:** Gemini 3 Pro Image (Kie `nano-banana-pro`) with the sheet + close-ups, used clean. QC at 2x against the
+2. **Stills:** Gemini 3 Pro Image (Nano Banana Pro on Revana first, $0.04 vs Kie $0.09, Ralph 2026-12-01; Kie `nano-banana-pro` as the fallback) with the sheet + close-ups, used clean. QC at 2x against the
    real photo (shape, colours, every letter, size) before any clip is paid for.
 3. **Flow first (Ralph 2026-10-24, after the PRITECH trial: "we can do it until credits run out"):** every clip where the
    product is in frame is first a free take Ralph makes in his Google Flow phone app (Omni 1.1 Flash, 12 credits per 4 s
    clip, 1,050 a month, no rollover; he downloads it at 1080) from your kit: the still, a close-up of each logo, the sheet
    and one prompt (format and steps: Mymobileworld `grace/flow/README.md`). QC it exactly like a paid take. Kie (below)
    only when his Flow credits run out, he can't make it, or the Flow take fails QC, asked with the cost.
-   **Otherwise: Wan 3.0 ON KIE at 720P, upscaled by us to 1080p** (Ralph 2026-11-03: "Make wan the default with our
+   **Otherwise: Seedance 2.0 Mini in reference mode on Revana** (`grace/revana.py`, Ralph 2026-12-01; Wan 3.0 on Revana failed 2 of 2 tests, so no Revana Wan); **fallback: Wan 3.0 ON KIE at 720P, upscaled by us to 1080p** (Ralph 2026-11-03: "Make wan the default with our
    upscale"; replaces Kie Omni): `python3 .claude/skills/ugc-product-ad/scripts/wan_clip.py <job> S3 --prompt-file
    prompts/S3.txt --still stills/S3.png --ref refs/logo_side.png --ref refs/product_sheet.png --seconds 5` (`--dry`
    first: prints the cost, spends nothing). $0.08/s at 720P, the same per second as Omni; the runner's free upscale

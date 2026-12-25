@@ -55,7 +55,7 @@ lessons below are specific to making ads:
   anchor + a real in-room photo for scale, and every product detail confirmed by Ralph in the plan before spend; a quote
   includes one likely redo (Shnuggle 2026-10-19: AI tub too big, an invented dot pattern). Details: `grace/PLAYBOOK.md` §6.
 - **Product lock on every product (Ralph 2026-10-21):** product stills from Gemini 3 Pro Image + the reference sheet +
-  a close-up of each real logo, used clean; every clip with the product in frame first a free Flow take, else **Wan 3.0 on Kie at 720P + our free upscale**
+  a close-up of each real logo, used clean; every clip with the product in frame first a free Flow take, else **Seedance 2.0 Mini in reference mode on Revana** (`grace/revana.py`, Ralph 2026-12-01), with **Wan 3.0 on Kie at 720P + our free upscale** as the fallback
   (`scripts/wan_clip.py`, 5 s $0.40; Ralph 2026-11-03, replaces Kie Omni, which stays for edit turns via `scripts/omni_clip.py`); Seedance 2.0 Mini only for clips without the product;
   Kling only for a shot that is difficult or needs it (Mymobileworld CLAUDE.md, Ralph 2026-11-02). A drifted take gets one Omni edit turn before any new take. **Pasting a real label is the last
   resort** (it reads as a sticker), only with Ralph's OK for that shot. Route, prompt template, costs:
@@ -65,7 +65,7 @@ lessons below are specific to making ads:
   reference named by its tag and the print matched letter for letter (Ralph 2026-10-21: it locks the models to what we
   want). Paste the final prompt into the plan so Ralph sees it before spend.
 - **Budget (Ralph 2026-10-21: "blowing through my budget"):** every plan and every redo question shows
-  `python3 grace/spend.py` (month so far vs his cap: none in October 2026, $100/month from November) next to the job's quote. At the cap, `grace/gate.py` refuses every
+  `python3 grace/spend.py` (month so far vs his cap: $100 a month; November 2026 was $150) next to the job's quote. At the cap, `grace/gate.py` refuses every
   paid runner until Ralph's OK is recorded in `grace/spend.json` over_cap_ok. Spend nothing on a redo Ralph did not ask
   for; offer to let a small flaw go (Vans gift shot) before quoting a fix.
 - **Real product photos always win (Ralph 2026-10-26, B12B6):** a detail from research, another creator's video or a listing

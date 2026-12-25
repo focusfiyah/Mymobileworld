@@ -15,6 +15,7 @@ import argparse, hashlib, pathlib, re, sys
 
 HOME = pathlib.Path("/home/user")
 SOURCES = [  # (repo-relative label, path) in reading order
+    ("Mymobileworld/rules/working-rules.md", HOME / "Mymobileworld/rules/working-rules.md"),
     ("Mymobileworld/CLAUDE.md", HOME / "Mymobileworld/CLAUDE.md"),
     ("Mymobileworld/rules/other-jobs.md", HOME / "Mymobileworld/rules/other-jobs.md"),
     ("Dayone-ai/CLAUDE.md", HOME / "Dayone-ai/CLAUDE.md"),

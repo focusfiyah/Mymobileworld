@@ -23,9 +23,8 @@ Each tool's own guide sits in this folder; this file says how they work together
    project's one motion scale) and install only the transitions the UI has a real state change for: modal,
    dropdown, tabs, accordion, toast, tooltip, success check, skeleton reveal. `transitions/tokens.md` tunes
    motion that already exists.
-4. **Scroll story: GSAP.** Only when the page has one moment worth telling on scroll. Read `gsap/scrolltrigger.md`
-   plus `gsap/core.md` (and `gsap/react.md` or `gsap/frameworks.md` for a framework). The other `gsap/` files cover
-   timelines, plugins (SplitText, Flip, MorphSVG, all free), utils and performance.
+4. **Scroll story: GSAP.** Only when the page has one moment worth telling on scroll. Load the standalone `gsap` skill
+   (ScrollTrigger, core, timelines, plugins, React/frameworks, performance); this skill no longer carries a copy.
 5. **Check.** Impeccable's detector, the Make Interfaces Feel Better review, `scripts/motion_check.py`, and a look at
    the render (see Done).
 
@@ -86,7 +85,6 @@ Done when:
 - `polish/GUIDE.md` + `typography.md`, `surfaces.md`, `animations.md`, `icons.md`, `performance.md`.
 - `transitions/GUIDE.md` (catalogue, decision rules, motion tokens), `01-…35-*.md` (one per transition),
   `_root.css`, `tokens.md` (polish existing motion).
-- `gsap/core.md`, `timeline.md`, `scrolltrigger.md`, `plugins.md`, `utils.md`, `react.md`, `frameworks.md`,
-  `performance.md`: GreenSock's official skills.
+- GSAP: the standalone `gsap` skill (no local copy since 2026-12-07).
 - `scripts/motion_check.py PATH [--scroll-max 2]`: the motion budget check.
 - `SOURCE.md`: upstream commits, licences, security scans and how to update.

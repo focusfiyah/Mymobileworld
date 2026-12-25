@@ -1,0 +1,32 @@
+{
+ "photos": [
+  "refs/label.jpg",
+  "refs/hand_bottle.jpg",
+  "refs/listing_front.webp",
+  "refs/listing_directions.webp",
+  "refs/listing_attention.webp"
+ ],
+ "facts": [
+  "white round plastic bottle with a white screw cap, 320 g (label: NET CONTENT:320G)",
+  "blue front label: round LIAPU logo top right, a drain pipe picture, yellow 'PIPELINE' and white 'DREDGING AGENT' words, four blue tags on the left (Liquefies Grease, Destroys Hair Clogs, Dissolves Soap Scum, Eats Away Paper), a small NOTE at the bottom (too small to read in the footage)",
+  "powder drain cleaner for household kitchen and bathroom pipes (listing)",
+  "listing title: Liapu Powerful Plastic Household Drain Unclogger Powder Cleaner, Unscented, 1 Pc; sold in 1, 2, 3, 4, 6 or 12 PC (listing)",
+  "4.1 stars, 2.3K ratings, 26.4K sold (listing, read 2026-12-24); 341 one-star ratings; one review says it made their drains worse",
+  "listing claims: helps dissolve up to 200 clogs, kills 99% of bacteria, helps remove odors: NOT used in the script (see product_facts.md)",
+  "in the footage from 94.6 s the WHITE crust on and around the drain is the powder itself, not gunk",
+  "hands in the footage are Ralph's (Ralph 2026-12-24)",
+  "listing directions: clear standing water, pour about 50 g, add about 500 ml water (40-60 C for bad clogs), wait 30-60 minutes, rinse with plenty of water, repeat if needed",
+  "listing warnings: heats with water, never add water to the bottle, keep 60 cm away when pouring water, water not over 60 C, use good protection",
+  "Ralph: his tub was draining slow, and the powder cleared it (his words 2026-12-24)"
+ ],
+ "forbid": [
+  "kills 99% of bacteria",
+  "dissolves 200 clogs",
+  "unclogged / fixed / cured",
+  "any price or discount",
+  "ingredients (not listed anywhere we can read)",
+  "safe for pipes / septic / any pipe-safety claim",
+  "showing the powder-covered drain (94.6-102 s) as dirt or as a 'before'",
+  "AI footage of Ralph's tub or drain presented as a real result"
+ ]
+}

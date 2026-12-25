@@ -1,0 +1,128 @@
+[
+ {
+  "t": "2026-12-24 04:13:54",
+  "taskId": "gen_1f22f93902d44b5a8b2c",
+  "usd": 0.04,
+  "fail": false,
+  "request": {
+   "model": "revana/nano-banana-pro",
+   "input": {
+    "prompt": "Vertical 9:16 phone photo looking straight down in a white bathtub during a shower. Framing: a man's two bare feet and lower shins only, side by side, toes to the TOP edge of the frame, legs entering from the BOTTOM edge. MUST show slow-draining water standing up to his ankle bones across the whole tub floor, clear and slightly soapy, with a few loose soap suds on top. Dark brown skin, natural male feet, five toes each. Bright neutral bathroom daylight, everyday phone camera look. Only the feet, the water and the white tub are in frame. No face, no hands, no bottle, no product, no text, no logos.",
+    "aspect_ratio": "9:16",
+    "resolution": "1K"
+   }
+  },
+  "label": "still_shower",
+  "quoted_usd": 0.04,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:14:11",
+  "taskId": "gen_4c4f1494f8e24650b4a1",
+  "usd": 0.04,
+  "fail": false,
+  "request": {
+   "model": "revana/nano-banana-pro",
+   "input": {
+    "prompt": "Vertical 9:16 clean 3D illustration, clearly a drawn educational diagram and not a photo: a cutaway side view of a U-shaped drain pipe under a white tub drain, on a plain light blue background. The front wall of the pipe is see-through. MUST show the bend of the pipe packed with a tangled brown clump of hair, yellowish grease and grey soap scum, with blue water backed up above the clump. Smooth simplified shapes, bright even light, the whole pipe centered and inside the frame. No bottle, no product, no hand, no people, no text, no arrows, no labels, no logos.",
+    "aspect_ratio": "9:16",
+    "resolution": "1K"
+   }
+  },
+  "label": "still_pipe",
+  "quoted_usd": 0.04,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:14:13",
+  "taskId": "gen_e2ec2bdc62714d67b32c",
+  "usd": 0.04,
+  "fail": false,
+  "request": {
+   "model": "revana/nano-banana-pro",
+   "input": {
+    "prompt": "Vertical 9:16 phone photo, close, looking down at the bathtub drain in reference image 1. Keep that same drain and white tub surface: round aged brass drain plate with a short cream-coloured plastic ring standing in the middle. A man's right hand in a plain yellow rubber cleaning glove enters from the RIGHT edge, the glove cuff and a little dark brown forearm visible, and grips a plain white plastic bottle tilted down over the drain. Framing: only the bottle's open white neck and shoulder are inside the frame; the rest of the bottle is cut off by the RIGHT edge, so no label is visible. White dry granules fall in a thin stream from the open neck straight into the cream ring, and a small pile sits on the drain. The gloved fingers stay on the bottle, well away from the powder. The tub is dry. Bright neutral light. No cap on the bottle, no second hand, no water, no text, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798085437499-xeo0cohai1d.jpg"
+    ],
+    "resolution": "1K"
+   }
+  },
+  "label": "still_pour",
+  "quoted_usd": 0.04,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:38:25",
+  "taskId": "gen_77cbc346dd1c42af8d40",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, in the same drawn 3D diagram style, then: the backed-up blue water wobbles above the clump and only a slow trickle gets past it. The clump stays stuck in the bend. Slow gentle camera push-in toward the bend. One continuous shot, no cuts. No hand, no people, no bottle or product at any time. No text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086892849-830v81sb3cq.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pipe_clogged",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:40:29",
+  "taskId": "gen_bf85b3eb696c49fd850e",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, in the same drawn 3D diagram style, then: white granules drop in from the top of the pipe with fresh blue water, small bubbles form around the clump, and the clump loosens into small pieces that wash around the bend and away with the water. The pipe itself never changes shape. The camera is locked off. One continuous shot, no cuts. No hand, no people, no bottle or product at any time. No text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086892849-830v81sb3cq.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pipe_working",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
+ },
+ {
+  "t": "2026-12-24 04:41:52",
+  "taskId": "gen_75df1c48190f42deab6d",
+  "usd": 0.2,
+  "fail": false,
+  "request": {
+   "model": "revana/seedance-2.0-mini",
+   "input": {
+    "prompt": "Recreate reference image 1 exactly as the first frame, then: white dry granules keep falling in a thin steady stream from the open bottle neck into the drain, and the small pile grows slightly. The hand in the yellow rubber glove keeps the same one grip on the bottle and holds it steady; the bottle does not turn, so no label ever comes into frame. The camera pushes in slightly. One continuous shot, no cuts. Only one hand is in frame the whole time. No water, no text, no captions, no logos.",
+    "aspect_ratio": "9:16",
+    "image_urls": [
+     "https://tempfile.redpandaai.co/kieai/11799406/liapu/1798086894453-aj3hxr4r2mi.png"
+    ],
+    "resolution": "720p",
+    "duration": 4,
+    "audio": false
+   }
+  },
+  "label": "clip_pour",
+  "quoted_usd": 0.2,
+  "attempts": 1,
+  "error": null
+ }
+]

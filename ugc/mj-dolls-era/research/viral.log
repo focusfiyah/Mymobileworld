@@ -1,0 +1,9 @@
+  #giftideas: 0 videos
+  #tiktokshopchristmas: 0 videos
+  #tiktokshopholidayhaul: 0 videos
+  #giftsforher: 0 videos
+BLOCKED_OR_EMPTY: the viral board (every hashtag page) came back empty. Treat this as a FAILED tool, not as 'no videos exist'.
+  Next, on your own (do not wait to be asked): open the same page in camofox (camofox_create_tab on
+  https://www.tiktok.com/tag/<tag> or the shop/search URL, wait ~5 s, scroll, read a[href*='/video/']),
+  then `tiktok.py video <links> --no-media` for the stats. If camofox fails too, try the Playwright MCP,
+  then agent-reach. Report what each tool returned. See SKILL.md Rules, 'Empty = blocked'.

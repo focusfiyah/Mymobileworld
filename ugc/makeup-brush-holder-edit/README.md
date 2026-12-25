@@ -1,6 +1,6 @@
 # Makeup Brush Holder Organizer with Lid (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty, checked 2026-11-18). $0 so far.
+Status: CLOSED 2026-12-11, no video made, $0. Grace never uploaded footage (Originals folder still empty 2026-12-11; no Telegram-quality draft was ever cut for this product). Grace said "Forget about the originals" (group msg 1183); Ralph tapped "Yes, mark done" on the assumption a draft existed. No ✅ sent: there is nothing in Drive to call done. Reopen if Grace sends footage.
 - Product: "Clean girl" Makeup Brush Holder Organizer with Lid, 360 Rotating, Dustproof, vanity/bathroom counter (also a toothbrush holder).
 - Request: Grace, Telegram group -5234107715 msg 586 (asked for a Drive folder for her ORIGINAL videos for an edit).
 - Drive: https://drive.google.com/drive/folders/1W1La2seYDi7_s0gwbtXzC0BPTEVLIqTG (anyone-with-link editor), Originals 1d3h06Ayq4KLt4TXcPjbJ2BlewVYbS0lO.

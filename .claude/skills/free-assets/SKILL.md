@@ -1,6 +1,6 @@
 ---
 name: free-assets
-description: Ralph's list of free sources for stock video clips, photos, music, sound effects, emoji and overlay art, with what each is good for and the licence check before use. Use when any job, client ad (Grace), Day One AI video or personal project needs b-roll, a stock photo or sticker, background music, a sound effect, an emoji, a room background for a still or clip, or when Ralph says "b rolls", "archive.org", "resources", "free stock", "Mixkit", "Pixabay", "Pexels", "different rooms", "room backgrounds", "where do we get a sound/clip/photo". For generating media with AI use ugc-product-ad or media-use; for HyperFrames catalog assets use media-use.
+description: Ralph's list of free sources for stock video clips, photos, music, sound effects, emoji and overlay art, with what each is good for and the licence check before use. Use when any job, client ad (Grace), Day One AI video or personal project needs b-roll, a stock photo or sticker, background music, a sound effect, an emoji, a room background for a still or clip, or when Ralph says "b rolls", "archive.org", "resources", "free stock", "Mixkit", "Pixabay", "Pexels", "Openverse", "different rooms", "room backgrounds", "where do we get a sound/clip/photo". For generating media with AI use ugc-product-ad or media-use; for HyperFrames catalog assets use media-use.
 ---
 
 # Free assets
@@ -18,6 +18,7 @@ Add a source here when he gives one; check this list before paying for generatio
 | Pexels | room backgrounds | Needs `PEXELS_API_KEY` (env var). Pexels License: free commercial use, no attribution. |
 | Pixabay | room backgrounds, isolated photos (stickers) | Needs `PIXABAY_API_KEY` (env var); an invalid key returns HTTP 400. Photos may carry a brand logo: remove it by masking and inpainting, never a flat fill (Wag Bag r4). |
 | StockSnap | isolated photos | Page can 403; the files load from `cdn.stocksnap.io/img-thumbs/960w/<ID>.jpg`. |
+| Openverse API (added 2026-12-06) | CC-licensed and public-domain photos and sound effects/music from Flickr, Wikimedia, Freesound and more; no key | `https://api.openverse.org/v1/images/?q=<words>&license_type=commercial` (or `/v1/audio/`); each result has `license`, `license_version`, `source`, `url` and a ready `attribution` line. Tested 2026-12-06: "city night" 240 images, "whoosh" 240 audio (CC0 Freesound). CC0/PDM: no credit. BY and BY-SA: copy the result's `attribution` line into the video description and the job README (credit line); BY-SA also shares alike. Never use NC or ND results in a monetized or edited video (filter `license_type=commercial,modification`). Openverse indexes other sites: check the item on its source page before use. |
 | Day One AI sound folder (focusfiyah/Dayone-ai, assets, sfx) | CC0 click and transition sounds | Licence is the LICENSE.md file in that folder. |
 
 Pexels was tried for a portable generator sticker on 2026-10-06 and had nothing usable.

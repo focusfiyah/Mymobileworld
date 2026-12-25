@@ -7,7 +7,7 @@ usage: python3 handoff/live_rules.py   -> prints a hosted URL. Then, in the sess
   1. Composio GOOGLEDRIVE_UPLOAD_FROM_URL (account googledrive_lin-ernst), source_url = that URL,
      name = "Ralph standing rules (live)", mime_type = application/vnd.google-apps.document
   2. read the new doc back (Google Drive connector read_file_content) and check the new rule is in it
-  3. trash the old doc (Drive connector trash_file) so exactly one doc has that title; put the new id in LIVE_DOC.txt
+  3. trash the old doc with Composio GOOGLEDRIVE_TRASH_FILE (account googledrive_lin-ernst; the Drive connector's trash_file is refused on docs Composio made, tested 2026-12-06) so exactly one doc has that title; put the new id in LIVE_DOC.txt
 """
 import os, pathlib, requests
 

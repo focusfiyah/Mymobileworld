@@ -1,0 +1,15 @@
+LAPTOP CARD: Tiger Eye Necklace (2026-12-05)
+Goal: make 11 Google Flow clips of Ralph's AI twin wearing the tiger eye necklace (Video A = A1-A5, Video B = B1-B6), one clip per prompt in PROMPTS.txt.
+Inputs: G:\My Drive\Laptop handoff\tiger-eye\in\  (PROMPTS.txt, necklace_ref.jpg, room_A.jpg, room_B.jpg)
+  + the reference sheet from G:\My Drive\Ralph AI Assets\ "CURRENT - Reference Sheet v3 - athletic, flat stomach.jpg" (or pick it from the Flow library if it is already there).
+Do:
+ 1. Copy the 4 images into Documents\AZ sessions\tiger-eye\in (Flow refuses files on the G: Drive mount) and upload them ONCE through Flow's file input; after that pick them from the Flow library.
+ 2. Flow settings for every clip: Ingredients to Video, Veo 3.1 Lite, 9:16, x1 (10 credits). Ingredients in this order: 1 reference sheet, 2 necklace_ref.jpg, 3 room_A.jpg for A1-A5 / room_B.jpg for B1-B6. If Flow allows a 4th ingredient, add nothing else.
+ 3. Paste each prompt from PROMPTS.txt exactly (clipboard + Ctrl+V), one clip per prompt, in order A1..A5, B1..B6.
+ 4. Download each clip at 1080p (clip > More options > Download media > 1080p Upscaled). Name them A1.mp4 ... B6.mp4.
+ 5. Look at each clip once: if the necklace is clearly a different necklace (metal chain, rope chain, cut/teardrop stone), the face is not him, or the line is cut off, note it in HANDOFF.md. Do NOT remake anything yourself.
+Credits: 11 clips x 10 = 110 Flow credits. Hard cap 110 for this card; any remake waits for Ralph to OK it in this laptop session. A failed Flow clip is refunded.
+Keep: 9:16, the clip's own audio, no text, no logos added.
+Save to: G:\My Drive\Laptop handoff\tiger-eye\out\  (A1.mp4 ... B6.mp4)
+Then write HANDOFF.md in that out folder: which clips were made, credits before and after, anything that failed or looked wrong.
+Do not post anything or spend money beyond the 110 Flow credits. When done, tell Ralph: "type laptop done in the cloud session".

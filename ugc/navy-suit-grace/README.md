@@ -1,0 +1,4 @@
+# Navy 3-piece suit, Grace version (faceless re-edit of ralph/suit-twin)
+Status: 2026-12-17 01:40 UTC DONE V2. Grace (Telegram msg 1334): "Why is the suit a different color here?" on the S4 street shot (jacket read grey, no navy lapels). V2 drops S4 + the line "Jacket and jeans on Friday." (cut from the same VO, $0; CUT_VERSION=V2 python3 cut/build_cut.py, shots_v2.json, vo/voiceover_v2.mp3). Drive folder https://drive.google.com/drive/folders/1K89eB4B72roy7AY3yqV6fGA2ret5fO0T : CURRENT - Navy suit V2 (no music / music), V1 in Older versions. Grace got the V2 no-music link (reply to 1334); V2 done message to Ralph. $0 cash.
+- Footage: ralph/suit-twin/clips (restore: python3 tools/media/media.py get ralph/suit-twin <links.json>). Crops: tools/crops.sh (tops from tools/chin.py, MediaPipe chin line + tiled search for small faces). Storyboard: tools/storyboard.py.
+- Script: scripts.md (H077). Research: research/. Plan: BOOK.md. Gates: GATES.md. Removed: REMOVED.md.

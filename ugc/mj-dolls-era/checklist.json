@@ -1,0 +1,136 @@
+{
+ "created": "2026-12-03",
+ "product_type": "other",
+ "scripts": [
+  "scripts.md"
+ ],
+ "vo_lines": [],
+ "playbook": {
+  "proof": [
+   "research/playbook_notes.md"
+  ],
+  "note": "grace/PLAYBOOK.md read this job; list the rules applied (house rules, structure, CTA, hooks, pacing)"
+ },
+ "coach_research": {
+  "proof": [
+   "research/coach_research.md",
+   "research/shop/shop-michael-jackson-doll.json",
+   "research/tag_ranked.txt"
+  ],
+  "note": "tiktok-shop-coach output files: discover/tag/shop on the product keyword AND `video` on the top 3 shop videos"
+ },
+ "viral_board": {
+  "proof": [
+   "research/viral/viral-2026-12-03.json"
+  ],
+  "note": "tiktok.py viral output (viral-<date>.json) for the product's category, from this job"
+ },
+ "product_facts": {
+  "proof": [
+   "research/product_facts.md",
+   "product_truth.json"
+  ],
+  "note": "file with every claim and its source (listing, box, brand site)"
+ },
+ "hooks": {
+  "proof": [
+   "research/hooks.md"
+  ],
+  "note": "file with 3 hook options per video: spoken line AND on-screen text, each modeled on a named winner"
+ },
+ "humanizer": {
+  "proof": [
+   "research/humanizer_report.md"
+  ],
+  "note": "Humanizer report on the FINAL script + captions (tells found, what changed)"
+ },
+ "readability": {
+  "proof": [
+   "research/readability_v1.txt"
+  ],
+  "note": "tiktok.py readability output for each script (grade must be <= 6)"
+ },
+ "audience": {
+  "proof": [
+   "research/audience.md",
+   "research/audience/voc.md",
+   "research/audience/comments.md"
+  ],
+  "note": "research/audience.md from `grace/audience.py` data + verbatim voice-of-customer quotes: Who, Pain point experience, Communication style, What it means for the script (Ralph 2026-10-05)"
+ },
+ "research": {
+  "proof": [
+   "research/RESEARCH.md"
+  ],
+  "note": "research/RESEARCH.md in Grace's research workflow (grace/research/TEMPLATE.md): 7 sections, overall verdict, the 4 selling roles with hook options per role, library ids first (Ralph + Grace 2026-11-02)"
+ },
+ "line_sources": {
+  "proof": [
+   "research/line_sources.md"
+  ],
+  "note": "file showing the source of every script line (coach data / playbook / psychology / research)"
+ },
+ "public_data": {
+  "proof": [],
+  "note": "research/public_data.md from `python3 tools/public_apis/lookup.py job <JOB> \"<product words>\"`: Open Food/Beauty Facts lookup + openFDA recall check, read before the script; only when product_type is food, supplement or skincare (Ralph 2026-11-10)"
+ },
+ "creator_pathway": {
+  "proof": [
+   "research/creator_pathway.md"
+  ],
+  "note": "research/creator_pathway.md: Creator Pathway round 3 used on this job (Ralph 2026-11-30: 'make sure it's a rule ... especially for Grace's videos, that it's being used'): Lane, Product screen, Template (#N name from grace/research/TEMPLATE_PICKER.md, not BLOCKED), Authority, Pre-script checklist, Violation check (every risky word the gate finds in the script listed with what was done); see check_creator_pathway"
+ },
+ "line_audit": {
+  "proof": [
+   "research/line_audit.md"
+  ],
+  "note": "research/line_audit.md: Grace script method (PLAYBOOK \u00a74, 2026-11-09), per script: Buyer, Pain, Connection, Outsider test, Common enemy, Contradiction check, Pain points <= 3, Selling points <= 3, every line GREEN/YELLOW (RED lines cut), repetition pass"
+ },
+ "compare": {
+  "proof": [],
+  "note": "tiktok.py compare <top winner> <our cut> output, after the final cut, and what was fixed"
+ },
+ "text_overlay_ok": "HofR versions keep the on-screen hook text (Ralph 2026-10-29: 'for HofR we are going to keep on screen text'); this is a HofR video (Ralph tapped House of Rameau 2026-12-03)",
+ "book_ok": {
+  "by": "Ralph",
+  "date": "2026-12-03",
+  "quote": "Tapped \"Approve $2.28 (Recommended)\", rooms \"My Gemini app, $0\", white doll \"1988: Wore the white suit and fedora in the Smooth Criminal short film and Moonwalker\" (2026-12-03)",
+  "total": 2.28,
+  "sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1",
+  "spent_at_approval": 0.0
+ },
+ "budget_extra": [
+  {
+   "usd": 0.17,
+   "what": "S7 Christmas group from Gemini still, Revana Seedance Mini 5 s",
+   "by": "Ralph",
+   "quote": "Revana start frame, $0.25 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  },
+  {
+   "usd": 0.01,
+   "what": "S7 xmas: Revana reserve margin (cap $0.26 on a $0.25 quote)",
+   "by": "Ralph",
+   "quote": "Revana start frame, $0.25 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  },
+  {
+   "usd": 0.5,
+   "what": "V5 group clips: five deep + ending, Revana Seedance 2.0 Mini 5 s each",
+   "by": "Ralph",
+   "quote": "Run both, $0.50 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  },
+  {
+   "usd": 0.25,
+   "what": "V5 car clip, Revana Seedance 2.0 Mini 5 s from Ralph's Gemini picture",
+   "by": "Ralph",
+   "quote": "Gemini pic + Revana, $0.25 (Recommended)",
+   "date": "2026-12-03",
+   "book_sha256": "ba1057d2410576615afc7fd3f1e1f5557f6baf6844bc59a503e25666bf1a2ab1"
+  }
+ ]
+}

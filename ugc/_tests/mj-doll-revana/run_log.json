@@ -1,0 +1,11 @@
+{
+ "id": "gen_7a7a14c75be64e5dac81",
+ "status": "failed",
+ "cost_usd": 0,
+ "error": {
+  "code": "content_policy",
+  "message": "The model withheld the result because it looked like copyrighted or third-party material, such as a known character, brand, artwork or someone else's likeness. Change the prompt or the pictures away from it; a picture can be refused this way whatever the prompt says. You were not charged.",
+  "retryable": false,
+  "reason": "copyright"
+ }
+}

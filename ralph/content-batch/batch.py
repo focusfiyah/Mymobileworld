@@ -28,7 +28,12 @@ HEAD = ("Vertical 9:16 talking-head video, 8 seconds. Image 1 shows the man: sam
         "Image 3 is the room he is in: the whole background is that room only. Image 1 is only for his face; its plain grey backdrop and anything from the place it was taken never appear.")
 ACCENT = ("Accent: US English only, a natural General American accent from the first word to the last, including short words like \"A\" or \"B\". "
           "No British, Indian, Canadian, Australian or any other accent, and the accent never changes mid-line.")   # Ralph 2026-11-23: R3_3 came back with an Indian accent
-TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. "
+FACE_LOCK = ("Face lock: he is the exact man in the reference images in every frame: same face shape and width, same eyes, nose, lips and ears, "
+             "smooth bald head, same rimless glasses, same beard shape, length and colour as the reference sheet. Never slimmer, wider, older or younger, never restyled.")
+# Default keeps the grey at the chin (Ralph 2026-12-06). Only when Ralph says "no grey" for a video/job, use FACE_LOCK_NO_GREY for that job alone.
+FACE_LOCK_NO_GREY = FACE_LOCK.replace("same beard shape, length and colour as the reference sheet", "same beard shape and length as the reference sheet, beard all black with no grey")
+# Ralph 2026-12-06 (tapped "Yes, save it"): in EVERY twin prompt on every tool, before the spoken line (TAAFT reads text after the line aloud)
+TAIL = ("Bright, even daylight, natural colours, sharp face, real skin texture. He moves naturally, blinks and breathes. No counting on fingers, no pointing. No jewelry, no rings, no watch. "
         "No music, no sound effects, no captions, no on-screen text, no brand names or logos anywhere, no other people.")
 
 
@@ -64,7 +69,7 @@ def kit(week):
             src = HERE / week / "rooms" / key / pk["file"]; im = Image.open(src).convert("RGB"); im.thumbnail((1600, 1600))
             room = f"{key}_room.jpg"; im.save(o / room, quality=90)
             line = s["line"].replace("KIT", "kit")             # Veo spells capitalised keywords letter by letter
-            p = f"{HEAD}\nRoom: he is in {pk['desc']}.\nShot: {ANGLES[s['angle']]}\nHe says, in a warm, clear American male voice at a quick, upbeat pace with no pauses between sentences, exactly: \"{line}\"\n{ACCENT}\n{TAIL}"
+            p = f"{HEAD}\n{FACE_LOCK}\nRoom: he is in {pk['desc']}.\nShot: {ANGLES[s['angle']]}\nHe says, in a warm, clear American male voice at a quick, upbeat pace with no pauses between sentences, exactly: \"{line}\"\n{ACCENT}\n{TAIL}"
             out.append({"shot": key, "angle": s["angle"], "line": s["line"], "room": room, "room_source": pk["url"], "prompt": p})
             (o / f"prompt_{key}.txt").write_text(p)
         json.dump(out, open(o / "kit.json", "w"), indent=1); print("KIT", t["id"], len(out))

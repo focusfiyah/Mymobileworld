@@ -1,0 +1,1 @@
+{"hook": ["A shop pays you $100.", "5 photos or 1 AI video?"], "plan": [[0, 2.05, "title", null, 0, 0], [2.05, 3.85, "split", "card:text:A|5 clean product photos", 0, 200], [3.85, 3.9, "full", null, 0], [3.9, 9.65, "split", "card:text:B|1 AI video, same price", 0, 150], [9.65, 9.7, "full", null, 0], [9.7, 99, "split", "card:text:FOLLOW|then comment A or B", 0, 0]], "pops": []}

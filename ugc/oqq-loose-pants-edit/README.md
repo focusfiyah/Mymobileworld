@@ -1,6 +1,6 @@
 # OQQ Women's Casual High-Waisted Loose Pants (Grace edit, 2026-11-18)
 
-Status: waiting on Grace's original video (Originals folder empty, checked 2026-11-18). $0 job (her footage, no paid steps planned).
+Status: STOPPED 2026-12-11, no edit made, $0. Grace (group msg 1183): "Forget about the originals"; Ralph tapped "Yes, mark done" via the Telegram check session. But no footage of this product ever arrived (no Telegram video, Originals folder empty on 2026-11-18, 2026-11-19 and 2026-12-11), so there is no cut to mark CURRENT and no ✅ was sent. Drive folder unchanged: CURRENT - OQQ pants V1.mp4 is still the October AI ad. Reopen only if Grace sends footage.
 - Product: OQQ Women's Casual High-Waisted Loose Pants, side hidden pocket, straight leg. Facts: ../oqq-wide-leg-pants/research/product_facts.md (high waist, tonal side hidden pocket under the waistband that holds a phone upright, front seam line, fitted hip then wide straight leg to a full-length hem).
 - Request: Grace, Telegram group -5234107715 msg 586 (2026-11-18), batch; she adds her ORIGINAL videos for an edit.
 - Brief (msg 559, last batch): 7-20 s, silent (she adds music), show every product feature.

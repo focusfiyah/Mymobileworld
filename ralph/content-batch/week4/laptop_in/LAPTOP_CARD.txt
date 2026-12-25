@@ -1,0 +1,32 @@
+LAPTOP CARD: twin-w4 Flow clips (2026-12-04)
+
+Goal: make the 12 week 4 AI twin clips (R4_1 ... R6_4) in Google Flow with Ralph's account, using the Claude in Chrome extension, and save them to Drive. Ralph is not at the laptop, so work on your own and only stop for the things listed under "Stop and ask".
+
+Inputs: G:\My Drive\Laptop handoff\twin-w4\in\
+  - 1_ralph_face_plain.jpg (image 1 in EVERY clip)
+  - 2_ralph_reference_sheet.jpg (image 2 in EVERY clip)
+  - R4_1_room.jpg ... R6_4_room.jpg (image 3, one per clip)
+  - PROMPTS.txt: one block per clip with its file name, its 3 images in order, and the exact prompt.
+  If the G: drive is not there, download the in folder from https://drive.google.com/drive/folders/1r06s5f-cDfFP2x7BHTgaH6s5qJvzADHR into C:\Users\ralph\Desktop\AZ sessions\twin-w4\in
+
+Settings (same as the money mule Flow run in this folder; reuse that session's MEMORY notes):
+  - Flow, new project "Twin week 4". Ingredients to Video, model Veo 3.1 Lite (about 10 credits a clip; never pick a pricier model), 9:16, 1 output per prompt.
+  - Read the credit count before the first clip and after the last one.
+
+Do:
+  1. Upload all 14 images into the Flow project ONCE. Try the extension's file upload first. It timed out 6 times last run: if it fails twice, stop trying and send Ralph ONE message: "Drag the 14 pictures from twin-w4\in into the Flow window", then wait. After that, pick images from the project's library for every clip; never upload again.
+  2. For each of the 12 blocks in PROMPTS.txt, in order: add images 1, 2, 3 in that order, paste the prompt EXACTLY (no edits, no shortening), generate, wait, download at 1080p and save it as the block's file name (R4_1.mp4 etc.).
+  3. Look at each clip once before moving on: a man (bald, rimless glasses, black t-shirt) talking in the right room, about 8 s, with sound. If Flow refused or the clip is clearly broken (wrong person, no sound, black), write it down and move on. Do NOT remake it.
+  4. Copy all mp4 files to G:\My Drive\Laptop handoff\twin-w4\out\ (or upload them to https://drive.google.com/drive/folders/18Fl5HV2BVODCZ_0F5q8IEB1y1wrw_Tab).
+  5. Write HANDOFF.md in that out folder: credits before and after, one line per clip (made / refused / looks wrong + why), anything that failed and how you got past it.
+
+Keep: Flow's own output as it is (1080x1920, its length and its audio). No editing, no text, no trimming: the cloud session does voice, pace, cards and QC.
+
+Hard limits:
+  - At most 12 generations = about 120 credits. No redos, no extra outputs, no other models, without Ralph's OK.
+  - Do not post anything, do not buy anything, do not change Flow or Google account settings.
+  - Do not click Claude permission pop-ups yourself.
+
+Stop and ask Ralph (one short message) only if: the upload fails as in step 1, Flow asks for payment or shows fewer than 120 credits, or Flow logs out.
+
+When done, tell Ralph: "Week 4 clips are in Drive. Type laptop done in the cloud session."

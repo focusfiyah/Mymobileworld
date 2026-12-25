@@ -6,3 +6,4 @@
 - 2026-10-24: broll MCP (archive.org public-domain b-roll, github.com/edigeh/broll-mcp) added as a source. Ralph: "Use this when we are editing and need b rolls".
 - 2026-10-27: Mixkit music + sound effects licences read and recorded; how to read the licence text and that envato preview links are paid. Ralph's AI on Autopilot explainer needed music.
 - 2026-11-06: one room per video and one saved room per kind of setting (Mymobileworld grace/rooms/), replacing "each video has its own rooms". Grace: "Like all videos for kitchen should be the same kitchen used"; Ralph tapped "Yes, save it".
+- 2026-12-06: Openverse API added as a source (Ralph picked it from the animation repos list); credit-line rule for CC BY.
