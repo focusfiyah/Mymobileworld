@@ -4,7 +4,7 @@ W,H=1080,1920
 def rd(f,ss,t):
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(t),'-i',f,'-vf',f'fps=30,scale={W}:{H}','-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
     return np.frombuffer(r,np.uint8).reshape(-1,H,W,3)
-F=rd('stock/9787494.mp4',0.6,4.2);g=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in F]
+F=rd('stock/9787494.mp4',0.6,5.6);g=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in F]
 q=np.float32([[490,377],[728,226],[1080,834],[850,925]]) # TL TR BR BL at t=.6
 Q=[q]
 m=np.zeros_like(g[0]);cv2.fillConvexPoly(m,q.astype(int),255);m=cv2.dilate(m,np.ones((41,41)))

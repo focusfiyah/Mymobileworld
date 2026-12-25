@@ -6,3 +6,26 @@
 - 6174610 lounge https://www.pexels.com/video/two-women-drinking-cocktails-in-the-bar-6174610/
 - 41412854 lounge https://www.pexels.com/video/energetic-nightclub-dj-performance-41412854/
 - 18138660 ride https://www.pexels.com/video/arabian-city-nights-18138660/
+- 8688888 long version https ://www.pexels.com/video/people-having-a-party-8688888/
+- 8041944 long version https ://www.pexels.com/video/video-of-a-live-bands-8041944/
+- 37742072 long version https ://www.pexels.com/video/joyful-beach-gathering-with-friends-toasting-37742072/
+- 37742038 long version https ://www.pexels.com/video/friends-celebrating-on-a-tropical-beach-swing-37742038/
+- 37742040 long version https ://www.pexels.com/video/celebratory-toast-under-sunny-gazebo-37742040/
+- 9644014 long version https ://www.pexels.com/video/group-of-friends-dancing-together-9644014/
+- 41731735 long version https ://www.pexels.com/video/skilled-bartender-crafting-a-stylish-cocktail-41731735/
+- 27890281 long version https ://www.pexels.com/video/a-bartender-pouring-a-drink-into-a-glass-27890281/
+- 20436209 long version https ://www.pexels.com/video/at-the-disco-club-20436209/
+- 19811180 long version https ://www.pexels.com/video/brisbane-city-at-night-19811180/
+- 6271560 long version https ://www.pexels.com/video/having-a-toast-6271560/
+- 3402684 long version https ://www.pexels.com/video/a-girl-tossing-her-glass-with-friends-in-a-party-3402684/
+- 6395966 long version https ://www.pexels.com/video/people-taking-pictures-in-a-party-6395966/
+- 5847919 long version https ://www.pexels.com/video/friends-toasting-with-beer-5847919/
+- 7804458 long version https ://www.pexels.com/video/people-taking-a-group-photo-7804458/
+- 5834556 long version https ://www.pexels.com/video/video-of-yellow-taxis-on-the-road-5834556/
+- 5834565 long version https ://www.pexels.com/video/video-of-yellow-taxis-on-the-road-5834565/
+- 7224313 long version https ://www.pexels.com/video/a-businesswoman-sitting-in-the-back-of-a-moving-car-7224313/
+- 10039341 long version https ://www.pexels.com/video/women-waving-their-balloons-while-sitting-at-the-poolside-10039341/
+- 35340079 long version https ://www.pexels.com/video/vibrant-concert-crowd-with-cellphone-lights-35340079/
+- 7645463 long version https ://www.pexels.com/video/females-eating-doughnut-and-drinking-beer-7645463/
+- 29025308 long version https ://www.pexels.com/video/dynamic-night-aerial-view-of-city-skyline-29025308/
+- 8388358 long version https://www.pexels.com/video/woman-posing-inside-the-vehicle-8388358/

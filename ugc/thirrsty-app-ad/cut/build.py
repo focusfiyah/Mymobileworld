@@ -25,8 +25,8 @@ def write(name,frames):
     while n<N: p.stdin.write(f.tobytes());n+=1
     p.stdin.close();p.wait();print(name,n,flush=True)
 # ---- app screen: crop the status bar, sharpen, hide private bits
-REC='ref/app_rec_1016.mp4'; SW,SH=340,694
-def app(ss,t,sp=1.0): return rd(REC,ss,t,f"crop=340:694:0:40",SW,SH,sp)
+REC='ref/app_rec_hd.mp4'; SW,SH=680,1388  # Drive original 592x1280; 2x the 340x694 units used below
+def app(ss,t,sp=1.0): return rd(REC,ss,t,f"crop=592:1208:0:70,scale={SW}:{SH}:flags=lanczos",SW,SH,sp)
 def rr(w,h,r):
     m=np.zeros((h*2,w*2),np.uint8); r*=2
     cv2.rectangle(m,(r,0),(w*2-r,h*2),255,-1);cv2.rectangle(m,(0,r),(w*2,h*2-r),255,-1)
@@ -34,7 +34,7 @@ def rr(w,h,r):
     return cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)/255
 def device(scr,pw):
     ph=int(pw*SH/SW); b=int(pw*.028); s=cv2.resize(scr,(pw,ph),interpolation=cv2.INTER_LANCZOS4)
-    s=np.clip(s.astype(np.float32)*1.6-cv2.GaussianBlur(s,(0,0),1.8).astype(np.float32)*.6,0,255)
+    s=np.clip(s.astype(np.float32)*1.3-cv2.GaussianBlur(s,(0,0),1.3).astype(np.float32)*.3,0,255)
     s=np.clip((s/255)**.88*255*1.06,0,255)
     ow,oh=pw+2*b,ph+2*b; r=int(pw*.13)
     out=np.zeros((oh,ow,3),np.float32); out[:]=(70,112,148); rim=rr(ow-6,oh-6,r+b-3)[...,None]; out[3:-3,3:-3]=out[3:-3,3:-3]*(1-rim)+np.float32((12,10,10))*rim
@@ -142,8 +142,8 @@ def qr():
     import qrcode
     d=D('qr'); n=int(round(d*FPS)); bg=b(2.4,min(d,.9),.5); fr=app(234.4,.2)[0].copy()
     # outside the popup is blurred (name + email); the QR is swapped for one that opens thirrsty.com; id line hidden
-    w=(fr.min(2)>225).astype(np.uint8); w=cv2.morphologyEx(w,cv2.MORPH_CLOSE,np.ones((25,25))); N,_,st,_=cv2.connectedComponentsWithStats(w); i=1+int(np.argmax(st[1:,4])); x,y,ww,hh=st[i,:4]
-    up=3; big=cv2.resize(fr,(SW*up,SH*up),interpolation=cv2.INTER_LANCZOS4); top=int((y-72)*up)
+    w=(fr.min(2)>225).astype(np.uint8); w=cv2.morphologyEx(w,cv2.MORPH_CLOSE,np.ones((51,51))); N,_,st,_=cv2.connectedComponentsWithStats(w); i=1+int(np.argmax(st[1:,4])); x,y,ww,hh=[int(round(v/2)) for v in st[i,:4]]
+    up=3; big=cv2.resize(fr,(340*up,694*up),interpolation=cv2.INTER_LANCZOS4); top=int((y-72)*up)
     keep=big[top:int((y+hh+34)*up),int(8*up):int(332*up)].copy(); big=cv2.GaussianBlur(big,(0,0),26); big[top:top+keep.shape[0],int(8*up):int(332*up)]=keep
     q=qrcode.QRCode(border=2,box_size=20,error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://thirrsty.com'); q.make(); im=np.array(q.make_image().convert('RGB')); im=cv2.resize(im,((ww-10)*up,(hh-10)*up),interpolation=cv2.INTER_AREA)
     cv2.rectangle(big,((x+4)*up,(y+4)*up),((x+ww-4)*up,(y+hh-4)*up),(255,255,255),-1); big[(y+5)*up:(y+5)*up+im.shape[0],(x+5)*up:(x+5)*up+im.shape[1]]=im
@@ -157,7 +157,7 @@ def disc_bar(): yield from simple(c(11.1,D('disc_bar'),.50),1.0,1.06,g=1.1)
 def golive():
     d=D('golive'); n=int(round(d*FPS)); bg=b(9.1,d,.5,.85); a=app(8.2,d)
     for k in range(n):
-        t=k/FPS; e=1-(1-min(t/.45,1))**3; s=a[k].copy(); s[392:]=0   # nothing below the composer
+        t=k/FPS; e=1-(1-min(t/.45,1))**3; s=a[k].copy(); s[784:]=0; nm=np.zeros(s.shape[:2],np.uint8); nm[420:466,44:352]=255; s=cv2.inpaint(s,nm,5,cv2.INPAINT_TELEA)   # nothing below the composer
         dv,m=device(s,860); o=place(grade(bg[k],b=.9,g=1.15),dv,m,W/2,1080+860*694/340/2-120+(1-e)*1000,sc=1.0+.03*t)
         # pulse ring on the red Go live button (screen ~269,258)
         r=(t-.55)/.55
