@@ -1,0 +1,546 @@
+{
+ "unit": "ugc/thirrsty-app-ad",
+ "repo": "Mymobileworld",
+ "sets": [
+  {
+   "set": 1,
+   "date": "2026-12-25",
+   "files": {
+    "ugc/thirrsty-app-ad/brand/app-store-badge.png": [
+     29577,
+     "97de64825682975f71b2131bb1cf8e063e817057b99e01906ff46610069aba3a"
+    ],
+    "ugc/thirrsty-app-ad/brand/google-play-badge.png": [
+     4904,
+     "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849"
+    ],
+    "ugc/thirrsty-app-ad/brand/logo-hero.png": [
+     803250,
+     "ca0b6ba2f13b9af301717ef4bb39dd5e787cf8efe8120b20a07520a17953c043"
+    ],
+    "ugc/thirrsty-app-ad/brand/logo.png": [
+     957399,
+     "12e82a775f4e58ac37a92d06a78aafeeaed495032fe6dc12b5cb86309a583d6f"
+    ],
+    "ugc/thirrsty-app-ad/cut/b.wav": [
+     105678,
+     "84075993155346fbf5a60f322c04553430ddc811eaaec8098b05ea92c9009377"
+    ],
+    "ugc/thirrsty-app-ad/cut/mus.wav": [
+     6432122,
+     "95e22c4eeaccdbc5b4fd3e291eb7bec6a32925377d737c162a691c094a97c528"
+    ],
+    "ugc/thirrsty-app-ad/cut/mus60.wav": [
+     10944122,
+     "3a06df2b462bfffb9418098f22fcd43166867a859e614680b2faa1d4aa25bd6b"
+    ],
+    "ugc/thirrsty-app-ad/cut/s.wav": [
+     33678,
+     "5b730e14be72015f0db8e981f42a9a77525b8f8a997b592564c9ff123c8a653e"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo.wav": [
+     3216078,
+     "cb57a155c0a1ba61aeb5ec6665363138aefded2757ca037e3fdc2b25e7ea1126"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/0.wav": [
+     212278,
+     "3f80bad1ac4669cc0e1e5fe4ab9b825cbc88e6ff9281aecff4b649ccaf53a12e"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/1.wav": [
+     177310,
+     "c480c4c022166721c88146b28227d7c1624b571fdb8d685f6d703d6d5ce8d523"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/2.wav": [
+     418866,
+     "e81dfa80c1e434064d752e49e111677e0177174fd1fb592cfdfa0113630a5829"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/3.wav": [
+     572130,
+     "0ef21e49669f458bf89acfab2216ab8c69fe308521869356d706d0a346cdb329"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/4.wav": [
+     273646,
+     "34420de19099958f12e5cbbc0885e16a3fa6f25454cf1c6217e84f4ac68859cb"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/5.wav": [
+     627322,
+     "6b6fd72bddb06e6179b0f1f6556ebdd03967cbcfc5f15f5730e98d03b037f47e"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/6.wav": [
+     246086,
+     "c2b9317fdeed463a62701dd3ac0b9bfddc7932c5857cf426470f98b1933284bf"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo/7.wav": [
+     507106,
+     "a56919bfc8cf749125004fe2de4f61c51463fd0fb9ebbae92f0fac6c88148b77"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60.wav": [
+     5472078,
+     "b39e422381056d9a874ff8366e70ff8a48506ded4bc98e293a470e41aff65408"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/0.wav": [
+     257358,
+     "5ff74f5aedfb9fa4cf316439ef8beee4788769ec02c35f664d926a5269cded06"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/1.wav": [
+     156558,
+     "ef49c4b280fa0f9e71cbeec692fb0bee74114e3ae93e12c9a4f8ff0488d835cb"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/10.wav": [
+     526158,
+     "dd69350c482e7aea207442edc98ee8b8b0179e9c5c82f90059c88e0b12b6f2c7"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/11.wav": [
+     404238,
+     "623557b316463e1dd7cfc3a69406da6a50bd87f2d60d12927246504108e1f6e1"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/12.wav": [
+     355278,
+     "1dc2fca96cc33ebb83f9ef414dd0cae0b503750897e67196beaae1f2898d0448"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/2.wav": [
+     494478,
+     "a0e9833eb9f4efeb7746730064ef264a6ab66cea09a4e5773299e056557f2467"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/3.wav": [
+     510798,
+     "aee8a36b5d47a464f40466d18de057c58c485251ac363da562478879f58afaab"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/4.wav": [
+     528078,
+     "49eb07b8de039854874ec55ab4cf5770505b9e2c0760f92f51db2aa4bd95286f"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/5.wav": [
+     516558,
+     "1248346b6ec647977cf71fd2762d8ddc6671182d1abef1309093451ddc1ef861"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/6.wav": [
+     231438,
+     "9bcecf46e8230717ed949e254c1ebb372d716817a66af7761c9d0b1c47c76a29"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/7.wav": [
+     358158,
+     "8a08d4baa1509aa9b04dd68051cf8eaad04e888fd5ec49f7c6694c519a72f4d8"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/8.wav": [
+     362958,
+     "86d269d5136faca914bc7f5bf53e49828d1ea7344a2e7b449e7c19bf143c05b7"
+    ],
+    "ugc/thirrsty-app-ad/cut/vo60/9.wav": [
+     349518,
+     "f3ce0dddf94ef79abaf5fa95f4fca0b498dfc1c65dc75f5a4158ddad00846951"
+    ],
+    "ugc/thirrsty-app-ad/cut/w.wav": [
+     144078,
+     "ffe5ffff6a658021f429796ce17c74c17ee0e128da99bac195a5cc9564329158"
+    ],
+    "ugc/thirrsty-app-ad/final/CURRENT - Thirrsty ad 33s.mp4": [
+     41913848,
+     "6f307ab5550804645a1db51df8eeb377e944ab409012bbb4f79fe68c4458ac6c"
+    ],
+    "ugc/thirrsty-app-ad/final/CURRENT - Thirrsty ad 57s.mp4": [
+     72402062,
+     "dfbd434c5fd7136ce7d23622dcf977117a5797611723d893d49e9da58487ca1d"
+    ],
+    "ugc/thirrsty-app-ad/music/1001.mp3": [
+     4081833,
+     "67471f51bf70588d841a7d800520a6e87113662c49b98b125f88690ee788aada"
+    ],
+    "ugc/thirrsty-app-ad/music/106.mp3": [
+     4915270,
+     "0f330679aeae7d7fe0eb82750cccd75edb19e951b36e021eea4900498fb0063e"
+    ],
+    "ugc/thirrsty-app-ad/music/1062.mp3": [
+     3235884,
+     "c4f9dea6a0a10fca116cd06d3f2cee118cbe47b81257107f9832ca7f896e72e6"
+    ],
+    "ugc/thirrsty-app-ad/music/113.mp3": [
+     4337734,
+     "64cb7e63df01e1ad8ec4f8aaa3142f56a7b6f1df418573107bd9504435df215a"
+    ],
+    "ugc/thirrsty-app-ad/music/1156.mp3": [
+     3520932,
+     "42d90a0ec219b702668db3f41c987e93a09cba6028936d9137a6caf5bf09cd87"
+    ],
+    "ugc/thirrsty-app-ad/music/123.mp3": [
+     3706438,
+     "0f14258702ab3defc346c69fae20fc721aa09e6672b8e275ced48cf7dbd9c05e"
+    ],
+    "ugc/thirrsty-app-ad/music/124.mp3": [
+     4281670,
+     "8b194d167ca8ae4eb45f8c20ea753eabc7d5175f64666ac22b5813facb2d9e40"
+    ],
+    "ugc/thirrsty-app-ad/music/129.mp3": [
+     3649606,
+     "e23d98839e2aa4e4777a45a8413265faab5e4399e9d31f73f5fe9a6080be6acb"
+    ],
+    "ugc/thirrsty-app-ad/music/744.mp3": [
+     4527542,
+     "5610ba37ab13f997f66c0a00ac1943b782d82f5c04ae1b171e40361ce8ef692f"
+    ],
+    "ugc/thirrsty-app-ad/music/770.mp3": [
+     9089894,
+     "8c32497dfe276280c99b8f1433f557050752772185ed0d97d29a1de81c7c6427"
+    ],
+    "ugc/thirrsty-app-ad/ref/app_rec_1016.mp4": [
+     15836758,
+     "8f31797495cf5a0c270cc3520ff726777a4bb20e3eb76dbcee9c0cc462ae4b0c"
+    ],
+    "ugc/thirrsty-app-ad/ref/app_rec_hd.mp4": [
+     71758008,
+     "550be08fed532f097468b190cf97eddb9496f92b9be01b15f87b52c5aa258ea0"
+    ],
+    "ugc/thirrsty-app-ad/ref/promo_beach.mp4": [
+     5269553,
+     "7a6eb87f0a879848ae973b90880e124b717e9d60d8d2e3517f5157254ca2c92d"
+    ],
+    "ugc/thirrsty-app-ad/ref/promo_couple.mp4": [
+     7401786,
+     "676d6e62d25ccfe51e43bbbd37b7ca12ec9cc70b8ab4960993b53c4518377147"
+    ],
+    "ugc/thirrsty-app-ad/ref/promo_timessq.mp4": [
+     12506747,
+     "dd1977bcabe80080a6e7d342645aca55385b3049f8611a9a41f90201e46b24e4"
+    ],
+    "ugc/thirrsty-app-ad/ref/ralph_ref_old.wav": [
+     919278,
+     "21b15d47970fb207ce17e7a638244a6c40010a3025a296792f53766524be2a75"
+    ],
+    "ugc/thirrsty-app-ad/review/poster.jpg": [
+     49820,
+     "31f656849752754ab9bacc644e409545d3bacc040ab25bec2ef976c5b39ade68"
+    ],
+    "ugc/thirrsty-app-ad/review/poster_long.jpg": [
+     75884,
+     "1400ae915f6765e92741e545107ac3e0f501a71275db9685665e02869626f540"
+    ],
+    "ugc/thirrsty-app-ad/review/t0.wav": [
+     250182,
+     "c8be41f81a77a01a4fbb06fdbe79f1fe959a847ee6a7bb3eafd96df555130aa7"
+    ],
+    "ugc/thirrsty-app-ad/review/t1.wav": [
+     180006,
+     "b5e15d84326254d92278b0622427f243cfba35c1938de4b3de79c81efb7fd908"
+    ],
+    "ugc/thirrsty-app-ad/review/t2.wav": [
+     435922,
+     "822ee52e8b9c123df176e273df2bcc9302e4d9fdb621270640c87121c1f56bf5"
+    ],
+    "ugc/thirrsty-app-ad/review/t3.wav": [
+     431244,
+     "ef3d8c8185b76d82a3ebf221fd6ffa0f64685e7a01150e49bd5ece8cf2301ef0"
+    ],
+    "ugc/thirrsty-app-ad/review/t4.wav": [
+     305262,
+     "f5029974cf4a8ae02cbe8c01c1e49285070311e0c8da2a5718f5ba12c1ac1869"
+    ],
+    "ugc/thirrsty-app-ad/review/t5.wav": [
+     488350,
+     "d39051e6a64f47ad730fd3c7cdc43184fc66f66ee64214356f059755223ba581"
+    ],
+    "ugc/thirrsty-app-ad/review/t6.wav": [
+     270504,
+     "dc735917c1a4dd75c3f5708027810f0db76984d6953ccdf5b5012adb5311c206"
+    ],
+    "ugc/thirrsty-app-ad/review/t7.wav": [
+     504858,
+     "6bd0b865477369349c153c0e14163f97e6327fd84eeb64af8a05e2a9e85e22c9"
+    ],
+    "ugc/thirrsty-app-ad/review/thirrsty_long_v1.mp4": [
+     27352622,
+     "61dcce20249c86728cdd5dc765a76e58ffabcb434d68c5f1cf2c407e6ea6ed16"
+    ],
+    "ugc/thirrsty-app-ad/review/thirrsty_v1.mp4": [
+     26691325,
+     "6b22302f119488d9803e545ae67d1caee991769ccf6f89ab7ae2d02a5435eef5"
+    ],
+    "ugc/thirrsty-app-ad/review/thirrsty_v2.mp4": [
+     26502729,
+     "4afc484b4fa856021925bb6fd6d1b29e3cf2df124dbbd084e1243817a6263b6f"
+    ],
+    "ugc/thirrsty-app-ad/review/voice_test.mp3": [
+     320375,
+     "ef8091a045dc2e20c85e6b0111de85654a242ed86f4c9ab11d65f9ef2dc879bd"
+    ],
+    "ugc/thirrsty-app-ad/stock/10039341.mp4": [
+     2339734,
+     "48d7723046c271374e40526c94e20ab8f94be7cbe665a72cc798c500220b9fea"
+    ],
+    "ugc/thirrsty-app-ad/stock/18138660.mp4": [
+     7597533,
+     "fd749f5ba1198e7b2fa95125e21ae53af31d83b4b577a36fa708fbb44cc29670"
+    ],
+    "ugc/thirrsty-app-ad/stock/19811180.mp4": [
+     31149640,
+     "7b3c375ccd66323202105c9a40dd06ba9376214b342b5e7ea40573f31cf93451"
+    ],
+    "ugc/thirrsty-app-ad/stock/20436209.mp4": [
+     30027324,
+     "12b316934d45a411dd891b1fdf3b499dd195d297a5bb6963a04adf5200f66e49"
+    ],
+    "ugc/thirrsty-app-ad/stock/27890281.mp4": [
+     3796659,
+     "bb518df2b70eb6a14eb4eb0c3797ed0723d0b723cddd2bef12523437adbea62c"
+    ],
+    "ugc/thirrsty-app-ad/stock/29025308.mp4": [
+     19701841,
+     "238e8222f71918a576d040d1ff5ee95f9f84d6e1ee878a97f045a5d9db6bfb2d"
+    ],
+    "ugc/thirrsty-app-ad/stock/3402684.mp4": [
+     2700522,
+     "a39cd0cbb83e7b9a86a5c8f121b331a995afe40639496ed48fa99489bcbfa0dc"
+    ],
+    "ugc/thirrsty-app-ad/stock/35340079.mp4": [
+     11728717,
+     "b8aa16112c8fd12ae1f138c47bbf24244634fd094f480b333480342c690775ae"
+    ],
+    "ugc/thirrsty-app-ad/stock/37742038.mp4": [
+     6974585,
+     "1c2913794ee45ae536ac3e90b89f0a8f5efadcce84aea6508c810ef43ea16bca"
+    ],
+    "ugc/thirrsty-app-ad/stock/37742040.mp4": [
+     4956320,
+     "77ecb820bd3c4f8334c9fd584148c71868afce105fd7a6cbde35f45bfce07cbc"
+    ],
+    "ugc/thirrsty-app-ad/stock/37742072.mp4": [
+     9961048,
+     "a2a1c11ae703ed1c4d71d4f72a7af0929a0f39da626f4e51074a06ca59212c92"
+    ],
+    "ugc/thirrsty-app-ad/stock/41412854.mp4": [
+     16587134,
+     "beead32cf8d2b75b20f4fca691cf2532a5bd4e808839eee19997a41225c8ff77"
+    ],
+    "ugc/thirrsty-app-ad/stock/41731735.mp4": [
+     32138253,
+     "c2e599bcc79d3c092b69fda34c3166cb76e70af4f34057b08dd58d2f3ee1ba83"
+    ],
+    "ugc/thirrsty-app-ad/stock/5834556.mp4": [
+     7614193,
+     "67c49fca8af9bf61854dea167b51ec49979165ceb2261b2fdafacf45695e7f51"
+    ],
+    "ugc/thirrsty-app-ad/stock/5834565.mp4": [
+     6383575,
+     "d9da6da3ff0cd7a83ee022af8792285795a61f03354237675e27fee624173245"
+    ],
+    "ugc/thirrsty-app-ad/stock/5847919.mp4": [
+     6826024,
+     "7a0d3090d19175c13453d9caa746a3bc83dab624d1efd2d124ffdd0fc67c86ea"
+    ],
+    "ugc/thirrsty-app-ad/stock/6174610.mp4": [
+     8975619,
+     "51019b9dd456618711728833a6afb30f428c4ec3ae3cbea7b6db2a0d0cb37afd"
+    ],
+    "ugc/thirrsty-app-ad/stock/6271560.mp4": [
+     6008820,
+     "7e96465de4c81be9f399b194536a4b5df6834f513c7bf2ceea823c81cd9f54ef"
+    ],
+    "ugc/thirrsty-app-ad/stock/6395966.mp4": [
+     5761366,
+     "5bc21c0e244dce3b507e8112b66b468a7cc07b7b300f5935b5afe53e5a14e21b"
+    ],
+    "ugc/thirrsty-app-ad/stock/6395970.mp4": [
+     11726023,
+     "4ac5b98ed9afee163e06be1e07ee5f675992c34e0c9922a81c51c5323c2882d4"
+    ],
+    "ugc/thirrsty-app-ad/stock/7224313.mp4": [
+     5541777,
+     "f0d7993a80f05a4c29b32d70bb6bfd741cf13627798c0ef60a258f8e20afc65e"
+    ],
+    "ugc/thirrsty-app-ad/stock/7326651.mp4": [
+     3311520,
+     "d32dd20618fb1f4e8249114cd9f5325bc4111e5451070a68c12e73c2bcdb8f53"
+    ],
+    "ugc/thirrsty-app-ad/stock/7502833.mp4": [
+     10138122,
+     "aa9e8fbc7e8e517101c9ff4983a89adf6c29cd1702300595249dfae33e43d477"
+    ],
+    "ugc/thirrsty-app-ad/stock/7645463.mp4": [
+     8935197,
+     "d6f3b60426e797e9965a7f358478a4dd8c93f773fb2b8efea22a67520b00dda4"
+    ],
+    "ugc/thirrsty-app-ad/stock/7804458.mp4": [
+     11589477,
+     "9185298cd1cf9111f8bce45fd04263fd2a997888145fa1bb7e2bddf9ab189577"
+    ],
+    "ugc/thirrsty-app-ad/stock/8041944.mp4": [
+     7144357,
+     "f651df812acd3c2d0379892193d448a593fec96d678cf15e9eab440df2e9af6f"
+    ],
+    "ugc/thirrsty-app-ad/stock/8388358.mp4": [
+     23350952,
+     "c7e99a50d7087a3a20da596de267afeb565ce4dc2d1d13d6a59b82bf82fae312"
+    ],
+    "ugc/thirrsty-app-ad/stock/8688888.mp4": [
+     8035798,
+     "e782c21f55fad50a7e328ec649f431f351f9439f8048ed9efb7fbefea7af9e27"
+    ],
+    "ugc/thirrsty-app-ad/stock/9644014.mp4": [
+     8991635,
+     "5c737e13e80e41579c1fdc086a57f7801c9081063786e43bd56fae1bda8b2f0b"
+    ],
+    "ugc/thirrsty-app-ad/stock/9787494.mp4": [
+     2601802,
+     "12e0f7dfb30b2a8595b0cb4bd06ea798420265289ecf6a17a5d467c97d4c4eb8"
+    ],
+    "ugc/thirrsty-app-ad/vo/L0.wav": [
+     138318,
+     "e956a9e352d2b7b3874ea7c230e6379bb0612d95326a3bd8ad211987ac895f19"
+    ],
+    "ugc/thirrsty-app-ad/vo/L1.wav": [
+     97998,
+     "4cc7a128ff6c0d161062b1bbe329a00d4b4fc63d10d794f0b1e0e663c76f039a"
+    ],
+    "ugc/thirrsty-app-ad/vo/L2.wav": [
+     243918,
+     "3c7931b10467b793745211abaa3b64401a99059fc333892f1f6480af9aa7e3cb"
+    ],
+    "ugc/thirrsty-app-ad/vo/L3.wav": [
+     238158,
+     "ddb492c9bf57c0722c8e5c6c6500e6d248fe758d93cfde2289e6d726d38f7d07"
+    ],
+    "ugc/thirrsty-app-ad/vo/L4.wav": [
+     172878,
+     "2b6e81856be83e61f7b1cf9cf6ca126a77f49ae839285d0063d0c7e557a43163"
+    ],
+    "ugc/thirrsty-app-ad/vo/L5.wav": [
+     268878,
+     "a615c5d101dc8af8f0b038b1c3eadc846888f12c28ef88036f1a7b978271eda6"
+    ],
+    "ugc/thirrsty-app-ad/vo/L6.wav": [
+     151758,
+     "a5ecd9266f9f4cf45602b88e21572be1bcd5f01a9b08bce7a65dd04de077c00b"
+    ],
+    "ugc/thirrsty-app-ad/vo/L7.wav": [
+     278478,
+     "3b55afad09e3a47bae08c9ce22f9e60fef0065ce1d2b11d1c490777ef0e236fd"
+    ],
+    "ugc/thirrsty-app-ad/vo2/vo/L3.wav": [
+     303438,
+     "1001ab19e159a086caf8070ae14fc60eb91a88dfdb188f4ec253ba435e5aa607"
+    ],
+    "ugc/thirrsty-app-ad/vo2/vo/L5.wav": [
+     334158,
+     "f9aa967703e0d8dfccb4b05f06b09fe0af1120bf91e3997e5aff79e44dba29fd"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L0.wav": [
+     163278,
+     "5e93194638bff52c4c45d96c61d750aede0af999a567df18af7660facd475771"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L1.wav": [
+     92238,
+     "cfa2b1d743086eef0a45bead7d3ada16d9499da125f290fff6df6df67817dab3"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L10.wav": [
+     303438,
+     "d823789bc009a7d5d4a5934fd7212aa26d261999c419dca5382122b22a9aff56"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L11.wav": [
+     257358,
+     "05004cfe251224705116fdef704549e402139288214950d4a7507165eec4ea0d"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L12.wav": [
+     217038,
+     "be07132b76e5db32bd53c2fefdd99c806c331079c7a9093751a7bc19c72fac08"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L2.wav": [
+     289998,
+     "8f6d1f940067c4c4a35dc54f5f70f35feec414e584e48ee7921fd9e3b6d9b8a2"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L3.wav": [
+     284238,
+     "f07fe1b3fe359b6cfef217d18daa94d7b2b9096922cc5f0daf25b4ee96362afd"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L4.wav": [
+     320718,
+     "e5548c3975610c11b140d00a4156f02724a9c0a4e4ecc642fc4efd7bd7fb87a9"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L5.wav": [
+     334158,
+     "b27dad8eb199b3c4cace9cdb0a4462cecf942c6d06939756d480bec406f79162"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L6.wav": [
+     138318,
+     "bc143eaf6833e70b40ac7b674695d5dcc77e5f76dc383663418b598fcab80c9c"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L7.wav": [
+     195918,
+     "c75422b0c6bda3cff56773327884f5cafb3b678ca115998dc0362b5adf5e0845"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L8.wav": [
+     193998,
+     "1dcb7aed8b2304190249a9a31ce1e25eef477713e444ef7fd66711b458994b18"
+    ],
+    "ugc/thirrsty-app-ad/vo60/vo/L9.wav": [
+     190158,
+     "2623a27795d9e97f06361313243bf3947013739b551a6af5e2c5811794cffd4e"
+    ]
+   },
+   "parts": [
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part01.tar",
+     "size": 95000000,
+     "sha256": "2c271eee91357c03e2b212eb9d85e1f8455e8c7caeae256796dbf07842a7d76f",
+     "hosted": "2026-12-25",
+     "drive_id": "1m_z_HWFsDHF41VUfycDIGgZKXNUauQli",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part02.tar",
+     "size": 95000000,
+     "sha256": "267a19ecb558883cef672ac85d4ca848c9dc8e97e1fbd34d7f37b3048d75906d",
+     "hosted": "2026-12-25",
+     "drive_id": "1jEF0vIgQrZmVGkJjMj_QtDR2lcA9wQET",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part03.tar",
+     "size": 95000000,
+     "sha256": "9ea911033f86dcbf6ed47f4fb1307dc0d95aa67e318ebcad11fbae36e86fbe90",
+     "hosted": "2026-12-25",
+     "drive_id": "1Z7Ry8RVe24YD0GizagNrZbX62eFWIP-u",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part04.tar",
+     "size": 95000000,
+     "sha256": "7a22f5acc9ec862ffee0d8db122c413f4eae2d784c4ee5572efeefbb8763034a",
+     "hosted": "2026-12-25",
+     "drive_id": "1t2lmPwDukQI3x3JQWrAHQ-fiqvKchuoX",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part05.tar",
+     "size": 95000000,
+     "sha256": "f88d9dc4a13a1336fa9eabe43bf0a68a44f32bf954c9953514d33d5dbadc071c",
+     "hosted": "2026-12-25",
+     "drive_id": "1LPKLJkBFNdMkaVhXLS88WJ0TPys9Rqkv",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part06.tar",
+     "size": 95000000,
+     "sha256": "df0695f0ceed8db5cacb90c14f24b1bcc9301b680e344710a175a88d4912fc8b",
+     "hosted": "2026-12-25",
+     "drive_id": "1pPTUczVdPtM8tUArV6k1vqvqcq4R4r-_",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part07.tar",
+     "size": 95000000,
+     "sha256": "7900c5872d276f7f13ec183be4ce636e9153da53501017baa0c8af6c1b2b225e",
+     "hosted": "2026-12-25",
+     "drive_id": "1t2vEqVYdnwxyyvgPxienyHFTIAF9qnXK",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    },
+    {
+     "name": "ugc__thirrsty-app-ad.set1.part08.tar",
+     "size": 56346560,
+     "sha256": "e4516ea045f57ee797efc5d46612a15855d81ec008a64c32959db2510bc9d0c4",
+     "hosted": "2026-12-25",
+     "drive_id": "1Zzm0_9PHXUditEQ0F5x2MoqCvAEyOkNa",
+     "drive_folder": "1NsOp6hf4Gph25Rt1reUdQ5CebElmdu2O"
+    }
+   ]
+  }
+ ]
+}

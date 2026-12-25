@@ -52,4 +52,5 @@ Scope: Ralph sees one plan page for a 31 s lifestyle ad for the Thirrsty app wit
   EVIDENCE: 2026-12-25: long 1080x1920 57.00 s, -14.1 LUFS, peak -1.4, no freeze or black (a 0.23 s black at 8.9 s was found and fixed), QR only https://thirrsty.com; cut 2 33.53 s, -14.0 LUFS, no freeze or black
 - [x] C8: Long version words, hook and frames checked
   EVIDENCE: 2026-12-25: whisper hears all 13 lines; hook strip at 10 fps clean, frame sheet of the whole cut seen; location popup, stray frames and logo spinner replaced; earshot 20 of 23, 0 critical, 1 major (house beat, kept)
-- [ ] C6: Ralph OKs the cuts, then Drive upload, media pack, brain session log
+- [x] C6: Ralph OKs the cuts, then Drive upload, media pack, brain session log
+  EVIDENCE: 2026-12-25: "Approved"; both videos in Drive, sha256 equal to local; 8 media parts recorded; brain log written
