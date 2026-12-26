@@ -2,9 +2,9 @@
 
 Our own filming app for Grace (iPhone) and Ralph (Android), inspired by Brooke Hall's IRIS. Open https://shotcam-azariah.netlify.app on the phone.
 
-Status note (2026-12-26, first real use): Grace's 8 bracelet clips (i-love-you-to-the-moon-and-bac-6625-quick) went to a folder in her own Drive through the phone's share menu. Direct upload built and tested on a free Netlify preview (SHOTCAM_LIVE_OK), waiting for Ralph's OK to publish. After that she can send the same clips again from the app.
+Status note (2026-12-26, first real use): direct upload and Freestyle published (6b3043255bd87674138100ee, SHOTCAM_LIVE_OK). Grace's first video (MantraBand bracelet, 8 clips) went from handover to first cut in its own session; not yet tried: sending from the app on her iPhone.
 
-Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle is built and tested but not published yet (held for Ralph's changes, one publish for all). Left: that publish, the pickup line in the hourly Telegram check (gate G8, only Ralph can add it, in that conversation), then one real product on Grace's iPhone, timed (gate G9; link and steps sent to her on Telegram 2026-12-26, message 1559, waiting on her). Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
+Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle live. Left: the pickup line in the hourly Telegram check (gate G8, only Ralph can add it, in that conversation), then one real product on Grace's iPhone, timed (gate G9; link and steps sent to her on Telegram 2026-12-26, message 1559, waiting on her). Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
 
 ## What it does
 - Home: To film, Editing, Ready tabs. New video: paste the product link, pick a kind.
