@@ -34,4 +34,4 @@ Scope: a web page that opens from a link on iPhone and Android, shows a job's sh
   EVIDENCE: 2026-12-26 pillow originals, quick: CUT_OK 7.00 s; Grace's Wag Bag clip, on camera: CUT_OK 14.00 s, 95% script match (3 words differ, read as mishearings of cart/it/and), longest pause 0.25 s; same voice over pillow clips: CUT_OK 14.00 s, 8 shots
 
 - [ ] G8: the hourly check holds the Shot Cam pickup step
-  EVIDENCE: pending
+  EVIDENCE: pending. 2026-12-26: the service refused the change from the Shot Cam session; Ralph must ask for it in the "Overall Telegram check" conversation. Until then the check still forwards Grace's uploads in "Shot Cam takes" to the Shot Cam session, which runs INTAKE.md part 1; new script requests and Ralph's own takes wait for "check Shot Cam".

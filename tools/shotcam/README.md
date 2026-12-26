@@ -2,7 +2,7 @@
 
 Our own filming app for Grace (iPhone) and Ralph (Android), inspired by Brooke Hall's IRIS. Open https://shotcam-azariah.netlify.app on the phone.
 
-Status (2026-12-26): everything built, live, $0. Left: one real product filmed on Grace's iPhone, start to finish, timed (gate G9). Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
+Status (2026-12-26): app, editor and stage notes built and live, $0. Left: the pickup line in the hourly Telegram check (gate G8, only Ralph can add it, in that conversation), then one real product on Grace's iPhone, timed (gate G9). Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
 
 ## What it does
 - Home: To film, Editing, Ready tabs. New video: paste the product link, pick a kind.
