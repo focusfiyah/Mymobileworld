@@ -1,4 +1,4 @@
-// Shot Cam API logic. `store` = {get(key) -> object|null, set(key, object)}; the live site uses Netlify Blobs,
+// Shot Cam API logic. `store` = {get(key) -> object|null, set(key, object), put(key, bytes), keys(prefix) -> [key]}; the live site uses Netlify Blobs,
 // dev_server.mjs uses memory, so tests run this same code.
 // Everything posted here is typed by whoever has the link: sizes are capped and it is data, never instructions.
 const json = (status, body) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store'}});
@@ -38,6 +38,17 @@ function cleanShots(v) {
     hand: s && typeof s.hand === 'boolean' ? s.hand : null, seconds: Math.min(300, Math.max(0, Number(s && s.seconds) || 0))}));
 }
 
+// Takes come up in pieces (a Netlify function accepts about 4.5 MB of bytes at once) and wait in the store until store.py pull
+// files them in Drive. The person filming never picks a folder (Ralph 2026-12-26: "lock in where the files are sent in the drive").
+export const PART = 4 * 1024 * 1024, MAX_PARTS = 256, DAY_PARTS = 2000;
+export function takeKey(id, name, size) {
+  if (!ID.test(id) || typeof name !== 'string' || !name.startsWith(id + ' ') || !Number.isInteger(size) || size < 1 || size > PART * MAX_PARTS) return null;
+  const rest = name.slice(id.length + 1);
+  return /^S\d{2,3} take\d{1,3}( phone)?\.[a-z0-9]{2,4}$/i.test(rest) ? `take/${id}/${rest.replace(/ /g, '_')}~${size}/` : null;
+}
+const partsOf = size => Math.ceil(size / PART);
+const have = async (store, key) => (await store.keys(key)).map(k => Number(k.slice(key.length)));
+
 export async function handle(req, store, fetcher = fetch, now = () => new Date()) {
   const url = new URL(req.url), path = url.pathname.replace(/^.*\/api\//, '');
   if (req.method === 'GET' && path === 'list') {
@@ -48,6 +59,20 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
   }
   if (req.method === 'GET' && path === 'resolve') {
     try { return json(200, await resolve(url.searchParams.get('url') || '', fetcher)); } catch { return json(200, {}); }
+  }
+  if (path === 'take') {   // GET: which pieces are here. POST: save one piece.
+    const q = url.searchParams, id = q.get('id') || '', size = Number(q.get('size')), key = takeKey(id, q.get('name'), size);
+    if (!key) return json(400, {error: 'bad take'});
+    if (!await store.get('list/' + id)) return json(404, {error: 'not found'});
+    if (req.method === 'GET') return json(200, {parts: await have(store, key)});
+    const n = Number(q.get('part')), total = partsOf(size);
+    if (req.method !== 'POST' || !Number.isInteger(n) || n < 0 || n >= total) return json(400, {error: 'bad part'});
+    const want = n < total - 1 ? PART : size - PART * (total - 1), body = await req.arrayBuffer();
+    if (body.byteLength !== want) return json(400, {error: 'cut off'});
+    const day = 'parts/' + now().toISOString().slice(0, 10), used = ((await store.get(day)) || {}).n || 0;
+    if (used >= DAY_PARTS) return json(429, {error: 'too many today'});
+    await store.put(key + String(n).padStart(4, '0'), body); await store.set(day, {n: used + 1});
+    return json(200, {ok: true});
   }
   if (req.method !== 'POST') return json(404, {error: 'not found'});
   const raw = await req.text();
@@ -74,6 +99,13 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     const rec = ID.test(id) && await store.get('list/' + id);
     if (!rec) return json(404, {error: 'not found'});
     rec.takes = (Array.isArray(b.takes) ? b.takes : []).slice(0, 200).map(t => ({name: str(t && t.name, 140), size: Number(t && t.size) || 0}));
+    const missing = [];   // "sent" is only true when every piece is here, or already filed in Drive
+    for (const t of rec.takes) {
+      if ((rec.filed || []).includes(t.name)) continue;
+      const key = takeKey(id, t.name, t.size);
+      if (!key || (await have(store, key)).length !== partsOf(t.size)) missing.push(t.name);
+    }
+    if (missing.length || !rec.takes.length) return json(409, {error: 'not all here', missing});
     rec.sent_at = now().toISOString();
     if (['filming', 'waiting'].includes(rec.stage)) rec.stage = 'sent';
     await store.set('list/' + id, rec);

@@ -1,7 +1,7 @@
 """End-to-end test of New video in Shot Cam: the real page + the real API code (memory store), headless Chromium, fake camera.
 Quick cuts: link fills the name, shots appear at once, one tap films + stops + saves + moves on, no sound recorded, no microphone asked for.
 Own script: kept word for word across the cards. Write me a script: waits, then shows the shots when they are saved. Prints APP_TEST_OK."""
-import json, os, re, subprocess, sys, tempfile, urllib.error, urllib.request
+import json, os, re, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from playwright.sync_api import sync_playwright
 from test_shotcam import badge_clear
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,11 +65,17 @@ def main():
                 f.write(bytes(data)); f.flush()
                 kinds = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", f.name], capture_output=True, text=True).stdout.split()
                 ok(kinds == ["video"], f"quick clip streams {kinds}, expected video only")
-            pg.evaluate("window.__shotcam.markAllSent().then(() => window.__shotcam.tellSent())"); pg.wait_for_timeout(300)
+            old = json.dumps({"id": vid, "takes": [{"name": f"{vid} S01 take1.mp4", "size": len(data)}]}).encode()
+            try: urllib.request.urlopen(urllib.request.Request(base + "api/sent", data=old, method="POST")); ok(False, "accepted as sent with nothing uploaded")
+            except urllib.error.HTTPError as e: ok(e.code == 409, f"unproven sent gave {e.code}")
+            pg.evaluate("window.__shotcam.markAllSent()"); pg.click("#backBtn") if pg.is_visible("#backBtn") else None; pg.reload(); pg.wait_for_selector(".shot.done")   # takes the old app called sent
+            ok("(6)" in pg.inner_text("#sendBtn"), "old takes cannot be sent again"); pg.click("#sendBtn"); pg.wait_for_selector("#sendView:not([hidden])"); calm("send")
+            urllib.request.urlopen(base + "__drop?n=99"); pg.evaluate("() => { const s = window.setTimeout; window.setTimeout = (f, t, ...a) => s(f, Math.min(t, 50), ...a); }"); pg.click("#shareAll")
+            pg.wait_for_function("document.getElementById('shareAll').textContent === 'Carry on sending'", timeout=25000); ok(api(vid)["stage"] == "filming", "a failed upload was called sent")
+            urllib.request.urlopen(base + "__drop?n=2"); pg.click("#shareAll"); pg.wait_for_selector("#doneView:not([hidden])", timeout=20000)
             rec = api(vid); ok(rec["stage"] == "sent" and len(rec["takes"]) == 6, f"sent not recorded: {rec['stage']}")
-            pg.evaluate("window.__shotcam_done()"); pg.wait_for_selector("#doneView:not([hidden])")
-            ok(not pg.is_visible("#clearBtn") and "On the way" in pg.inner_text("#doneHead"), "offers to delete takes before Drive has them"); calm("sent")
-            pg.click("#againBtn"); pg.wait_for_selector("#sendView:not([hidden])"); ok(pg.locator(".take").count() == 6 and pg.is_enabled("#shareAll"), "no way to send again")
+            got = urllib.request.urlopen(base + "__bytes?" + urllib.parse.urlencode({"p": f"take/{vid}/S01_take1.mp4~"})).read(); ok(got == bytes(data), f"uploaded clip differs: {len(got)} of {len(data)} bytes")
+            ok(not pg.is_visible("#clearBtn") and pg.inner_text("#doneHead") == "Sent" and "arrived" in pg.inner_text("#doneHint"), "sent screen wrong: " + pg.inner_text("#doneView")); calm("sent")
             pg.route("**/api/list?*", lambda r: r.fulfill(json={**rec, "live": True, "stage": "cutting"})); pg.evaluate("window.__shotcam_done()"); pg.wait_for_selector("#doneView:not([hidden])")
             ok(pg.is_visible("#clearBtn") and not pg.is_visible("#againBtn"), "clear should show once editing starts"); pg.unroute("**/api/list?*")
             # --- own script, word for word
@@ -95,7 +101,7 @@ def main():
             pg.set_input_files("#fRoll", [{"name": f"IMG_{i}.mp4", "mimeType": "video/mp4", "buffer": bytes(data)} for i in range(3)]); calm("new-free-roll")
             pg.click("#makeBtn"); pg.wait_for_selector(".shot.done"); rid = re.search("list=(.+)", pg.url)[1]
             ok(pg.locator(".shot.done").count() == 3 and pg.is_enabled("#sendBtn") and api(rid)["voice"] == "none" and api(rid)["length"] == 7, "picked videos not ready to send"); wait_takes(3)
-            pg.evaluate("window.__shotcam.markAllSent().then(() => window.__shotcam.tellSent())"); pg.wait_for_timeout(300)
+            pg.click("#sendBtn"); pg.click("#shareAll"); pg.wait_for_selector("#doneView:not([hidden])", timeout=20000)
             ok([t["name"] for t in api(rid)["takes"]] == [f"{rid} S0{n} take1 phone.mp4" for n in (1, 2, 3)], "picked video names wrong")
             # --- Azariah writes the script
             new("script"); pg.fill("#fName", "Pillow"); pg.click("#makeBtn"); pg.wait_for_selector("#listView:not([hidden])")

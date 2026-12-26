@@ -16,13 +16,13 @@ const [fn] = await zipFunctions(path.join(here, 'functions'), out, {archiveForma
 const fnHash = crypto.createHash('sha256').update(fs.readFileSync(fn.path)).digest('hex');
 console.log('function', fn.name, 'runtime', fn.runtimeVersion, 'api', fn.runtimeAPIVersion);
 if (process.argv.includes('--dry')) process.exit(0);
-const body = path.join(here, 'out/deploy.json'); fs.writeFileSync(body, JSON.stringify({files, functions: {[fn.name]: fnHash}}));
+const body = path.join(here, 'out/deploy.json'); fs.writeFileSync(body, JSON.stringify({draft: process.argv.includes('--draft'), files, functions: {[fn.name]: fnHash}}));
 const d = curl('POST', `${API}/sites/${SITE}/deploys`, body, 'application/json');
 for (const h of d.required) curl('PUT', `${API}/deploys/${d.id}/files${encodeURI(byHash[h][0])}`, byHash[h][1], 'application/octet-stream');
 if (d.required_functions?.length) curl('PUT', `${API}/deploys/${d.id}/functions/${fn.name}?runtime=${fn.runtimeVersion || 'js'}&invocation_mode=${fn.invocationMode || 'buffer'}`, fn.path, 'application/octet-stream');
 for (let i = 0; i < 40; i++) {
   const s = curl('GET', `${API}/deploys/${d.id}`);
-  if (s.state === 'ready') { console.log('DEPLOYED', d.id); process.exit(0); }
+  if (s.state === 'ready') { console.log('DEPLOYED', d.id, process.argv.includes('--draft') ? s.deploy_ssl_url : ''); process.exit(0); }
   if (s.state === 'error') { console.log('DEPLOY_ERROR', s.error_message); process.exit(1); }
   await new Promise(r => setTimeout(r, 2000));
 }
