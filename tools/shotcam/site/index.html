@@ -111,11 +111,64 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
 #statusBanner{margin:0 0 16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--badge));background:var(--panel2);padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;z-index:9;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- home + new video ---------- */
+#homeView,#newView{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge))}
+.vids{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.vid{background:var(--panel);border-radius:12px;padding:14px;text-align:left;width:100%}
+.vid b{display:block;font-size:16px;overflow-wrap:anywhere}.vid span{color:var(--muted);font-size:14px}
+.vid span.hot{color:var(--accent);font-weight:700}
+.home-link{background:none;padding:8px 0;color:var(--muted);font-weight:600;font-size:14px}
+.field{display:block;margin-top:18px}.field>b,.legend{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+input[type=text],input[type=url],textarea{width:100%;font:16px/1.4 var(--font);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:flex;flex-direction:column;gap:8px}.opts.across{flex-direction:row}.opts.across .opt{flex:1;text-align:center}
+.opt{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.opt b{display:block;font-size:16px}.opt span{color:var(--muted);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--panel2)}
+.formerr{color:#ff8b9b;font-weight:600;margin-top:14px}
+.card .l{max-height:34vh;overflow:auto;white-space:pre-line}
 </style>
 </head>
 <body>
 
-<section id="listView">
+<section id="homeView" hidden>
+  <div class="brand">Shot Cam</div>
+  <h1>My videos</h1>
+  <div class="sub" id="homeSub"></div>
+  <div class="vids" id="vids"></div>
+  <div class="bottombar"><button class="btn primary" id="newBtn">New video</button></div>
+</section>
+
+<section id="newView" hidden>
+  <button class="home-link" id="newBack">‹ My videos</button>
+  <h1>New video</h1>
+  <label class="field"><b>Product link</b><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"></label>
+  <label class="field"><b>Product name</b><input type="text" id="fName" maxlength="80" autocomplete="off" placeholder="Fills in from the link when it can"></label>
+  <div class="field"><span class="legend" id="lgType">What kind of video?</span>
+    <div class="opts" role="group" aria-labelledby="lgType" id="fType">
+      <button class="opt" data-v="quick" aria-pressed="true"><b>Quick cuts</b><span>No talking, no sound. You add music in TikTok. Film it now.</span></button>
+      <button class="opt" data-v="own" aria-pressed="false"><b>I have my own script</b><span>Paste it. It's kept word for word. Film it now.</span></button>
+      <button class="opt" data-v="script" aria-pressed="false"><b>Write me a script</b><span>Azariah writes it, then your shots show up here.</span></button>
+    </div></div>
+  <div class="field" id="boxLen"><span class="legend" id="lgLen">How long?</span>
+    <div class="opts across" role="group" aria-labelledby="lgLen" id="fLen">
+      <button class="opt" data-v="7" aria-pressed="true"><b>7 seconds</b></button><button class="opt" data-v="10" aria-pressed="false"><b>10 seconds</b></button></div></div>
+  <label class="field" id="boxScript" hidden><b>Your script</b><textarea id="fScript" maxlength="6000" placeholder="Paste or type it here"></textarea></label>
+  <div class="field" id="boxVoice" hidden><span class="legend" id="lgVoice">How will you say it?</span>
+    <div class="opts across" role="group" aria-labelledby="lgVoice" id="fVoice">
+      <button class="opt" data-v="camera" aria-pressed="true"><b>On camera</b></button><button class="opt" data-v="vo" aria-pressed="false"><b>Voiceover</b></button></div></div>
+  <label class="field" id="boxShow"><b>Anything we must show? <span class="sub">(optional)</span></b><textarea id="fShow" maxlength="1500" style="min-height:76px" placeholder="One per line, like: the zipper pocket"></textarea></label>
+  <div class="field"><span class="legend" id="lgBy">Who's filming?</span>
+    <div class="opts across" role="group" aria-labelledby="lgBy" id="fBy"><button class="opt" data-v="Grace" aria-pressed="false"><b>Grace</b></button><button class="opt" data-v="Ralph" aria-pressed="false"><b>Ralph</b></button></div></div>
+  <div class="formerr" id="fErr" role="alert" hidden></div>
+  <div class="bottombar"><button class="btn primary" id="makeBtn">Start filming</button></div>
+</section>
+
+<section id="listView" hidden>
+  <button class="home-link" id="homeBtn">‹ My videos</button>
   <div class="brand">Shot Cam</div>
   <h1 id="title">Loading shot list…</h1>
   <div class="sub" id="sub"></div>
@@ -123,7 +176,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   <div class="tracker" id="statusBanner" hidden></div>
   <div class="shots" id="shots"></div>
   <div class="help" id="help">
-    <b>How it works.</b> Tap a shot, read the card, press the red button. It counts 3-2-1 and records. Tap again to stop. Keep it or retake it. Film the shots in any order. When you're done, tap <b>Send to Drive</b>.
+    <span id="helpTxt"><b>How it works.</b> Tap a shot, read the card, press the red button. It counts 3-2-1 and records. Tap again to stop. Keep it or retake it. Film the shots in any order. When you're done, tap <b>Send to Drive</b>.</span>
     <br><br>Want the phone's own camera quality? Use <b>Phone camera</b> on the filming screen.
   </div>
   <div class="bottombar">
@@ -207,8 +260,10 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
 (() => {
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const listId = (params.get('list') || 'sample').replace(/[^a-z0-9_-]/gi, '');
+  const listId = (params.get('list') || '').replace(/[^a-z0-9_-]/gi, '');
   let list = null, idx = 0, stream = null, rec = null, chunks = [], recStart = 0, tick = null;
+  const quick = () => !!list && list.type === 'quick';
+  let autoStop = null, lastSaved = null;
   let facing = 'environment', pending = null, wake = null, showLine = true, busy = false;
 
   // ---------- storage (IndexedDB; takes survive closing the page) ----------
@@ -229,29 +284,133 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   const delTake = id => tx('readwrite', s => s.delete(id));
 
   function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, ms); }
-  const show = v => ['listView', 'camView', 'reviewView', 'sendView', 'doneView'].forEach(x => $(x).hidden = x !== v);
+  const show = v => ['homeView', 'newView', 'listView', 'camView', 'reviewView', 'sendView', 'doneView'].forEach(x => $(x).hidden = x !== v);
   const pad = n => String(n).padStart(2, '0');
   const slug = () => (list.slug || listId).replace(/[^a-z0-9_-]/gi, '-');
   const fmtSize = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' KB';
 
   // ---------- shot list ----------
-  async function loadList() {
+  const LS = {get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+  async function fetchList(id) {   // the saved record first, then a list file on the site, then this phone's last copy
     try {
-      const r = await fetch('lists/' + listId + '.json', {cache: 'no-store'});
-      if (!r.ok) throw new Error(r.status);
-      list = await r.json();
-    } catch (e) {
+      const r = await fetch('/api/list?id=' + encodeURIComponent(id), {cache: 'no-store'});
+      if (r.ok) { const d = await r.json(); LS.set('shotcam-list-' + id, d); return Object.assign(d, {live: true}); }
+    } catch (e) {}
+    try { const r = await fetch('lists/' + id + '.json', {cache: 'no-store'}); if (r.ok) return await r.json(); } catch (e) {}
+    return LS.get('shotcam-list-' + id, null);
+  }
+  function remember(l) {
+    const v = LS.get('shotcam-videos', []).filter(x => x.id !== listId); v.unshift({id: listId, title: l.title, type: l.type || ''});
+    LS.set('shotcam-videos', v.slice(0, 60));
+  }
+  async function loadList() {
+    if (!listId) { renderHome(); return; }
+    show('listView');
+    list = await fetchList(listId);
+    if (!list) {
       $('title').textContent = 'Shot list not found';
       $('sub').textContent = 'Check the link you were sent (list "' + listId + '").';
       return;
     }
+    remember(list);
     document.title = 'Shot Cam · ' + list.title;
     $('title').textContent = list.title;
-    $('sub').textContent = list.note || '';
     $('folderName').textContent = list.folder || 'Originals';
+    if (quick()) $('helpTxt').innerHTML = '<b>How it works.</b> Tap shot 1 and press the red button once. It counts down, films for a few seconds, stops by itself and moves to the next shot. No sound is recorded. Bad take? Tap <b>Redo last</b>. When you\'re done, tap <b>Send to Drive</b>.';
     await loadStatus();
     renderList();
-    setInterval(async () => { if (!document.hidden && !$('listView').hidden) { await loadStatus(); renderStatus(); } }, 60000);
+    setInterval(async () => {
+      if (document.hidden || $('listView').hidden) return;
+      const had = list.shots.length;
+      await loadStatus();
+      if (list.shots.length !== had) renderList(); else renderStatus();
+    }, 60000);
+  }
+
+  // ---------- home + new video ----------
+  const KIND = {quick: 'Quick cuts', own: 'Your script', script: 'Script by Azariah'};
+  const STAGE = {waiting: 'Script being written', filming: 'Ready to film', sent: 'Takes sent', cutting: 'Being edited', ready: 'Ready to watch'};
+  async function renderHome() {
+    show('homeView');
+    const v = LS.get('shotcam-videos', []).filter(x => x.id !== 'sample');
+    $('homeSub').textContent = v.length ? 'Tap one to film it or see where it is.' : 'Nothing here yet. Tap New video and paste a product link.';
+    $('vids').replaceChildren(...v.map(x => {
+      const b = document.createElement('button'); b.className = 'vid';
+      const t = document.createElement('b'); t.textContent = x.title; const d = document.createElement('span'); d.textContent = KIND[x.type] || 'Shot list';
+      b.append(t, d); b.onclick = () => { location.search = '?list=' + x.id; };
+      fetchList(x.id).then(l => { if (!l || !l.stage) return; d.textContent = (KIND[l.type] || 'Shot list') + ' · ' + (STAGE[l.stage] || l.stage); d.classList.toggle('hot', l.stage === 'ready'); });
+      return b;
+    }));
+  }
+  const pick = id => { const b = $(id).querySelector('[aria-pressed=true]'); return b ? b.dataset.v : ''; };
+  const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  function syncForm() {
+    const t = pick('fType');
+    $('boxLen').hidden = t !== 'quick'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick'; $('boxShow').hidden = t === 'own';
+    $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : 'Start filming';
+  }
+  const findUrl = t => (t.match(/https:\/\/[^\s]+/) || [''])[0];
+  let prod = {}, autoName = '';
+  async function readLink() {
+    const u = findUrl($('fLink').value); prod = {};
+    if (!u) return;
+    try {
+      const r = await fetch('/api/resolve?url=' + encodeURIComponent(u)); const d = r.ok ? await r.json() : {};
+      if (findUrl($('fLink').value) !== u) return;
+      prod = d;
+      if (d.name && (!$('fName').value.trim() || $('fName').value === autoName)) { autoName = d.name.slice(0, 80); $('fName').value = autoName; }
+    } catch (e) {}
+  }
+  function quickShots(len, must) {
+    const S = 4, mid = [
+      {direction: 'Show how it works: open it, press it, put it on or pour it.', frame: 'medium', hand: true},
+      {direction: 'Super close on the best detail. Move the phone slowly.', frame: 'close', hand: false},
+      {direction: 'Use it the way you really would.', frame: 'medium', hand: true},
+      {direction: 'Slide the phone slowly past the side of it.', frame: 'close', hand: false},
+      {direction: 'Phone up high, looking straight down at it. Turn slowly.', frame: 'medium', hand: false}];
+    const want = (len >= 10 ? 8 : 6) - 3;
+    const own = must.slice(0, 12).map((m, i) => ({direction: 'Show this: ' + m, frame: i % 2 ? 'medium' : 'close', hand: null}));
+    return [{direction: 'Already moving: the product in your hand, doing its thing.', frame: 'close', hand: true},
+      {direction: 'The whole product in the room. Walk slowly toward it.', frame: 'wide', hand: false},
+      ...own, ...mid.slice(0, Math.max(0, want - own.length)),
+      {direction: 'Last shot: pick it up and turn it in your hand.', frame: 'close', hand: true}].map((s, i) => Object.assign({n: i + 1, line: '', seconds: S}, s));
+  }
+  function splitScript(text) {   // word for word: sentences, short ones joined to their neighbour
+    const parts = text.replace(/\r/g, '').replace(/([.!?…]+["'”’)]*)\s+/g, '$1\n').split(/\n+/).map(x => x.trim()).filter(Boolean);
+    const words = x => x.split(/\s+/).length, out = [];
+    for (const p of parts) { if (out.length && words(out[out.length - 1]) < 5) out[out.length - 1] += ' ' + p; else out.push(p); }
+    if (out.length > 1 && words(out[out.length - 1]) < 3) { const l = out.pop(); out[out.length - 1] += ' ' + l; }
+    return out;
+  }
+  function scriptShots(text, voice) {
+    const lines = splitScript(text), secs = l => Math.max(3, Math.round(l.split(/\s+/).length / 2.7) + 1);
+    if (voice === 'vo') return [...lines.map((l, i) => ({n: i + 1, direction: i ? 'Film what this line is about. Don\'t read it out loud.' : 'Your opener. Already moving, product in your hand. Don\'t read it out loud.', line: l, frame: ['close', 'medium', 'wide'][i % 3], hand: null, seconds: Math.max(4, secs(l))})),
+      {n: lines.length + 1, direction: 'Voiceover: quiet room, phone close. Read the whole script. The picture won\'t be used.', line: lines.join('\n'), frame: 'voice', hand: null, seconds: lines.reduce((m, l) => m + secs(l), 0)}];
+    return lines.map((l, i) => ({n: i + 1, direction: i ? 'Say this to the camera.' : 'Your opener. Product in your hand, start talking right away.', line: l, frame: ['medium', 'close', 'wide'][i % 3], hand: null, seconds: secs(l)}));
+  }
+  const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30).replace(/-$/, '');
+  function formErr(m) { $('fErr').textContent = m; $('fErr').hidden = !m; if (m) $('fErr').scrollIntoView({block: 'center'}); }
+  async function makeVideo() {
+    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim(), script = $('fScript').value.trim(), voice = pick('fVoice');
+    const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
+    if (!name) return formErr('Add the product name.');
+    if (type === 'own' && !script) return formErr('Paste your script first.');
+    if (!by) return formErr('Choose who is filming.');
+    formErr(''); $('makeBtn').disabled = true; LS.set('shotcam-by', by);
+    const len = type === 'quick' ? Number(pick('fLen')) : 0;
+    const shots = type === 'quick' ? quickShots(len, must) : type === 'own' ? scriptShots(script, voice) : [];
+    const code = (slugify(name) || 'product') + '-' + ((prod.product_id || '').slice(-4) || Math.random().toString(36).slice(2, 6).padEnd(4, '0')) + '-' + type;
+    try {
+      for (let k = 1; k < 30; k++) {
+        const id = code + (k > 1 ? k : '');
+        const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), type, voice, length: len, by, show: must.join('\n'), script: type === 'own' ? script : '', shots})});
+        if (r.status === 409) continue;
+        if (!r.ok) throw new Error(r.status);
+        location.search = '?list=' + id; return;
+      }
+      throw new Error('exists');
+    } catch (e) { formErr('That didn\'t save (' + e.message + '). Check your internet and tap again.'); }
+    $('makeBtn').disabled = false;
   }
 
   async function renderList() {
@@ -274,8 +433,10 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
       b.append(num, tx_, c); b.onclick = () => openCam(i);
       box.append(b);
     });
-    $('bar').style.width = (100 * done / list.shots.length) + '%';
-    $('sub').textContent = (list.note ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
+    $('bar').style.width = (list.shots.length ? 100 * done / list.shots.length : 0) + '%';
+    $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.'
+      : (quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
+    $('help').hidden = !list.shots.length;
     const unsent = takes.filter(t => !t.sent).length;
     $('sendBtn').disabled = !takes.length;
     $('sendBtn').textContent = !takes.length ? 'Send to Drive' : unsent ? 'Send to Drive (' + unsent + ')' : 'All sent · see what’s next';
@@ -290,7 +451,8 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     $('cardD').textContent = s.direction;
     $('cardL').textContent = s.line ? '“' + s.line + '”' : '';
     $('card').classList.toggle('small', !showLine);
-    $('lineBtn').textContent = showLine ? 'Hide line' : 'Show line';
+    $('lineBtn').textContent = quick() ? 'Redo last' : showLine ? 'Hide line' : 'Show line';
+    $('lineBtn').hidden = quick() ? !lastSaved : !s.line;
     $('prevBtn').disabled = idx === 0; $('nextBtn').disabled = idx === list.shots.length - 1;
   }
 
@@ -301,7 +463,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: {facingMode: {ideal: facing}, width: {ideal: 1920}, height: {ideal: 1080}, frameRate: {ideal: 30}},
-        audio: {echoCancellation: false, noiseSuppression: true}
+        audio: quick() ? false : {echoCancellation: false, noiseSuppression: true}
       });
       const v = $('preview'); v.srcObject = stream; v.classList.toggle('mirror', facing === 'user');
       await v.play().catch(() => {});
@@ -344,7 +506,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
 
   async function countdown() {
     const c = $('countdown'); c.hidden = false;
-    for (const n of [3, 2, 1]) { c.textContent = n; beep(880, .08); await new Promise(r => setTimeout(r, 1000)); }
+    for (const n of quick() ? [2, 1] : [3, 2, 1]) { c.textContent = n; beep(880, .08); await new Promise(r => setTimeout(r, 1000)); }
     c.hidden = true; beep(1320, .15);
   }
 
@@ -361,13 +523,14 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     catch (e) { rec = new MediaRecorder(stream); }
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => {
-      clearInterval(tick); $('timer').hidden = true; $('recBtn').classList.remove('on');
+      clearInterval(tick); clearTimeout(autoStop); $('timer').hidden = true; $('recBtn').classList.remove('on');
       const mt = (rec.mimeType || type || 'video/mp4').split(';')[0];
       const blob = new Blob(chunks, {type: mt});
       const vt = stream && stream.getVideoTracks()[0]; const st = vt ? vt.getSettings() : {};
-      review(blob, 'page', (Date.now() - recStart) / 1000, st.width && st.height ? st.width + 'x' + st.height : '');
+      (quick() ? quickKeep : review)(blob, 'page', (Date.now() - recStart) / 1000, st.width && st.height ? st.width + 'x' + st.height : '');
     };
     rec.start(1000); recStart = Date.now(); busy = false;
+    if (quick()) autoStop = setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 1000 * (list.shots[idx].seconds || 4));
     $('recBtn').classList.add('on'); $('timer').hidden = false; $('timer').textContent = '0:00';
     tick = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000); $('timer').textContent = Math.floor(s / 60) + ':' + pad(s % 60); }, 250);
   }
@@ -381,15 +544,33 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     stopStream(); show('reviewView'); v.play().catch(() => {});
   }
 
-  async function keep() {
+  // Quick cuts: each clip saves itself and the next card comes up, no review tap.
+  async function quickKeep(blob, source, secs, res) {
+    pending = {blob, source, secs, res};
+    if (secs < 1) { pending = null; toast('Too short, tap the red button again.'); return; }
+    busy = true; const at = idx; await saveTake(); busy = false;
+    const next = list.shots.findIndex((x, i) => i > at);
+    if (next > -1) { idx = next; setCard(); toast('Saved shot ' + list.shots[at].n + '.', 1200); }
+    else { closeCam(); toast('That was the last shot. Tap Send to Drive.', 3500); }
+  }
+  async function redoLast() {
+    if (busy || !lastSaved || (rec && rec.state === 'recording')) return;
+    await delTake(lastSaved.id); idx = list.shots.findIndex(x => x.n === lastSaved.n); lastSaved = null; setCard(); toast('Deleted. Film it again.', 1500);
+  }
+  async function saveTake() {
     const s = list.shots[idx];
     const takes = (await allTakes()).filter(t => t.n === s.n);
     const k = takes.reduce((m, t) => Math.max(m, t.take), 0) + 1;
     const type = pending.blob.type || 'video/mp4';
     const ext = /webm/.test(type) ? 'webm' : /quicktime/.test(type) ? 'mov' : 'mp4';
     const name = slug() + ' S' + pad(s.n) + ' take' + k + (pending.source === 'phone' ? ' phone' : '') + '.' + ext;
-    await putTake({id: listId + ':' + s.n + ':' + k + ':' + Date.now(), list: listId, n: s.n, take: k, name, type, blob: pending.blob, size: pending.blob.size, source: pending.source, res: pending.res, ts: Date.now(), sent: false});
-    pending = null; $('reviewVid').removeAttribute('src');
+    const id = listId + ':' + s.n + ':' + k + ':' + Date.now();
+    await putTake({id, list: listId, n: s.n, take: k, name, type, blob: pending.blob, size: pending.blob.size, source: pending.source, res: pending.res, ts: Date.now(), sent: false});
+    pending = null; lastSaved = {id, n: s.n};
+    return name;
+  }
+  async function keep() {
+    const name = await saveTake(); $('reviewVid').removeAttribute('src');
     toast('Saved: ' + name);
     const next = list.shots.findIndex((x, i) => i > idx);
     show('camView');
@@ -402,6 +583,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   // Optional lists/<id>-status.json (updated by Azariah): {"stage": "cutting"|"ready", "note": "...", "review_url": "..."}
   let remote = {};
   async function loadStatus() {
+    if (list.live) { const l = await fetchList(listId); if (l && l.live) { if (l.shots.length !== list.shots.length) list = l; remote = {stage: l.stage, note: l.note, review_url: l.review_url}; } return; }
     try { const r = await fetch('lists/' + listId + '-status.json', {cache: 'no-store'}); remote = r.ok ? await r.json() : {}; } catch (e) { remote = {}; }
   }
   function trackerHTML(takes) {
@@ -478,6 +660,11 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     show('sendView');
   }
 
+  async function tellSent() {   // lets Azariah know which files to look for in Drive
+    if (!list.live) return;
+    const t = (await allTakes()).filter(x => x.sent).map(x => ({name: x.name, size: x.size}));
+    try { await fetch('/api/sent', {method: 'POST', body: JSON.stringify({id: listId, takes: t})}); } catch (e) {}
+  }
   async function share(takes) {
     if (!takes.length) return;
     const files = takes.map(t => new File([t.blob], t.name, {type: t.type}));
@@ -486,6 +673,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
         await navigator.share({files});  // no title: Android Drive names a single shared file after the title (Ralph 2026-11-11)
         for (const t of takes) { t.sent = true; await putTake(t); }
         toast('Sent ' + takes.length + (takes.length > 1 ? ' takes' : ' take') + '.');
+        tellSent();
         if ((await allTakes()).every(t => t.sent)) { openDone(); return; }
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -504,7 +692,7 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   $('flipBtn').onclick = () => { if (rec && rec.state === 'recording') return; facing = facing === 'environment' ? 'user' : 'environment'; $('nativeInput').setAttribute('capture', facing); startStream(); };
   $('prevBtn').onclick = () => { if (idx > 0) { idx--; setCard(); } };
   $('nextBtn').onclick = () => { if (idx < list.shots.length - 1) { idx++; setCard(); } };
-  $('lineBtn').onclick = () => { showLine = !showLine; setCard(); };
+  $('lineBtn').onclick = () => { if (quick()) { redoLast(); return; } showLine = !showLine; setCard(); };
   $('nativeBtn').onclick = () => { if (rec && rec.state === 'recording') return; stopStream(); $('nativeInput').click(); };
   $('nativeInput').onchange = e => {
     const f = e.target.files && e.target.files[0]; e.target.value = '';
@@ -513,6 +701,12 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
     v.onloadedmetadata = () => { review(f, 'phone', v.duration, v.videoWidth ? v.videoWidth + 'x' + v.videoHeight : ''); URL.revokeObjectURL(v.src); };
     v.onerror = () => review(f, 'phone', 0, '');
   };
+  $('newBtn').onclick = () => { show('newView'); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); syncForm(); };
+  $('newBack').onclick = renderHome;
+  $('homeBtn').onclick = () => { location.href = location.pathname; };
+  $('makeBtn').onclick = makeVideo;
+  $('fLink').oninput = readLink;
+  ['fType', 'fLen', 'fVoice', 'fBy'].forEach(id => $(id).onclick = e => { const b = e.target.closest('.opt'); if (b) { setPick(id, b.dataset.v); syncForm(); } });
   $('keepBtn').onclick = keep;
   $('retakeBtn').onclick = retake;
   $('sendBtn').onclick = async () => { const t = await allTakes(); (t.length && t.every(x => x.sent)) ? openDone() : openSend(); };
@@ -521,9 +715,9 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   window.__shotcam_done = openDone;
   $('closeSend').onclick = () => { show('listView'); renderList(); };
   $('shareAll').onclick = async () => { const t = (await allTakes()).filter(x => !x.sent); share(t.length ? t : await allTakes()); };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('camView').hidden && !stream) startStream(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('camView').hidden && !stream) startStream(); if (!document.hidden && !$('homeView').hidden) renderHome(); });
 
-  window.__shotcam = {state: () => ({list, idx, recording: !!(rec && rec.state === 'recording')}), allTakes,
+  window.__shotcam = {splitScript, tellSent, state: () => ({list, idx, recording: !!(rec && rec.state === 'recording')}), allTakes,
     markAllSent: async () => { for (const t of await allTakes()) { t.sent = true; await putTake(t); } }};
   loadList();
 })();
