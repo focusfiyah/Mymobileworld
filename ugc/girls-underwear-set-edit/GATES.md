@@ -31,5 +31,5 @@ Scope: one silent 7-20 s edit (V1) cut from Grace's real HD footage only ($0, no
 - [x] G7: Telegram sent (Grace group -5234107715 + Ralph 7628331161) "done" + check mark + Drive link only after G6
   EVIDENCE: 2026-12-26 Ralph msg 1556, Grace group msg 1557 (with check mark)
 
-- [ ] G8: Brain job note + session log written, Active work line added/removed, BRAIN_OK, merged to main
-  EVIDENCE: pending
+- [x] G8: Brain job note + session log written, Active work line added/removed, BRAIN_OK, merged to main
+  EVIDENCE: 2026-12-26 BRAIN_OK (662 notes); vault pushed; job merged to origin/main (90a696a)
