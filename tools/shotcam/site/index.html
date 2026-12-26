@@ -190,13 +190,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <div class="opts" role="group" aria-labelledby="lgType" id="fType">
       <button class="opt" data-v="quick" aria-pressed="true"><b>Quick cuts</b><span>No talking, no sound. You add music in TikTok. Film it now.</span></button>
       <button class="opt" data-v="own" aria-pressed="false"><b>I have my own script</b><span>Paste it. It's kept word for word. Film it now.</span></button>
-      <button class="opt" data-v="roll" aria-pressed="false"><b>Use clips I already have</b><span>Pick them from your camera roll. We cut the best parts together.</span></button>
-      <button class="opt" data-v="script" aria-pressed="false"><b>Write me a script</b><span>Azariah writes it, then your shots show up here.</span></button>
+      <button class="opt" data-v="free" aria-pressed="false"><b>Freestyle</b><span>Shoot it your way, or pick videos you already have. We make the best version.</span></button>
+      <button class="opt" data-v="script" aria-pressed="false"><b>Tell me what to film</b><span>Azariah writes the script and shots. They show up here.</span></button>
     </div></div>
   <div class="field" id="boxLen"><span class="legend" id="lgLen">How long?</span>
     <div class="opts across" role="group" aria-labelledby="lgLen" id="fLen">
       <button class="opt" data-v="7" aria-pressed="true"><b>7 seconds</b></button><button class="opt" data-v="10" aria-pressed="false"><b>10 seconds</b></button></div></div>
-  <div class="field" id="boxRoll" hidden><span class="legend">Your clips</span><button class="btn" id="rollBtn" style="width:100%">Choose clips</button><input type="file" id="fRoll" accept="video/*" multiple hidden><small id="rollTxt">Pick 3 to 12, in the order you want them.</small></div>
+  <div class="field" id="boxSound" hidden><span class="legend">Are you talking in it?</span><div class="opts across" role="group" aria-labelledby="lgLen" id="fSound"><button class="opt" data-v="camera" aria-pressed="true"><b>Yes, keep my voice</b></button><button class="opt" data-v="none" aria-pressed="false"><b>No sound</b></button></div></div>
+  <div class="field" id="boxRoll" hidden><span class="legend">Already filmed it? (optional)</span><button class="btn" id="rollBtn" style="width:100%">Choose videos</button><input type="file" id="fRoll" accept="video/*" multiple hidden><small id="rollTxt">Leave this empty to film it here.</small></div>
   <label class="field" id="boxScript" hidden><b>Your script</b><textarea id="fScript" maxlength="6000" placeholder="Paste or type it here"></textarea></label>
   <div class="field" id="boxVoice" hidden><span class="legend" id="lgVoice">How will you say it?</span>
     <div class="opts across" role="group" aria-labelledby="lgVoice" id="fVoice">
@@ -301,6 +302,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const listId = (params.get('list') || '').replace(/[^a-z0-9_-]/gi, '');
   let list = null, idx = 0, stream = null, rec = null, chunks = [], recStart = 0, tick = null;
   const quick = () => !!list && list.type === 'quick';
+  const free = () => !!list && list.type === 'free';
+  const mute = () => quick() || (free() && list.voice === 'none');
+  // Freestyle has no shot list: there is always one open clip after the last one filmed
+  async function grow() {
+    if (!free()) return;
+    const n = Math.min(30, (await allTakes()).reduce((m, t) => Math.max(m, t.n), 0) + 1);
+    list.shots = Array.from({length: n}, (_, i) => ({n: i + 1, direction: 'Film it your way', line: '', frame: '', hand: null, seconds: 0}));
+  }
   let autoStop = null, lastSaved = null;
   let facing = 'environment', pending = null, wake = null, showLine = true, busy = false;
 
@@ -354,6 +363,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     document.title = 'Shot Cam · ' + list.title;
     $('title').textContent = list.title;
     $('folderName').textContent = list.folder || 'Originals';
+    if (free()) $('helpTxt').innerHTML = '<b>How it works.</b> Tap the clip, press the red button, film anything you like, and press it again to stop. Keep it and film the next one, as many as you want. When you\'re done, tap <b>Send to Drive</b>.';
     if (quick()) $('helpTxt').innerHTML = '<b>How it works.</b> Tap shot 1 and press the red button once. It counts down, films for a few seconds, stops by itself and moves to the next shot. No sound is recorded. Bad take? Tap <b>Redo last</b>. When you\'re done, tap <b>Send to Drive</b>.';
     await loadStatus();
     renderList();
@@ -361,12 +371,12 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       if (document.hidden || $('listView').hidden) return;
       const had = list.shots.length;
       await loadStatus();
-      if (list.shots.length !== had) renderList(); else renderStatus();
+      if (!free() && list.shots.length !== had) renderList(); else renderStatus();
     }, 60000);
   }
 
   // ---------- home + new video ----------
-  const KIND = {quick: 'Quick cuts', own: 'Your script', roll: 'Camera roll', script: 'Script by Azariah'};
+  const KIND = {quick: 'Quick cuts', own: 'Your script', free: 'Freestyle', script: 'Script by Azariah'};
   const icon = n => { const t = document.createElement('template'); t.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; return t.content.firstChild; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const TAB = {waiting: 'film', filming: 'film', sent: 'edit', cutting: 'edit', ready: 'ready', done: 'ready'};
@@ -394,8 +404,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
       open.onclick = () => { location.search = '?list=' + id; };
       row.append(open);
-      if (n) { const s = el('div', 'strip'); for (let i = 0; i < n; i++) s.append(el('i', i < f ? 'on' : '')); s.setAttribute('aria-hidden', 'true'); row.append(s); }
-      row.append(el('div', 'state', st === 'waiting' ? 'Script being written' : tab === 'film' ? (f ? f >= n ? 'All filmed. Send them to Drive.' : f + ' of ' + n + ' shots filmed' : n + (n > 1 ? ' shots' : ' shot') + ' to film')
+      const fr = l.type === 'free', cells = fr ? f : n;
+      if (cells) { const s = el('div', 'strip'); for (let i = 0; i < cells; i++) s.append(el('i', i < f ? 'on' : '')); s.setAttribute('aria-hidden', 'true'); row.append(s); }
+      row.append(el('div', 'state', st === 'waiting' ? 'Script being written' : tab === 'film' && fr ? (f ? f + (f > 1 ? ' clips' : ' clip') + ' filmed. Send when you\'re done.' : 'Film it your way') : tab === 'film' ? (f ? f >= n ? 'All filmed. Send them to Drive.' : f + ' of ' + n + ' shots filmed' : n + (n > 1 ? ' shots' : ' shot') + ' to film')
         : st === 'sent' ? 'Takes sent. Editing starts soon.' : st === 'cutting' ? l.note || 'Being edited now' : st === 'done' ? 'Approved and in Drive' : l.note || 'First cut is ready'));
       if (l.review_url && /^https:/.test(l.review_url) && tab === 'ready') { const a = el('a', 'watch'); a.href = l.review_url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('play'), 'Watch it'); row.append(a); }
       return row;
@@ -405,8 +416,8 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   function syncForm() {
     const t = pick('fType');
-    $('boxLen').hidden = t !== 'quick' && t !== 'roll'; $('boxRoll').hidden = t !== 'roll'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick' || t === 'roll'; $('boxShow').hidden = t === 'own';
-    $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : t === 'roll' ? 'Add my clips' : 'Start filming';
+    const snd = pick('fSound'); $('boxLen').hidden = t !== 'quick' && !(t === 'free' && snd === 'none'); $('boxRoll').hidden = $('boxSound').hidden = t !== 'free'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick' || t === 'free'; $('boxShow').hidden = t === 'own';
+    $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : t === 'free' && $('fRoll').files.length ? 'Add my videos' : 'Start filming';
   }
   const findUrl = t => (t.match(/https:\/\/[^\s]+/) || [''])[0];
   let prod = {}, autoName = '';
@@ -450,16 +461,15 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30).replace(/-$/, '');
   function formErr(m) { $('fErr').textContent = m; $('fErr').hidden = !m; if (m) $('fErr').scrollIntoView({block: 'center'}); }
   async function makeVideo() {
-    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim(), script = $('fScript').value.trim(), voice = pick('fVoice');
+    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
     const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
     if (!name) return formErr('Add the product name.');
     if (type === 'own' && !script) return formErr('Paste your script first.');
-    const files = type === 'roll' ? [...$('fRoll').files].slice(0, 12) : [];
-    if (type === 'roll' && files.length < 3) return formErr('Choose at least 3 clips.');
+    const files = type === 'free' ? [...$('fRoll').files].slice(0, 20) : [];
     if (!by) return formErr('Choose who is filming.');
     formErr(''); $('makeBtn').disabled = true; LS.set('shotcam-by', by);
-    const len = type === 'quick' || type === 'roll' ? Number(pick('fLen')) : 0;
-    const shots = type === 'quick' ? quickShots(len, must) : type === 'own' ? scriptShots(script, voice) : files.map((f, i) => ({n: i + 1, direction: 'Clip ' + (i + 1) + ' from your camera roll', line: '', frame: '', hand: null, seconds: 0}));
+    const len = type === 'quick' || (type === 'free' && pick('fSound') === 'none') ? Number(pick('fLen')) : 0;
+    const shots = type === 'quick' ? quickShots(len, must) : type === 'own' ? scriptShots(script, voice) : type === 'free' ? [{n: 1, direction: 'Film it your way', line: '', frame: '', hand: null, seconds: 0}] : [];
     const code = (slugify(name) || 'product') + '-' + ((prod.product_id || '').slice(-4) || Math.random().toString(36).slice(2, 6).padEnd(4, '0')) + '-' + type;
     try {
       for (let k = 1; k < 30; k++) {
@@ -480,6 +490,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 
   const shotTags = (s, secs) => { const t = [s.frame, s.hand === true ? 'with hand' : s.hand === false ? 'no hand' : '', secs && s.seconds ? s.seconds + ' s' : ''].filter(Boolean).join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
   async function renderList() {
+    await grow();
     const takes = await allTakes();
     const by = {}; takes.forEach(t => (by[t.n] = by[t.n] || []).push(t));
     const box = $('shots'); box.textContent = '';
@@ -489,19 +500,19 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       const b = document.createElement('button'); b.className = 'shot' + (n ? ' done' : ''); b.dataset.n = s.n;
       const num = document.createElement('div'); num.className = 'num'; n ? num.append(icon('check')) : num.textContent = s.n;
       const tx_ = document.createElement('div'); tx_.className = 'txt';
-      const d = document.createElement('div'); d.className = 'dir'; d.textContent = s.direction;
+      const d = document.createElement('div'); d.className = 'dir'; d.textContent = free() ? 'Clip ' + s.n + (n ? '' : ': film it your way') : s.direction;
       const l = document.createElement('div'); l.className = 'line'; l.textContent = s.line ? '“' + s.line + '”' : '';
       const tags = document.createElement('div'); tags.className = 'tags';
       tags.textContent = shotTags(s, true);
       tx_.append(d, l, tags);
       const c = document.createElement('div'); c.className = 'count'; c.textContent = n ? n + (n > 1 ? ' takes' : ' take') : '';
-      b.append(num, tx_, c); b.onclick = () => { if (list.type !== 'roll') openCam(i); };
+      b.append(num, tx_, c); b.onclick = () => { openCam(i); };
       box.append(b);
     });
     $('bar').style.width = (list.shots.length ? 100 * done / list.shots.length : 0) + '%';
     $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.'
-      : (list.type === 'roll' ? 'Clips from your camera roll · ' : quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
-    $('help').hidden = !list.shots.length || list.type === 'roll'; $('sendBtn').hidden = $('bar').parentElement.hidden = !list.shots.length;
+      : free() ? 'Freestyle, ' + (mute() ? list.length + ' s, no sound' : 'your voice stays') + ' · ' + done + (done === 1 ? ' clip' : ' clips') + ' filmed' : (quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
+    $('help').hidden = $('sendBtn').hidden = !list.shots.length; $('bar').parentElement.hidden = !list.shots.length || free(); $('shots').style.marginTop = free() ? '16px' : '';
     const unsent = takes.filter(t => !t.sent).length;
     $('sendBtn').disabled = !takes.length;
     $('sendBtn').textContent = !takes.length ? 'Send to Drive' : unsent ? 'Send to Drive (' + unsent + ')' : 'All sent · see what’s next';
@@ -511,7 +522,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   // ---------- camera ----------
   function setCard() {
     const s = list.shots[idx];
-    $('cardK').textContent = 'Shot ' + s.n + ' of ' + list.shots.length;
+    $('cardK').textContent = free() ? 'Clip ' + s.n : 'Shot ' + s.n + ' of ' + list.shots.length;
     $('cardTag').textContent = shotTags(s);
     $('cardD').textContent = s.direction;
     $('cardL').textContent = s.line ? '“' + s.line + '”' : '';
@@ -528,7 +539,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: {facingMode: {ideal: facing}, width: {ideal: 1920}, height: {ideal: 1080}, frameRate: {ideal: 30}},
-        audio: quick() ? false : {echoCancellation: false, noiseSuppression: true}
+        audio: mute() ? false : {echoCancellation: false, noiseSuppression: true}
       });
       const v = $('preview'); v.srcObject = stream; v.classList.toggle('mirror', facing === 'user');
       await v.play().catch(() => {});
@@ -637,7 +648,8 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   async function keep() {
     const name = await saveTake(); $('reviewVid').removeAttribute('src');
     toast('Saved: ' + name);
-    const next = list.shots.findIndex((x, i) => i > idx);
+    await grow();
+    const next = free() ? list.shots.length - 1 : list.shots.findIndex((x, i) => i > idx);
     show('camView');
     if (next > -1) { idx = next; setCard(); }
     await startStream();
@@ -648,11 +660,11 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   // Optional lists/<id>-status.json (updated by Azariah): {"stage": "cutting"|"ready", "note": "...", "review_url": "..."}
   let remote = {};
   async function loadStatus() {
-    if (list.live) { const l = await fetchList(listId); if (l && l.live) { if (l.shots.length !== list.shots.length) list = l; remote = {stage: l.stage, note: l.note, review_url: l.review_url}; } return; }
+    if (list.live) { const l = await fetchList(listId); if (l && l.live) { if (!free() && l.shots.length !== list.shots.length) list = l; remote = {stage: l.stage, note: l.note, review_url: l.review_url}; } return; }
     try { const r = await fetch('lists/' + listId + '-status.json', {cache: 'no-store'}); remote = r.ok ? await r.json() : {}; } catch (e) { remote = {}; }
   }
   function trackerHTML(takes) {
-    const filmedShots = new Set(takes.map(t => t.n)).size, total = list.shots.length;
+    const filmedShots = new Set(takes.map(t => t.n)).size, total = free() ? filmedShots : list.shots.length;
     const sent = takes.length > 0 && takes.every(t => t.sent);
     const stage = remote.stage === 'done' ? 'ready' : remote.stage || '';
     const steps = [
@@ -686,7 +698,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     const mb = takes.reduce((m, t) => m + t.size, 0);
     $('doneSum').textContent = new Set(takes.map(t => t.n)).size + ' shots · ' + takes.length + (takes.length > 1 ? ' takes' : ' take') + ' · ' + fmtSize(mb) + ' · folder ' + (list.folder || 'Originals');
     $('doneTrack').replaceChildren(...trackerHTML(takes).childNodes);
-    const have = new Set(takes.map(t => t.n)), missing = list.shots.filter(x => !have.has(x.n)).map(x => x.n);
+    const have = new Set(takes.map(t => t.n)), missing = free() ? [] : list.shots.filter(x => !have.has(x.n)).map(x => x.n);
     $('doneHint').replaceChildren();
     const hb = document.createElement('b');
     if (missing.length) {
@@ -774,8 +786,8 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('makeBtn').onclick = makeVideo;
   $('fLink').oninput = readLink;
   $('rollBtn').onclick = () => $('fRoll').click();
-  $('fRoll').onchange = () => { const n = $('fRoll').files.length; $('fErr').hidden = true; $('rollTxt').textContent = n ? n + (n > 1 ? ' clips' : ' clip') + ' chosen.' + (n > 12 ? ' The first 12 are used.' : n < 3 ? ' Pick at least 3.' : '') : 'Pick 3 to 12, in the order you want them.'; };
-  ['fType', 'fLen', 'fVoice', 'fBy'].forEach(id => $(id).onclick = e => { const b = e.target.closest('.opt'); if (b) { setPick(id, b.dataset.v); syncForm(); } });
+  $('fRoll').onchange = () => { const n = $('fRoll').files.length; $('fErr').hidden = true; $('rollTxt').textContent = n ? n + (n > 1 ? ' videos' : ' video') + ' chosen.' + (n > 20 ? ' The first 20 are used.' : '') : 'Leave this empty to film it here.'; syncForm(); };
+  ['fType', 'fLen', 'fVoice', 'fSound', 'fBy'].forEach(id => $(id).onclick = e => { const b = e.target.closest('.opt'); if (b) { setPick(id, b.dataset.v); syncForm(); } });
   $('keepBtn').onclick = keep;
   $('retakeBtn').onclick = retake;
   $('sendBtn').onclick = async () => { const t = await allTakes(); (t.length && t.every(x => x.sent)) ? openDone() : openSend(); };

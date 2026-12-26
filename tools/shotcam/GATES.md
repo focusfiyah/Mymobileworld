@@ -31,7 +31,11 @@ Scope: a web page that opens from a link on iPhone and Android, shows a job's sh
   EVIDENCE: automatic-evidence=v1; definition-sha256=65322c0087742025f700affd16b188f89edfe4c4e158b1d9f98abb0b3618279c; exit=0; EXPECT=matched; output-sha256=9942d0c48832db7758d31df8b4a3d7c7e72f894ebabe1909e47f9dba3ea990dc; output-bytes=14; shell=/bin/sh; cwd=/home/user/Mymobileworld/tools/shotcam; path=83e6c3969c91/16 entries
 
 - [x] G7: first cut on real footage, all kinds of edit, sheets looked at
-  EVIDENCE: 2026-12-26 pillow originals, quick: CUT_OK 7.00 s; Grace's Wag Bag clip, on camera: CUT_OK 14.00 s, 95% script match (3 words differ, read as mishearings of cart/it/and), longest pause 0.25 s; same voice over pillow clips: CUT_OK 14.00 s, 8 shots
+  EVIDENCE: 2026-12-26 pillow originals, quick: CUT_OK 7.00 s; Grace's Wag Bag clip, on camera: CUT_OK 14.00 s, 95% script match (3 words differ, read as mishearings of cart/it/and), longest pause 0.25 s; same voice over pillow clips: CUT_OK 14.00 s, 8 shots. Freestyle talking (5 tries of one script + a silent clip): best try kept, 99% of words, longest pause 0.19 s, CUT_OK 13.50 s; Freestyle silent: CUT_OK 7.00 s; on-camera and voiceover rerun after the pause fix: CUT_OK 13.80 s, longest pause 0.19 s
 
 - [ ] G8: the hourly check holds the Shot Cam pickup step
   EVIDENCE: pending. 2026-12-26: the service refused the change from the Shot Cam session; Ralph must ask for it in the "Overall Telegram check" conversation. Until then the check still forwards Grace's uploads in "Shot Cam takes" to the Shot Cam session, which runs INTAKE.md part 1; new script requests and Ralph's own takes wait for "check Shot Cam".
+
+- [ ] G10: Freestyle is live (built and tested, publish held so Ralph's changes go out in the same one)
+  CHECK: node -e "fetch('https://shotcam-azariah.netlify.app/').then(r=>r.text()).then(t=>console.log(t.includes('data-v=\"free\"')?'FREESTYLE_LIVE':'NOT_LIVE'))"
+  EXPECT: FREESTYLE_LIVE

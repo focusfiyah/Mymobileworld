@@ -75,13 +75,23 @@ def main():
             calm("list-own")
             new("own"); pg.fill("#fName", "Pillow"); pg.fill("#fScript", SCRIPT); pg.click("#fVoice [data-v=vo]"); pg.click("#makeBtn"); pg.wait_for_selector(".shot")
             rec = api(re.search("list=(.+)", pg.url)[1]); ok(rec["shots"][-1]["frame"] == "voice" and rec["shots"][-1]["line"].split() == SCRIPT.split(), "voiceover card wrong")
-            # --- camera roll
-            new("roll"); pg.fill("#fName", "Pillow"); pg.click("#makeBtn"); ok(pg.is_visible("#fErr"), "camera roll: no message without clips")
-            pg.set_input_files("#fRoll", [{"name": f"IMG_{i}.mp4", "mimeType": "video/mp4", "buffer": data and bytes(data)} for i in range(3)]); calm("new-roll")
+            # --- freestyle: film it here, sound kept, as many clips as she likes
+            new("free"); pg.fill("#fName", "Pillow"); calm("new-free"); pg.click("#makeBtn"); pg.wait_for_selector(".shot"); fid = re.search("list=(.+)", pg.url)[1]
+            ok(api(fid)["type"] == "free" and api(fid)["voice"] == "camera" and pg.locator(".shot").count() == 1, "freestyle did not open with one clip")
+            pg.locator(".shot").first.click(); pg.wait_for_function("document.getElementById('preview').videoWidth > 0", timeout=10000)
+            for n in (1, 2):
+                pg.click("#recBtn"); pg.wait_for_function("document.querySelector('#recBtn.on')", timeout=8000); pg.wait_for_timeout(900)
+                pg.click("#recBtn"); pg.wait_for_selector("#reviewView:not([hidden])"); pg.click("#keepBtn"); wait_takes(n); pg.wait_for_timeout(300)
+                ok(pg.inner_text("#cardK") == f"Clip {n + 1}", "freestyle did not move to the next clip: " + pg.inner_text("#cardK"))
+            calm("camera-free"); pg.click("#backBtn"); pg.wait_for_selector("#listView:not([hidden])"); pg.wait_for_function("document.querySelectorAll('.shot.done').length === 2"); calm("list-free")
+            ok("2 clips filmed" in pg.inner_text("#sub") and pg.is_enabled("#sendBtn"), "freestyle count wrong: " + pg.inner_text("#sub"))
+            # --- freestyle: videos she already has, no sound
+            new("free"); pg.fill("#fName", "Pillow"); pg.click("#fSound [data-v=none]"); ok(pg.is_visible("#fLen"), "silent freestyle has no length choice")
+            pg.set_input_files("#fRoll", [{"name": f"IMG_{i}.mp4", "mimeType": "video/mp4", "buffer": bytes(data)} for i in range(3)]); calm("new-free-roll")
             pg.click("#makeBtn"); pg.wait_for_selector(".shot.done"); rid = re.search("list=(.+)", pg.url)[1]
-            ok(pg.locator(".shot.done").count() == 3 and pg.is_enabled("#sendBtn"), "camera roll clips not ready to send"); wait_takes(3)
+            ok(pg.locator(".shot.done").count() == 3 and pg.is_enabled("#sendBtn") and api(rid)["voice"] == "none" and api(rid)["length"] == 7, "picked videos not ready to send"); wait_takes(3)
             pg.evaluate("window.__shotcam.markAllSent().then(() => window.__shotcam.tellSent())"); pg.wait_for_timeout(300)
-            ok([t["name"] for t in api(rid)["takes"]] == [f"{rid} S0{n} take1 phone.mp4" for n in (1, 2, 3)], "camera roll names wrong")
+            ok([t["name"] for t in api(rid)["takes"]] == [f"{rid} S0{n} take1 phone.mp4" for n in (1, 2, 3)], "picked video names wrong")
             # --- Azariah writes the script
             new("script"); pg.fill("#fName", "Pillow"); pg.click("#makeBtn"); pg.wait_for_selector("#listView:not([hidden])")
             pg.wait_for_function("document.getElementById('sub').textContent.includes('writing your script')", timeout=5000); calm("waiting")
@@ -93,7 +103,7 @@ def main():
             def tab(t):
                 pg.click(f".tab[data-t={t}]"); return pg.inner_text("#vids")
             pg.goto(base); pg.wait_for_selector(".vid")
-            ok(pg.locator(".vid").count() == 3 and pg.locator(".tab[data-t=film]").get_attribute("aria-selected") == "true", "To film tab should hold the 3 unfilmed videos")
+            ok(pg.locator(".vid").count() == 4 and pg.locator(".tab[data-t=film]").get_attribute("aria-selected") == "true", "To film tab should hold the 4 unsent videos")
             ok("Script being written" not in pg.inner_text("#vids") and "4 shots to film" in pg.inner_text("#vids"), "To film text wrong: " + pg.inner_text("#vids")); calm("home")
             t = tab("edit"); ok(pg.locator(".vid").count() == 2 and "Takes sent" in t and pg.locator(".strip i").count() == 9, "Editing tab wrong: " + t); calm("home-editing")
             ok("No finished videos yet" in tab("ready"), "Ready tab has no empty message"); calm("home-empty")

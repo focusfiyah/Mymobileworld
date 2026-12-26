@@ -4,7 +4,7 @@
 const json = (status, body) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store'}});
 const str = (v, n) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n);
 const ID = /^[a-z0-9][a-z0-9-]{2,79}$/;
-export const TYPES = ['quick', 'script', 'own', 'roll'];
+export const TYPES = ['quick', 'script', 'own', 'free'];
 const tiktokHost = h => h === 'tiktok.com' || h.endsWith('.tiktok.com');
 
 export function nameFromUrl(u) {
@@ -64,7 +64,7 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     await store.set(day, {n: used + 1});
     const shots = cleanShots(b.shots);
     const rec = {id, slug: id, title: product, product, product_id: str(b.product_id, 24).replace(/\D/g, ''), link: str(b.link, 500), type,
-      voice: b.voice === 'vo' ? 'vo' : 'camera', length: Math.min(60, Math.max(0, Number(b.length) || 0)), by: str(b.by, 40), show: str(b.show, 1500),
+      voice: ['vo', 'none'].includes(b.voice) ? b.voice : 'camera', length: Math.min(60, Math.max(0, Number(b.length) || 0)), by: str(b.by, 40), show: str(b.show, 1500),
       script: str(b.script, 6000), folder: 'Shot Cam takes', shots, stage: shots.length ? 'filming' : 'waiting', created: now().toISOString()};
     await store.set('list/' + id, rec);
     return json(200, rec);

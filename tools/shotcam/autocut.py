@@ -1,6 +1,8 @@
 """First cut from Shot Cam takes. $0, local ffmpeg + OpenCV + faster-whisper. The record decides which edit:
-quick / roll: silent hard cuts, 7-20 s. own / script on camera: best take of each line, gaps closed, her real voice at normal speed.
+quick: silent hard cuts, 7-20 s. own / script on camera: best take of each line, gaps closed, her real voice at normal speed.
 own / script as voiceover: the voice take leads, the best parts of each line's clips play under it.
+free: whatever they filmed, in their order. Talking: all of it minus pauses and repeated tries, clips without talking become cutaways.
+No sound: the best moments of every clip.
 Per-person settings and notes: styles/grace.json, styles/ralph.json (picked by who is filming).
 
 usage: python3 autocut.py LIST.json TAKES_DIR OUT_DIR [--length 7] [--preset veryfast] [--allow-missing]
@@ -143,9 +145,6 @@ def finish(a, plan, cut, total, n, silent, more=()):
 def quick(a, rec, style):
     takes, use, missing = shot_takes(a, rec)
     length = a.length or rec.get("length") or style["quick"]["length"]
-    if rec["type"] == "roll" and length / len(use) < 0.9:   # more clips than fit: keep the best ones, in their order
-        top = sorted(use, key=lambda s: -max([p["score"] for p in pick(takes[s["n"]], 1.0)] or [-99]))[:int(length / 0.9)]
-        use = [s for s in use if s in top]
     need = round(length / len(use) * 30) / 30
     with ThreadPoolExecutor(4) as ex:
         picks = list(ex.map(lambda s: pick(takes[s["n"]], need), use))
@@ -177,13 +176,18 @@ def run_bytes(*a):
     return subprocess.run(a, capture_output=True, check=True).stdout
 
 
-def loud(x):
-    """True where someone is speaking, every 10 ms (level set from this clip's own voice and room noise)."""
+def loud(x, ws=()):
+    """True where someone is speaking, every 10 ms (level set from this clip's own voice and room noise).
+    Between two words of ws only sound near voice level counts, so rustling in a gap is still a gap."""
     n = len(x) // HOP
     db = 20 * np.log10(np.sqrt((x[:n * HOP].reshape(n, HOP) ** 2).mean(1)) + 1e-6)
     db = np.convolve(db, np.ones(3) / 3, "same")
     floor, voice = np.percentile(db, 5), np.percentile(db, 90)
-    return db > max(voice - 27, min(floor + 8, voice - 15))
+    on = db > max(voice - 20, min(floor + 8, voice - 15))
+    for p, q in zip(ws, ws[1:]):
+        if q["a"] - p["b"] > 0.2:
+            k = slice(round(p["b"] * 100) + 5, round(q["a"] * 100) - 5); on[k] &= db[k] > voice - 12
+    return on
 
 
 def longest_pause(x):
@@ -193,17 +197,18 @@ def longest_pause(x):
     return best * HOP / SR
 
 
+COMMON = set("the and you your for are but with that this its they them she her his have has had was can could will just get got too very all out from also when what how there here not dont im ive youre theyre other getting going really".split())
 ONES = "zero one two three four five six seven eight nine ten eleven twelve".split()
 def norm(t):
     w = re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("\u2019", "'").replace("-", " ")).replace("'", "").split()
     return [ONES[int(x)] if x.isdigit() and int(x) < 13 else x for x in w]
 
 
-def transcribe(files, out):
+def transcribe(files, out, *opts):
     py = os.path.expanduser("~/.cache/transcribe-venv/bin/python")
     if not os.path.exists(py):
         sys.exit("NO_TRANSCRIBER: run the transcribe skill once on any file, it installs itself")
-    run(py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.py"), out, *files)
+    run(py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.py"), out, *opts, *files)
     return json.load(open(out))
 
 
@@ -227,9 +232,9 @@ def best_line(line, ws):
     return best
 
 
-def pieces(x, a, b, st):
+def pieces(x, a, b, st, ws=()):
     """Speech stretches between a and b seconds with every pause over st.gap cut down to st.breath."""
-    on = loud(x); n = len(on); lo, hi = int(a * 100), int(b * 100)
+    on = loud(x, ws); n = len(on); lo, hi = int(a * 100), int(b * 100)
     i = max(0, lo - 12); hi2 = min(n, hi + 30)
     while i < min(lo + 25, n) and not on[i]: i += 1          # first sound of the first word
     j = min(hi, n - 1)
@@ -243,8 +248,31 @@ def pieces(x, a, b, st):
             else: runs.append([k, e])
             k = e
         else: k += 1
+    first = next((w for w in ws if abs(w["a"] - a) < 0.02), None)
+    while first and len(runs) > 1 and runs[1][0] < first["b"] * 100 and runs[0][1] - runs[0][0] < 35: runs.pop(0)   # a noise before the first word
     pad = st["breath"] / 2
     return [(max(0, r[0] / 100 - pad), min(len(x) / SR, r[1] / 100 + pad)) for r in runs if r[1] - r[0] >= 4]
+
+
+def build(a, parts, audio, st):
+    """Picture parts + voice pieces -> cut.mp4. Returns its path and length."""
+    hdr = {p: probe(p)["hdr"] for p in {c["file"] for c, _, _ in parts}}
+    out = [os.path.join(a.out, f"part{i:03d}.mp4") for i in range(len(parts))]
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(lambda x: render(dict(x[0][0], hdr=hdr[x[0][0]["file"]]), x[0][1], x[1], a.preset, x[0][2]), zip(parts, out)))
+    pic, cut, raw = (os.path.join(a.out, n) for n in ("picture.mp4", "cut.mp4", "voice.raw"))
+    join(out, pic); x = np.concatenate(audio); x.astype("<f4").tofile(raw)
+    run("ffmpeg", "-v", "error", "-y", "-i", pic, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-af", f"highpass=f=70,loudnorm=I={st['lufs']}:TP=-1.5:LRA=11,aresample={SR}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", cut)
+    total = len(x) / SR
+    return cut, total
+
+
+def voice_piece(x, b, n):
+    """n frames of sound from b seconds, with 5 ms fades so a cut never clicks."""
+    x = x[int(b * SR):int(b * SR) + n * SR // 30].copy(); x = np.pad(x, (0, n * SR // 30 - len(x))); k = SR // 200
+    x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
+    return x
 
 
 def talk(a, rec, style):
@@ -267,12 +295,10 @@ def talk(a, rec, style):
         if not cand:
             weak.append(s["n"]); continue
         cand.sort(key=lambda c: (round(c[0], 2), c[1])); score, _, f, t0, t1 = cand[-1]
-        ps, used = pieces(snd[f], t0, t1, st), []
+        ps, used = pieces(snd[f], t0, t1, st, ws[f]), []
         frames = [max(3, round((e - b) * 30)) for b, e in ps]
         for (b, e), n in zip(ps, frames):
-            x = snd[f][int(b * SR):int(b * SR) + n * SR // 30].copy()
-            x = np.pad(x, (0, n * SR // 30 - len(x))); k = SR // 200
-            x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); audio.append(x)
+            audio.append(voice_piece(snd[f], b, n))
             if not vo:
                 parts.append(({"file": f, "start": round(b, 3), "hdr": None}, n / 30, st["punch"] if zoom else 1.0)); zoom = not zoom
         if vo:   # pictures: best stretches of this line's clips, about style.vo.shot seconds each
@@ -293,15 +319,7 @@ def talk(a, rec, style):
         print(f"S{s['n']:02d} {os.path.basename(f)} {t0:.1f}-{t1:.1f} s, words {score:.0%}")
     if weak: print("LINE_NOT_SAID", *weak); sys.exit(2)
     if starved: print("TOO_SHORT_SHOTS", *starved, "(film these a little longer)"); sys.exit(2)
-    hdr = {p: probe(p)["hdr"] for p in {c["file"] for c, _, _ in parts}}
-    out = [os.path.join(a.out, f"part{i:03d}.mp4") for i in range(len(parts))]
-    with ThreadPoolExecutor(2) as ex:
-        list(ex.map(lambda x: render(dict(x[0][0], hdr=hdr[x[0][0]["file"]]), x[0][1], x[1], a.preset, x[0][2]), zip(parts, out)))
-    pic, cut, raw = (os.path.join(a.out, n) for n in ("picture.mp4", "cut.mp4", "voice.raw"))
-    join(out, pic); x = np.concatenate(audio); x.astype("<f4").tofile(raw)
-    run("ffmpeg", "-v", "error", "-y", "-i", pic, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-        "-af", f"highpass=f=70,loudnorm=I={st['lufs']}:TP=-1.5:LRA=11,aresample={SR}", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", cut)
-    total = len(x) / SR
+    cut, total = build(a, parts, audio, st)
     said = [n for w in transcribe([cut], os.path.join(a.out, "check.json"))[cut] for n in norm(w["w"])]
     want = [n for s in lines for n in norm(s["line"])]
     ops = [o for o in difflib.SequenceMatcher(None, want, said, autojunk=False).get_opcodes() if o[0] != "equal"]
@@ -312,6 +330,109 @@ def talk(a, rec, style):
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": missing, "script_match": round(ratio, 3), "longest_pause": round(pause, 2), "differences": diff, "lines": plan}, cut, total, len(parts), False, more)
 
 
+def sentences(ws):
+    """Spoken words grouped into sentences: at end punctuation or a pause over 0.6 s."""
+    out = []
+    for w in ws:
+        if not out or w["a"] - out[-1][-1]["b"] > 0.6 or re.search(r"[.!?]$", out[-1][-1]["w"]): out.append([])
+        out[-1].append(w)
+    return out
+
+
+def drop_repeats(lines):
+    """Several tries at one sentence: keep the one most like the others (a flub is the odd one out; the later wins a tie),
+    and put it where that sentence was first said."""
+    t = [norm(" ".join(w["w"] for w in l["ws"])) for l in lines]; group = list(range(len(lines)))
+    main = [{x for x in y if len(x) > 2 and x not in COMMON} for y in t]   # compare the words that carry the meaning
+    same = lambda x, y: sum(b.size for b in difflib.SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks())
+    for i in range(len(lines)):
+        for j in range(i):
+            small = min(len(main[i]), len(main[j]))
+            if small >= 2 and len(main[i] & main[j]) / small >= 0.65:
+                old, new = group[i], group[j]; group = [new if g == old else g for g in group]
+    keep, drop = [], []
+    for g in dict.fromkeys(group):
+        ids = [i for i, x in enumerate(group) if x == g]
+        if len(t[ids[0]]) <= 2 and set(t[ids[0]]) <= set(ONES) | {"take"}: drop.append(ids[0]); continue   # "take two"
+        best = max(ids, key=lambda i: (round(sum(2 * same(t[i], t[j]) / (len(t[i]) + len(t[j])) for j in ids), 2), i))
+        keep.append((min(ids), best)); drop += [i for i in ids if i != best]
+    return [lines[b] for _, b in sorted(keep)], [lines[i] for i in sorted(drop)]
+
+
+def free(a, rec, style):
+    takes = find_takes(a.takes, rec["slug"])
+    if not takes: print("NO_TAKES for", rec["slug"]); sys.exit(2)
+    order = [(n, max(takes[n], key=lambda p: int(NAME.match(os.path.basename(p))[3]))) for n in sorted(takes)]   # last try of each clip
+    info = {p: probe(p) for _, p in order}
+    if rec.get("voice") == "none": return free_silent(a, rec, style, order, info)
+    st = style["talk"]; files = [p for _, p in order if info[p]["audio"]]
+    ws = transcribe(files, os.path.join(a.out, "words.json"), "--vad") if files else {}
+    lines, cutaways = [], []
+    for n, p in order:
+        if len(ws.get(p, [])) < 3: cutaways.append((n, p, len(lines))); continue
+        lines += [{"n": n, "file": p, "ws": s} for s in sentences(ws[p])]
+    if not lines:
+        print("NO_TALKING found, cut without sound"); return free_silent(a, rec, style, order, info)
+    kept, dropped = drop_repeats(lines); at = {id(l): i for i, l in enumerate(lines)}
+    snd = {p: sound(p) for p in {l["file"] for l in kept}}
+    spans = []   # neighbours in the same clip stay one stretch, so nothing is cut that does not need to be
+    for l in kept:
+        b, e = l["ws"][0]["a"], l["ws"][-1]["b"]
+        if spans and spans[-1]["file"] == l["file"] and at[id(l)] == spans[-1]["last"] + 1: spans[-1].update(e=e, last=at[id(l)])
+        else: spans.append({"file": l["file"], "n": l["n"], "b": b, "e": e, "first": at[id(l)], "last": at[id(l)]})
+    audio, parts, zoom = [], [], False
+    for sp in spans:
+        for b, e in pieces(snd[sp["file"]], sp["b"], sp["e"], st, ws[sp["file"]]):
+            n = max(3, round((e - b) * 30)); audio.append(voice_piece(snd[sp["file"]], b, n))
+            parts.append(({"file": sp["file"], "start": round(b, 3), "hdr": None, "line": sp["last"]}, n / 30, st["punch"] if zoom else 1.0)); zoom = not zoom
+    used = []
+    for n, p, i in cutaways:   # a clip with no talking covers part of what she says around the moment she filmed it
+        fit = [k for k, (c, d, _) in enumerate(parts) if "line" in c and d >= 1.6 and k > 0]
+        if not fit: break
+        k = min(fit, key=lambda k: (abs(parts[k][0]["line"] - i), -parts[k][1])); c, d, z = parts[k]
+        fr = round(d * 30); cover = min(fr, 48) if fr - 48 >= 15 else fr
+        w = pick([p], cover / 30)
+        if not w: continue
+        rest = fr - cover; new = [(w[0], cover / 30, 1.0)]
+        if rest: new = [(dict(c, start=c["start"]), rest / 30, z)] + new
+        parts[k:k + 1] = new; used.append(n)
+    cut, total = build(a, parts, audio, st); pause = longest_pause(sound(cut))
+    text = lambda l: " ".join(w["w"] for w in l["ws"])
+    want = [n for l in kept for n in norm(text(l))]; heard = [n for w in transcribe([cut], os.path.join(a.out, "check.json"))[cut] for n in norm(w["w"])]
+    ratio = difflib.SequenceMatcher(None, want, heard, autojunk=False).ratio()
+    for l in kept: print(f"  keep S{l['n']:02d}: {text(l)}")
+    for l in dropped: print(f"  dropped repeat S{l['n']:02d}: {text(l)}")
+    print(f"words kept {ratio:.0%}, longest pause {pause:.2f} s, cutaways {used}")
+    more = ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
+    left = [n for n, _, _ in cutaways if n not in used]
+    if left: print("  check: clips not used", left)
+    finish(a, {"id": rec["id"], "length": round(total, 2), "missing": [], "kept": [text(l) for l in kept], "dropped": [text(l) for l in dropped], "cutaways": used}, cut, total, len(parts), False, more)
+
+
+def free_silent(a, rec, style, order, info):
+    length = a.length or rec.get("length") or style["quick"]["length"]; shot = 1.5
+    with ThreadPoolExecutor(4) as ex:
+        m = dict(zip((p for _, p in order), ex.map(lambda x: measure(x[1]), order)))
+    k = max(1, round(length / shot)); need = round(length / k * 30) / 30
+    pool = [sorted((dict(w, n=n, hdr=info[p]["hdr"]) for w in windows(p, info[p], m[p], need)), key=lambda w: -w["score"]) for n, p in order if info[p]["dur"] > need + 0.1]
+    got = []
+    def take(ws):
+        w = next((w for w in ws if all(w["n"] != g["n"] or abs(w["start"] - g["start"]) >= need + 0.3 for g in got)), None)
+        if w: got.append(w)
+        return w
+    for ws in sorted(pool, key=lambda ws: -ws[0]["score"])[:k]: take(ws)      # every clip gets a moment first
+    every = sorted((w for ws in pool for w in ws), key=lambda w: -w["score"])
+    while len(got) < k and take(every): pass
+    if not got: print("TOO_SHORT_SHOTS every clip is under", round(need, 1), "s"); sys.exit(2)
+    got.sort(key=lambda w: (w["n"], w["start"]))
+    parts = [os.path.join(a.out, f"part{i:03d}.mp4") for i in range(len(got))]
+    with ThreadPoolExecutor(2) as ex: list(ex.map(lambda x: render(x[0], need, x[1], a.preset), zip(got, parts)))
+    cut = os.path.join(a.out, "cut.mp4"); join(parts, cut)
+    for w in got: print(f"S{w['n']:02d} from {w['start']} s (light {w['light']}, motion {w['motion']})" + ("  DARK" if w["light"] < 60 else ""))
+    if len(got) < k: print(f"  check: only {len(got)} good moments, {need * len(got):.1f} s instead of {length} s")
+    finish(a, {"id": rec["id"], "length": round(need * len(got), 2), "missing": [], "shots": [dict(w, file=os.path.basename(w["file"])) for w in got]}, cut, need * len(got), len(got), True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("list"); ap.add_argument("takes"); ap.add_argument("out")
@@ -320,4 +441,4 @@ if __name__ == "__main__":
     who = (rec.get("by") or "grace").lower()
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", re.sub(r"[^a-z]", "", who) + ".json")
     style = json.load(open(f if os.path.exists(f) else os.path.join(os.path.dirname(f), "grace.json")))
-    (quick if rec["type"] in ("quick", "roll") else talk)(a, rec, style)
+    (quick if rec["type"] == "quick" else free if rec["type"] == "free" else talk)(a, rec, style)
