@@ -15,8 +15,11 @@ audio; talking videos are transcribed again and compared with the script, and th
 """
 import argparse, difflib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-import cv2
-import numpy as np
+try:
+    import cv2, numpy as np
+except ImportError:   # a fresh session has neither (first real use, 2026-12-26)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "opencv-python-headless", "numpy"], check=True)
+    import cv2, numpy as np
 
 NAME = re.compile(r"^(.+) S(\d\d+) take(\d+)( phone)?(?: ?\(\d+\))?\.(mp4|mov|webm|m4v)$", re.I)
 FPS, W, H = 10, 360, 640
@@ -206,6 +209,9 @@ def norm(t):
 
 def transcribe(files, out, *opts):
     py = os.path.expanduser("~/.cache/transcribe-venv/bin/python")
+    if not os.path.exists(py):   # talking videos need the free local transcriber
+        subprocess.run([sys.executable, "-m", "venv", os.path.dirname(os.path.dirname(py))], check=True)
+        subprocess.run([py, "-m", "pip", "install", "-q", "faster-whisper", "numpy"], check=True)
     if not os.path.exists(py):
         sys.exit("NO_TRANSCRIBER: run the transcribe skill once on any file, it installs itself")
     run(py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.py"), out, *opts, *files)
