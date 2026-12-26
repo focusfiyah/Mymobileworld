@@ -33,3 +33,9 @@ Scope: one silent 7-20 s edit (V1) cut from Grace's real HD footage only ($0, no
 
 - [x] G8: Brain job note + session log written, Active work line added/removed, BRAIN_OK, merged to main
   EVIDENCE: 2026-12-26 BRAIN_OK (662 notes); vault pushed; job merged to origin/main (90a696a)
+
+- [x] G9: Grace msg 1558 folded in: V2 ~20 s (7-20), bag opening, all 8 designs listed and ticked against the cut; Ralph's OK on V2; Drive V2 size = local; V1 to Older versions; Telegram done to Ralph and Grace
+  CHECK: python3 check.py d2 7 20
+  EXPECT: CUT_OK d2
+  CWD: .
+  EVIDENCE: 2026-12-26 CUT_OK d2 19.90s, CUTS_OK cuts=12; Drive V2 24,896,465 B = local; designs A-D bralette+panty each seen
