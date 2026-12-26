@@ -126,6 +126,14 @@ h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 .tab i{font:700 17px var(--head);margin-left:5px}
 .tab[data-t=film] i{color:var(--accent)}.tab[data-t=edit] i{color:var(--blue)}.tab[data-t=ready] i{color:var(--ok)}
 .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--panel2);transition:transform .25s var(--ease)}
+.tab i.new{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ok);color:#06210f!important;font-size:15px;vertical-align:1px}
+.vid.fresh,.vid.fresh:last-child{background:#12291f;border:2px solid var(--ok);border-radius:16px;padding:16px;margin-top:12px}
+.newtag{align-self:flex-start;background:var(--ok);color:#06210f;font-weight:700;font-size:14px;border-radius:8px;padding:3px 10px}
+.vid.fresh .watch{align-self:stretch;justify-content:center;font-size:18px;min-height:52px}
+.askbox{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:14px 14px 14px 16px;margin-top:14px}
+.askbox div{flex:1}.askbox b{display:block}.askbox span{color:var(--muted);font-size:14px}
+.askbox button{background:var(--accent);color:#2a1a00;font-weight:700;border-radius:12px;min-height:46px;padding:10px 16px;flex:none}
+.step .watch{display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#06210f;font-weight:700;border-radius:12px;padding:10px 18px;min-height:46px;text-decoration:none;margin-top:8px}
 .vids{display:flex;flex-direction:column;margin-top:10px}
 .vid{border-bottom:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column;gap:12px}
 .vid:last-child{border-bottom:0}
@@ -177,6 +185,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <button class="tab" role="tab" data-t="edit" aria-controls="vids" aria-selected="false">Editing<i></i></button>
     <button class="tab" role="tab" data-t="ready" aria-controls="vids" aria-selected="false">Ready<i></i></button>
   </div>
+  <div id="homeAsk"></div>
   <div class="vids" id="vids" role="tabpanel" aria-live="polite"></div>
   <div class="bottombar"><button class="btn primary" id="newBtn">New video</button></div>
 </section>
@@ -282,6 +291,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       <div class="sub" id="doneSum"></div>
     </div>
     <div class="tracker" id="doneTrack"></div>
+    <div id="doneAsk"></div>
     <div class="closehint" id="doneHint"></div>
     <div class="row">
       <button class="btn" id="doneBack">Back to shots</button>
@@ -357,7 +367,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       $('sub').textContent = 'Check the link you were sent (list "' + listId + '").';
       return;
     }
-    remember(list);
+    remember(list); saw(list); syncAlerts().catch(() => {});
     document.title = 'Shot Cam · ' + list.title;
     $('title').textContent = list.title;
     if (free()) $('helpTxt').innerHTML = '<b>How it works.</b> Tap the clip, press the red button, film anything you like, and press it again to stop. Keep it and film the next one, as many as you want. When you\'re done, tap <b>Send clips</b>.';
@@ -365,9 +375,11 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     await loadStatus();
     renderList();
     setInterval(async () => {
-      if (document.hidden || $('listView').hidden) return;
-      const had = list.shots.length;
+      if (document.hidden || ($('listView').hidden && $('doneView').hidden)) return;
+      const had = list.shots.length, was = watchable();
       await loadStatus();
+      if (!was && watchable()) toast('Your video is ready to watch.', 5000);
+      if (!$('doneView').hidden) { if (was !== watchable()) openDone(); return; }
       if (!free() && list.shots.length !== had) renderList(); else renderStatus();
     }, 60000);
   }
@@ -377,6 +389,40 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const icon = n => { const t = document.createElement('template'); t.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; return t.content.firstChild; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const TAB = {waiting: 'film', filming: 'film', sent: 'edit', cutting: 'edit', ready: 'ready', done: 'ready'};
+  const tabOf = l => l.stage === 'ready' && !l.review_url ? 'edit' : TAB[l.stage] || 'film';   // Ready means there is something to watch
+  // "New" until it is watched or opened on this phone
+  const isNew = l => !!(l.alert && l.alert.kind === 'watch' && LS.get('shotcam-seen', {})[l.id] !== l.alert.key);
+  function saw(l) { if (l && l.alert) { const m = LS.get('shotcam-seen', {}); m[l.id] = l.alert.key; LS.set('shotcam-seen', m); } }
+  const told = new Set();
+  function badge() { const n = vids.filter(v => isNew(v.l)).length; try { n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) {} }
+
+  // ---------- phone alerts (iPhone: only from the Home Screen icon, and only after a tap) ----------
+  const canAlert = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const myIds = () => LS.get('shotcam-videos', []).map(x => x.id).filter(x => x !== 'sample').slice(0, 40);
+  async function syncAlerts(hello) {
+    if (!canAlert || Notification.permission !== 'granted') return false;
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const k = (await (await fetch('/api/alertkey')).json()).key, raw = atob(k.replace(/-/g, '+').replace(/_/g, '/'));
+      sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, c => c.charCodeAt(0))});
+    }
+    const mark = sub.endpoint + myIds().join(); if (!hello && LS.get('shotcam-alerts', '') === mark) return true;
+    const r = await fetch('/api/alerts', {method: 'POST', body: JSON.stringify({ids: myIds(), sub, hello: !!hello})});
+    if (r.ok) LS.set('shotcam-alerts', mark); return r.ok;
+  }
+  function askAlerts(where) {
+    const box = $(where); box.replaceChildren();
+    if (!canAlert || Notification.permission !== 'default' || !myIds().length) return;
+    const d = el('div', 'askbox'), t = el('div'), b = el('button', '', 'Turn on'); t.append(el('b', '', 'Get told when it’s ready'), el('span', '', 'An alert on your phone, even when Shot Cam is closed.'));
+    b.onclick = async () => {
+      b.disabled = true; let ok = false;
+      try { ok = await Notification.requestPermission() === 'granted' && await syncAlerts(true); } catch (e) {}
+      toast(ok ? 'Alerts are on. A test alert is on its way.' : Notification.permission === 'denied' ? 'Alerts are off for Shot Cam. You can turn them on in your phone’s Settings.' : 'That didn’t work. Try again in a minute.', 5000);
+      askAlerts(where);
+    };
+    d.append(t, b); box.append(d);
+  }
   const EMPTY = {film: ['Nothing to film', 'Tap New video and paste a product link.'], edit: ['Nothing being edited', 'Videos land here once you send your takes.'], ready: ['No finished videos yet', 'Your first cut shows up here to watch.']};
   let tab = '', vids = [];
   // shots already filmed on this phone, read from the saved keys so no video is loaded
@@ -384,28 +430,32 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   async function renderHome() {
     show('homeView');
     if (!vids.length) $('vids').replaceChildren(el('div', 'spin'));
-    vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async x => { const [l, f] = await Promise.all([fetchList(x.id), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: TAB[l.stage] || 'film'}; }))).filter(Boolean);
+    vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async x => { const [l, f] = await Promise.all([fetchList(x.id), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: tabOf(l)}; }))).filter(Boolean);
+    const news = vids.filter(v => isNew(v.l) && !told.has(v.l.alert.key));
+    if (news.length) { if (tab) toast(news.length > 1 ? 'You have new videos to watch.' : 'Your video is ready to watch.', 5000); news.forEach(v => told.add(v.l.alert.key)); tab = 'ready'; }
+    badge(); askAlerts('homeAsk'); syncAlerts().catch(() => {});
     if (!tab) tab = (['film', 'edit', 'ready'].find(t => vids.some(v => v.tab === t))) || 'film';
     drawTab();
   }
   function drawTab() {
     [...document.querySelectorAll('.tab')].forEach((b, i) => {
       const on = b.dataset.t === tab, n = vids.filter(v => v.tab === b.dataset.t).length;
-      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('i').textContent = n || '';
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('i').textContent = n || ''; b.querySelector('i').className = b.dataset.t === 'ready' && vids.some(v => isNew(v.l)) ? 'new' : '';
       if (on) $('pill').style.transform = 'translateX(' + i * 100 + '%)';
     });
-    const rows = vids.filter(v => v.tab === tab);
+    const rows = vids.filter(v => v.tab === tab).sort((a, b) => isNew(b.l) - isNew(a.l));
     if (!rows.length) { const e = el('div', 'empty'); e.append(el('b', '', EMPTY[tab][0]), EMPTY[tab][1]); $('vids').replaceChildren(e); return; }
     $('vids').replaceChildren(...rows.map(({id, l, f}) => {
-      const n = (l.shots || []).length, st = l.stage, row = el('div', 'vid ' + tab), open = el('button', 'open');
+      const n = (l.shots || []).length, st = l.stage, fresh = isNew(l), row = el('div', 'vid ' + tab + (fresh ? ' fresh' : '')), open = el('button', 'open');
+      if (fresh) row.append(el('span', 'newtag', 'New'));
       open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
       open.onclick = () => { location.search = '?list=' + id; };
       row.append(open);
       const fr = l.type === 'free', cells = fr ? f : n;
       if (cells) { const s = el('div', 'strip'); for (let i = 0; i < cells; i++) s.append(el('i', i < f ? 'on' : '')); s.setAttribute('aria-hidden', 'true'); row.append(s); }
       row.append(el('div', 'state', st === 'waiting' ? 'Script being written' : tab === 'film' && fr ? (f ? f + (f > 1 ? ' clips' : ' clip') + ' filmed. Send when you\'re done.' : 'Film it your way') : tab === 'film' ? (f ? f >= n ? 'All filmed. Send your clips.' : f + ' of ' + n + ' shots filmed' : n + (n > 1 ? ' shots' : ' shot') + ' to film')
-        : st === 'sent' ? 'Takes sent. Editing starts soon.' : st === 'cutting' ? l.note || 'Being edited now' : st === 'done' ? 'Approved and in Drive' : l.note || 'First cut is ready'));
-      if (l.review_url && /^https:/.test(l.review_url) && tab === 'ready') { const a = el('a', 'watch'); a.href = l.review_url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('play'), 'Watch it'); row.append(a); }
+        : st === 'sent' ? 'Takes sent. Editing starts soon.' : st === 'cutting' ? l.note || 'Being edited now' : tab === 'ready' ? 'Ready to watch' : l.note || 'First cut is being checked'));
+      if (l.review_url && /^https:/.test(l.review_url) && tab === 'ready') { const a = el('a', 'watch'); a.href = l.review_url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('play'), 'Watch it'); a.onclick = () => { saw(l); badge(); setTimeout(drawTab, 400); }; row.append(a); }
       return row;
     }));
   }
@@ -660,15 +710,16 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     if (list.live) { const l = await fetchList(listId); if (l && l.live) { if (!free() && l.shots.length !== list.shots.length) list = l; remote = {stage: l.stage, note: l.note, review_url: l.review_url}; } return; }
     try { const r = await fetch('lists/' + listId + '-status.json', {cache: 'no-store'}); remote = r.ok ? await r.json() : {}; } catch (e) { remote = {}; }
   }
+  const watchable = () => ['ready', 'done'].includes(remote.stage) && !!remote.review_url;
   function trackerHTML(takes) {
     const filmedShots = new Set(takes.map(t => t.n)).size, total = free() ? filmedShots : list.shots.length;
     const sent = takes.length > 0 && takes.every(isSent);
-    const stage = remote.stage === 'done' ? 'ready' : remote.stage || '';
+    const stage = remote.stage === 'done' || watchable() ? 'ready' : remote.stage === 'ready' ? 'cutting' : remote.stage || '';
     const steps = [
       {t: 'Filmed', d: filmedShots + ' of ' + total + ' shots', done: filmedShots === total},
       {t: 'Clips sent', d: sent ? takes.length + (takes.length > 1 ? ' takes' : ' take') + ' sent' : 'Not sent yet', done: sent},
       {t: 'First cut being made', d: stage === 'ready' ? 'Done' : stage === 'cutting' ? (remote.note || 'Azariah is editing your takes now') : 'Starts once your clips arrive', done: stage === 'ready', now: sent && stage !== 'ready'},
-      {t: 'Ready to watch', d: stage === 'ready' ? (remote.note || 'Your first cut is ready') : 'You’ll get a Telegram message', done: stage === 'ready', link: stage === 'ready' && remote.review_url}
+      {t: 'Ready to watch', d: stage === 'ready' ? 'Your video is ready' : 'We’ll let you know', done: stage === 'ready', link: stage === 'ready' && remote.review_url}
     ];
     let firstOpen = steps.findIndex(x => !x.done);
     const box = document.createElement('div');
@@ -678,7 +729,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       const dot = document.createElement('div'); dot.className = 'dot'; x.done ? dot.append(icon('check')) : dot.textContent = row.classList.contains('now') ? '' : i + 1;
       const tx_ = document.createElement('div'); const b = document.createElement('b'); b.textContent = x.t; const sp = document.createElement('span'); sp.textContent = x.d;
       tx_.append(b, sp);
-      if (x.link) { const a = document.createElement('a'); a.href = x.link; a.textContent = ' Watch it'; a.target = '_blank'; a.rel = 'noopener'; sp.append(' · '); sp.append(a); }
+      if (x.link) { const a = document.createElement('a'); a.href = x.link; a.className = 'watch'; a.append(icon('play'), 'Watch it'); a.target = '_blank'; a.rel = 'noopener'; tx_.append(a); }
       row.append(dot, tx_); box.append(row);
     });
     return box;
@@ -704,9 +755,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       $('doneHint').append(hb, ' Tap Back to shots to film ' + (missing.length > 1 ? 'them' : 'it') + ', then send those.');
     } else {
       hb.textContent = safe ? 'Your clips are safe in Drive.' : list.live ? 'All your clips arrived. You can close Shot Cam now.' : 'Check the Drive app to see that they arrived.';
-      $('doneHint').append(hb, ' You’ll get a message on Telegram when the first cut is ready to watch.');
+      $('doneHint').append(hb, watchable() ? ' Tap Watch it to see your video.' : ' We’ll let you know when the first cut is ready to watch.');
     }
-    $('doneHead').textContent = safe ? 'Safe in Drive' : 'Sent';
+    askAlerts('doneAsk'); $('doneHead').textContent = watchable() ? 'Ready to watch' : safe ? 'Safe in Drive' : 'Sent';
     $('clearBtn').hidden = !safe; $('againBtn').hidden = safe || !!list.live;   // only Azariah moving the video to "cutting" proves the files arrived
     $('clearBtn').textContent = 'Free up phone space'; delete $('clearBtn').dataset.sure;
     $('toast').hidden = true;
@@ -833,6 +884,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   window.__shotcam_done = openDone;
   $('closeSend').onclick = () => { show('listView'); renderList(); };
   $('shareAll').onclick = async () => { if (list.live) return upload(); const t = (await allTakes()).filter(x => !x.sent); share(t.length ? t : await allTakes()); };
+  const freshen = () => { if (!document.hidden && !$('homeView').hidden) renderHome(); };
+  setInterval(freshen, 45000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', freshen);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('camView').hidden && !stream) startStream(); if (!document.hidden && !$('homeView').hidden) renderHome(); });
 
   window.__shotcam = {splitScript, upload, state: () => ({list, idx, recording: !!(rec && rec.state === 'recording')}), allTakes,

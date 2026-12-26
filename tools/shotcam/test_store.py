@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import store
 DB = {"x-1": {"id": "x-1", "stage": "sent", "sent_at": "T1", "created": "1", "product": "Plush Heart Pillow"}}; heard = []
 store.get = lambda i: copy.deepcopy(DB.get(i)); store.ids = lambda: list(DB)
-store.parts = lambda i: {}
+store.nudge = lambda i: None; store.parts = lambda i: {}
 store.put = lambda r: DB.__setitem__(r["id"], copy.deepcopy(r))
 class P: 
     def __init__(s, out): s.stdout, s.stderr = out, ""

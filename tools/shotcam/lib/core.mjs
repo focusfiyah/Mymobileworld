@@ -49,17 +49,33 @@ export function takeKey(id, name, size) {
 const partsOf = size => Math.ceil(size / PART);
 const have = async (store, key) => (await store.keys(key)).map(k => Number(k.slice(key.length)));
 
+// What the person filming should hear about, or null. `key` changes when there is something new, so each thing is told once.
+export function alertOf(r) {
+  if (['ready', 'done'].includes(r.stage) && /^https:/.test(r.review_url || '')) return {key: 'watch ' + r.review_url, kind: 'watch', title: 'Your video is ready', body: r.product || r.title || ''};
+  if (r.stage === 'filming' && r.sent_at && r.note) return {key: 'film ' + r.sent_at + r.note, kind: 'film', title: 'One more thing to film', body: r.note};
+  if (r.stage === 'filming' && r.type === 'script') return {key: 'film shots', kind: 'film', title: 'Your shots are ready to film', body: r.product || ''};
+  return null;
+}
+const PUSH_HOSTS = /^(web\.push\.apple\.com|[a-z0-9-]+\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
+function cleanSub(s) {
+  let u; try { u = new URL(s.endpoint); } catch { return null; }
+  const k = s.keys || {};
+  if (u.protocol !== 'https:' || u.port || !PUSH_HOSTS.test(u.hostname) || s.endpoint.length > 1000 || !/^[\w-]{80,100}$/.test(k.p256dh || '') || !/^[\w-]{16,40}$/.test(k.auth || '')) return null;
+  return {endpoint: s.endpoint, keys: {p256dh: k.p256dh, auth: k.auth}};
+}
+
 export async function handle(req, store, fetcher = fetch, now = () => new Date()) {
   const url = new URL(req.url), path = url.pathname.replace(/^.*\/api\//, '');
   if (req.method === 'GET' && path === 'list') {
     const id = url.searchParams.get('id') || '';
     if (!ID.test(id)) return json(400, {error: 'bad id'});
     const rec = await store.get('list/' + id);
-    return rec ? json(200, rec) : json(404, {error: 'not found'});
+    return rec ? json(200, {...rec, alert: alertOf(rec)}) : json(404, {error: 'not found'});
   }
   if (req.method === 'GET' && path === 'resolve') {
     try { return json(200, await resolve(url.searchParams.get('url') || '', fetcher)); } catch { return json(200, {}); }
   }
+  if (req.method === 'GET' && path === 'alertkey') { const k = await store.get('vapid'); return k ? json(200, {key: k.publicKey}) : json(404, {error: 'not set up'}); }
   if (path === 'take') {   // GET: which pieces are here. POST: save one piece.
     const q = url.searchParams, id = q.get('id') || '', size = Number(q.get('size')), key = takeKey(id, q.get('name'), size);
     if (!key) return json(400, {error: 'bad take'});
@@ -93,6 +109,24 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
       script: str(b.script, 6000), folder: 'Shot Cam takes', shots, stage: shots.length ? 'filming' : 'waiting', created: now().toISOString()};
     await store.set('list/' + id, rec);
     return json(200, rec);
+  }
+  if (path === 'alerts') {   // this phone wants to hear about these videos
+    const sub = b.sub && cleanSub(b.sub); if (!sub) return json(400, {error: 'bad subscription'});
+    const ids = (Array.isArray(b.ids) ? b.ids : []).filter(i => typeof i === 'string' && ID.test(i)).slice(0, 40);
+    for (const id of ids) {
+      if (!await store.get('list/' + id)) continue;
+      const p = (await store.get('push/' + id)) || {subs: [], told: []};
+      p.subs = [...p.subs.filter(x => x.endpoint !== sub.endpoint), sub].slice(-5); await store.set('push/' + id, p);
+    }
+    return json(200, {ok: true, hello: b.hello ? await store.push(sub, {title: 'Alerts are on', body: 'You will hear from Shot Cam when a video is ready.', tag: 'hello'}) : undefined});
+  }
+  if (path === 'nudge') {   // open to anyone, so it can only say what the saved record says, once
+    const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id), a = rec && alertOf(rec), p = rec && await store.get('push/' + id);
+    if (!a || !p || !p.subs.length || p.told.includes(a.key)) return json(200, {alerted: 0});
+    p.told = [...p.told, a.key].slice(-30); await store.set('push/' + id, p);
+    const codes = await Promise.all(p.subs.map(x => store.push(x, {title: a.title, body: a.body, tag: id, badge: true, url: a.kind === 'watch' ? './' : './?list=' + id})));
+    p.subs = p.subs.filter((x, i) => ![404, 410].includes(codes[i])); await store.set('push/' + id, p);
+    return json(200, {alerted: codes.filter(c => c >= 200 && c < 300).length, codes});
   }
   if (path === 'sent') {
     const id = str(b.id, 80);
