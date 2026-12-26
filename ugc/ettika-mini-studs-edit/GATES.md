@@ -14,6 +14,6 @@ OWNS: ugc/ettika-mini-studs-edit/**
   CHECK: python3 cuts.py d1
   EXPECT: CUTS_OK
 - [x] G6: every frame viewed, 2x on hands, face, ears, jewelry edges; REMOVED.md checked; no text, no captions
-- [ ] G7: review page published; Ralph OKs that exact cut
-- [ ] G8: Drive "CURRENT - Ettika Mini Studs V1.mp4" size equals local out/ett_d1.mp4
-- [ ] G9: Telegram to Grace group (-5234107715) and Ralph (7628331161) AFTER G8 only, with checkmark and link
+- [x] G7: review page published; Ralph OKs that exact cut
+- [x] G8: Drive "CURRENT - Ettika Mini Studs V1.mp4" size equals local out/ett_d1.mp4
+- [x] G9: Telegram to Grace group (-5234107715) and Ralph (7628331161) AFTER G8 only, with checkmark and link
