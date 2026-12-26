@@ -13,6 +13,21 @@ PLANS = {"d1": {"segs": [
   ("0169", 7.2, 9.0),    # waistband stretched wide
   ("0169", 31.5, 33.5),  # soft cotton lining inside
   ("0168", 8.8, 10.1),   # all 8 again, steady (hand-free)
+]},
+"d2": {"segs": [   # Grace msg 1558: ~20 s, the bag-opening part, every design (panty and bralette) at least once
+  ("0168", 1.5, 3.7),    # all 8 pieces flat, 4 prints
+  ("0167", 0.3, 1.5),    # the pack
+  ("0167", 6.0, 8.4),    # she opens the bag (zip, pieces inside)
+  ("0167", 28.2, 29.8),  # B white-strawberry brief
+  ("0168", 6.8, 8.3),    # B white-strawberry cami + C cherry cami/brief
+  ("0169", 14.2, 15.8),  # C cherry brief
+  ("0169", 0.1, 1.7),    # D flower brief stretched
+  ("0168", 12.6, 13.6),  # D flower cami + A hearts brief
+  ("0167", 43.4, 45.0),  # A pink-hearts brief
+  ("0169", 43.5, 45.5),  # A pink-hearts cami stretched
+  ("0169", 7.2, 8.4),    # waistband stretched wide
+  ("0169", 31.5, 32.7),  # soft cotton lining inside
+  ("0168", 8.8, 9.6),    # all 8 again, steady
 ]}}
 def render(tag, preset="medium"):
     segs = PLANS[tag]["segs"]; ins = []; f = ""
