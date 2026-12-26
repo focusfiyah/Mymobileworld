@@ -22,10 +22,10 @@ def serve():
     return srv
 
 # Netlify's free plan pins a "Powered by Netlify" badge at the bottom right (about 170x40 px,
-# Ralph's OnePlus 2026-11-11). No button may sit in that corner on any screen.
+# Ralph's OnePlus 2026-11-11). No fixed button may sit in that corner on any screen (cards that scroll past it are fine).
 BADGE_JS = """() => {
   const zone = {l: innerWidth - 200, t: innerHeight - 64, r: innerWidth, b: innerHeight};
-  return [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => {
+  return [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !(b.classList.contains('opt') || b.classList.contains('shot') || b.classList.contains('vid'))).map(b => {
     const r = b.getBoundingClientRect();
     return (r.right > zone.l && r.left < zone.r && r.bottom > zone.t && r.top < zone.b) ? (b.id || b.textContent.trim()) : null;
   }).filter(Boolean);

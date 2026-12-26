@@ -4,7 +4,7 @@
 const json = (status, body) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store'}});
 const str = (v, n) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n);
 const ID = /^[a-z0-9][a-z0-9-]{2,79}$/;
-export const TYPES = ['quick', 'script', 'own'];
+export const TYPES = ['quick', 'script', 'own', 'roll'];
 const tiktokHost = h => h === 'tiktok.com' || h.endsWith('.tiktok.com');
 
 export function nameFromUrl(u) {

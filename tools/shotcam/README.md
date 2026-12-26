@@ -1,24 +1,29 @@
 # Shot Cam
 
-Phone camera page that tells you what to film (Ralph 2026-11-11, inspired by Brooke Hall's IRIS; our own name and look).
-Live: https://shotcam-azariah.netlify.app/?list=<list id>  (Netlify site 3ef9e069-06a1-4ff2-ad8b-507f57399e81, team login turned off so Grace opens it without signing in).
+Our own filming app for Grace (iPhone) and Ralph (Android), inspired by Brooke Hall's IRIS. Open https://shotcam-azariah.netlify.app on the phone.
 
-Status (2026-11-11): Part A built and live, $0. Browser test passes (fake camera, 1920x1080 MP4). Android test passed on Ralph's OnePlus (G4). Waiting on Grace's iPhone test (G3), sent to her on Telegram 2026-11-11 with the Drive folder "Shot Cam test" (1J4cLHJTbiW4OYZDLyyMdjqZ8rITEi2nU, anyone with link can edit). Parts B-D (auto first cut, camera roll mode, style memory) not started. Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
+Status (2026-12-26): everything built, live, $0. Left: one real product filmed on Grace's iPhone, start to finish, timed (gate G9). Plan: https://claude.ai/artifact/GEAzcFQRkMgtMn1fcC7ppz
 
-## Decisions
-- Main camera = the page camera (red button), so the shot card stays on screen while filming; the Phone camera button for hero/close-up product shots that need the most detail (Ralph 2026-11-11, tapped). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 1080x1920 29.6 fps 17.5 Mbit/s.
-- Takes go to Google Drive at full quality, never Telegram (Telegram shrinks to 464x848) (Ralph 2026-11-11).
-- Netlify free plan shows a "Powered by Netlify" badge bottom right that cannot be turned off on this plan; every screen keeps a 68 px strip clear for it (test checks it).
+## What it does
+- Home: To film, Editing, Ready tabs. New video: paste the product link, pick a kind.
+  - **Quick cuts**: silent, 7 or 10 s, music added in TikTok. Shots start and stop by themselves (4 s each).
+  - **I have my own script**: pasted, kept word for word, on camera or voiceover.
+  - **Use clips I already have**: 3 to 12 from the camera roll, cut silent.
+  - **Write me a script**: Azariah writes it, the shots then appear in the app.
+- Takes go to Drive folder "Shot Cam takes" (1J4cLHJTbiW4OYZDLyyMdjqZ8rITEi2nU, anyone with the link can edit) as `<video id> S03 take2.mp4`; the id carries the product, so any folder works.
+- The hourly Telegram check picks up new requests and takes, one session per product: `INTAKE.md`.
+- `autocut.py` makes the first cut and checks itself. `styles/` holds each person's settings and notes; add a line when they give a note on a cut.
+- `store.py status` moves the video in the app and speaks the stage on Ralph's wrist.
 
-## Use
-- One shot list per video: `site/lists/<id>.json` (title, slug for file names, note, folder = Drive folder name to pick, shots: n, direction, line, frame, hand, seconds). Then `./deploy.sh` and `python3 check_live.py <id>`. Send the link `...?list=<id>`.
-- On the phone: tap a shot, red button = 3-2-1 then record, tap to stop, Keep or retake; any order; Flip = front camera; Phone camera = the phone's own camera app at full quality. Takes stay on the phone (IndexedDB) until sent.
-- Send to Drive: share menu, Drive, pick the folder. Files are named `<slug> S03 take2.mp4` (`... phone.mov` for phone-camera takes).
-
-## After sending (status screen)
-- When every take is sent, the page shows "Sent to Drive" with a 4-step tracker: Filmed, Sent to Drive, First cut being made, Ready to watch (plus "you can close this page", or which shots are still missing). "Free up phone space" deletes sent takes from the phone only.
-- Steps 3-4 read `site/lists/<id>-status.json`, which Azariah writes and deploys: `{"stage": "cutting", "note": "..."}` while editing, then `{"stage": "ready", "note": "...", "review_url": "<review page>"}`. The page re-reads it every minute. Also send the Telegram message the page promises.
+## Files
+`site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-- `python3 test_shotcam.py` (headless Chromium, fake camera) prints SHOTCAM_TEST_OK.
-- `python3 check_live.py` prints SHOTCAM_LIVE_OK.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `autocut.py` CUT_OK on real takes.
+
+## Decisions
+- Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.
+- Full-quality takes go to Drive, never Telegram (464x848).
+- Link in the app, not sent separately; own-script option; one final test instead of separate ones; first Netlify account (focusfiyah); spoken wrist note at each stage (Ralph 2026-12-26).
+- The Netlify badge cannot be turned off on the free plan: every screen keeps a 68 px strip clear.
+- iPhone HDR footage is tone mapped, or it looks pale.

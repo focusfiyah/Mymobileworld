@@ -21,6 +21,11 @@ def main():
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2 if shots_dir else 1, is_mobile=True, has_touch=True, permissions=["camera"])
             pg = ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
+            def wait_takes(n):   # poll here: wait_for_function treats a promise as true at once
+                for _ in range(150):
+                    if pg.evaluate("window.__shotcam.allTakes().then(t => t.length)") == n: return
+                    pg.wait_for_timeout(100)
+                raise AssertionError(f"never reached {n} saved takes")
             def snap(n):
                 if shots_dir: pg.screenshot(path=os.path.join(shots_dir, n + ".png"))
             def calm(n):
@@ -44,12 +49,12 @@ def main():
             pg.wait_for_function("document.getElementById('preview').videoWidth > 0", timeout=10000); calm("camera-quick")
             for n in range(1, 7):
                 pg.click("#recBtn")   # one tap: it must stop, save and move on alone
-                pg.wait_for_function(f"window.__shotcam.allTakes().then(t => t.length >= {n})", timeout=15000)
+                wait_takes(n)
                 if n == 1:
                     pg.wait_for_function("document.getElementById('cardK').textContent === 'Shot 2 of 6'", timeout=3000)
                     pg.click("#lineBtn"); pg.wait_for_function("document.getElementById('cardK').textContent === 'Shot 1 of 6'", timeout=3000)
                     ok(pg.evaluate("window.__shotcam.allTakes().then(t => t.length)") == 0, "Redo last did not delete the clip")
-                    pg.click("#recBtn"); pg.wait_for_function("window.__shotcam.allTakes().then(t => t.length === 1)", timeout=15000)
+                    pg.click("#recBtn"); wait_takes(1)
                 pg.wait_for_timeout(300)
             pg.wait_for_selector("#listView:not([hidden])", timeout=5000)
             ok(pg.evaluate("window.__gum.every(a => a === false)"), "quick cuts asked for the microphone")
@@ -70,6 +75,13 @@ def main():
             calm("list-own")
             new("own"); pg.fill("#fName", "Pillow"); pg.fill("#fScript", SCRIPT); pg.click("#fVoice [data-v=vo]"); pg.click("#makeBtn"); pg.wait_for_selector(".shot")
             rec = api(re.search("list=(.+)", pg.url)[1]); ok(rec["shots"][-1]["frame"] == "voice" and rec["shots"][-1]["line"].split() == SCRIPT.split(), "voiceover card wrong")
+            # --- camera roll
+            new("roll"); pg.fill("#fName", "Pillow"); pg.click("#makeBtn"); ok(pg.is_visible("#fErr"), "camera roll: no message without clips")
+            pg.set_input_files("#fRoll", [{"name": f"IMG_{i}.mp4", "mimeType": "video/mp4", "buffer": data and bytes(data)} for i in range(3)]); calm("new-roll")
+            pg.click("#makeBtn"); pg.wait_for_selector(".shot.done"); rid = re.search("list=(.+)", pg.url)[1]
+            ok(pg.locator(".shot.done").count() == 3 and pg.is_enabled("#sendBtn"), "camera roll clips not ready to send"); wait_takes(3)
+            pg.evaluate("window.__shotcam.markAllSent().then(() => window.__shotcam.tellSent())"); pg.wait_for_timeout(300)
+            ok([t["name"] for t in api(rid)["takes"]] == [f"{rid} S0{n} take1 phone.mp4" for n in (1, 2, 3)], "camera roll names wrong")
             # --- Azariah writes the script
             new("script"); pg.fill("#fName", "Pillow"); pg.click("#makeBtn"); pg.wait_for_selector("#listView:not([hidden])")
             pg.wait_for_function("document.getElementById('sub').textContent.includes('writing your script')", timeout=5000); calm("waiting")
@@ -78,7 +90,15 @@ def main():
             urllib.request.urlopen(urllib.request.Request(base + "__set", data=json.dumps({"key": "list/" + rec["id"], "value": rec}).encode(), method="POST"))
             pg.reload(); pg.wait_for_selector(".shot")
             # --- home shows every video with where it is
-            pg.goto(base); pg.wait_for_function("document.querySelectorAll('.vid').length === 4 && document.getElementById('vids').textContent.includes('Takes sent')", timeout=5000); calm("home")
+            def tab(t):
+                pg.click(f".tab[data-t={t}]"); return pg.inner_text("#vids")
+            pg.goto(base); pg.wait_for_selector(".vid")
+            ok(pg.locator(".vid").count() == 3 and pg.locator(".tab[data-t=film]").get_attribute("aria-selected") == "true", "To film tab should hold the 3 unfilmed videos")
+            ok("Script being written" not in pg.inner_text("#vids") and "4 shots to film" in pg.inner_text("#vids"), "To film text wrong: " + pg.inner_text("#vids")); calm("home")
+            t = tab("edit"); ok(pg.locator(".vid").count() == 2 and "Takes sent" in t and pg.locator(".strip i").count() == 9, "Editing tab wrong: " + t); calm("home-editing")
+            ok("No finished videos yet" in tab("ready"), "Ready tab has no empty message"); calm("home-empty")
+            rec = api(vid); rec.update(stage="ready", review_url="https://example.com/cut"); urllib.request.urlopen(urllib.request.Request(base + "__set", data=json.dumps({"key": "list/" + vid, "value": rec}).encode(), method="POST"))
+            pg.goto(base); pg.wait_for_selector(".vid"); tab("ready"); ok(pg.get_attribute(".watch", "href") == "https://example.com/cut", "no Watch it button on a finished video"); calm("home-ready")
             ok(not errs, "page errors: " + "; ".join(errs)); b.close()
         for body, want in (({"id": "../x", "product": "a", "type": "quick"}, 400), ({"id": "abc-quick", "product": "a", "type": "nope"}, 400), ({"id": vid, "product": "a", "type": "quick"}, 409)):
             try: got = urllib.request.urlopen(urllib.request.Request(base + "api/new", data=json.dumps(body).encode(), method="POST")).status

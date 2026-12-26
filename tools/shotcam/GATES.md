@@ -1,4 +1,4 @@
-# Gates: Shot Cam Part A (phone shot-list camera)
+# Gates: Shot Cam
 
 OWNS: tools/shotcam/**, research/shot-cam/**
 
@@ -14,8 +14,24 @@ Scope: a web page that opens from a link on iPhone and Android, shows a job's sh
   EXPECT: SHOTCAM_LIVE_OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=d57066d3837d38d5b500ee4418d9eb59143004fb9c2d717b2230901df8a4611d; exit=0; EXPECT=matched; output-sha256=d7a08bb61db5620d7e1d64f238bdd3139597771dcbf4b3e2e2b0948ab0c85689; output-bytes=87; shell=/bin/sh; cwd=/home/user/Mymobileworld/tools/shotcam; path=7f4fb4b02918/15 entries
 
-- [ ] G3: iPhone test by Grace (Safari): one shot with the page camera and one with "Use phone camera", both reach Drive; I check size and quality
+- [ ] G9: one real product filmed by Grace on her iPhone, link to first cut, timed (replaces the old G3 iPhone test, Ralph 2026-12-26: "one test at the end")
   EVIDENCE: pending
 
-- [x] G4: Android test on Ralph's OnePlus (Chrome): same as G3
+- [x] G4: Android test on Ralph's OnePlus (Chrome): page camera and phone camera takes both reach Drive
   EVIDENCE: 2026-11-11 Ralph's OnePlus, Chrome. Page camera: 3 takes in Drive "Shot Cam test" at the phone's sizes (18.4/17.0/13.1 MB); S01 probed 1080x1920 H.264 28.8 fps 11.6 Mbit/s + AAC. Phone camera: 1 take, 20.8 MB, 1080x1920 (rotated), 29.6 fps, 17.5 Mbit/s. Frames looked at, sharp. Bug found and fixed: a single shared take was named after the list title with no .mp4 (share title removed, deployed 6af4bc50); fix not yet re-sent from the phone.
+
+- [x] G5: the whole app works in a browser: tabs, four video kinds, link reading, names, sending
+  CHECK: python3 test_app.py
+  EXPECT: APP_TEST_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=dc43614cb94c1652e5ff54a25030221366ee67b3dba02a3382219380063b11ef; exit=0; EXPECT=matched; output-sha256=b7c9804e51ba4283eb9e87097de3a319559c9c272a2ccaecd57dce92a7a7bdb8; output-bytes=12; shell=/bin/sh; cwd=/home/user/Mymobileworld/tools/shotcam; path=83e6c3969c91/16 entries
+
+- [x] G6: hand-over and spoken stage notes: each stage once, a failed note is retried, new takes show again
+  CHECK: python3 test_store.py
+  EXPECT: STORE_TEST_OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=65322c0087742025f700affd16b188f89edfe4c4e158b1d9f98abb0b3618279c; exit=0; EXPECT=matched; output-sha256=9942d0c48832db7758d31df8b4a3d7c7e72f894ebabe1909e47f9dba3ea990dc; output-bytes=14; shell=/bin/sh; cwd=/home/user/Mymobileworld/tools/shotcam; path=83e6c3969c91/16 entries
+
+- [x] G7: first cut on real footage, all kinds of edit, sheets looked at
+  EVIDENCE: 2026-12-26 pillow originals, quick: CUT_OK 7.00 s; Grace's Wag Bag clip, on camera: CUT_OK 14.00 s, 95% script match (3 words differ, read as mishearings of cart/it/and), longest pause 0.25 s; same voice over pillow clips: CUT_OK 14.00 s, 8 shots
+
+- [ ] G8: the hourly check holds the Shot Cam pickup step
+  EVIDENCE: pending

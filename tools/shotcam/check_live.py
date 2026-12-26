@@ -1,27 +1,28 @@
-"""Check the live Shot Cam site: page, sample list, manifest and camera permission header.
-Prints SHOTCAM_LIVE_OK only when all pass. Run: python3 tools/shotcam/check_live.py [list-id ...]"""
-import json, sys, urllib.request
-
-BASE = "https://shotcam-azariah.netlify.app/"
-fails = []
-def get(path):
-    with urllib.request.urlopen(urllib.request.Request(BASE + path, headers={"Cache-Control": "no-cache"}), timeout=30) as r:
-        return r.status, dict(r.headers), r.read()
-st, h, body = get("?list=sample")
-if st != 200 or b"<title>Shot Cam</title>" not in body or b"MediaRecorder" not in body:
-    fails.append(f"page: status {st}")
-if "camera=(self)" not in h.get("Permissions-Policy", ""):
-    fails.append("Permissions-Policy header missing camera=(self)")
-for lid in ["sample"] + sys.argv[1:]:
-    st, _, b = get(f"lists/{lid}.json")
-    d = json.loads(b)
-    if st != 200 or not d.get("shots"):
-        fails.append(f"list {lid}: status {st}")
-    else:
-        print(f"list {lid}: {len(d['shots'])} shots, {BASE}?list={lid}")
-st, _, b = get("manifest.json")
-if st != 200 or json.loads(b).get("name") != "Shot Cam":
-    fails.append("manifest")
-if fails:
-    print("FAILED: " + "; ".join(fails)); sys.exit(1)
-print("SHOTCAM_LIVE_OK")
+"""Live check of https://shotcam-azariah.netlify.app: page, camera permission header, link reading, and one full round trip
+(a test video made through the public API, picked up by store.py, script saved, status changed, deleted). Prints SHOTCAM_LIVE_OK."""
+import json, os, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+B = "https://shotcam-azariah.netlify.app"; HERE = os.path.dirname(os.path.abspath(__file__)); VID = f"live-check-{int(time.time())}-script"; fails = []
+def ok(c, m): c or fails.append(m)
+def http(p, body=None):
+    q = urllib.request.Request(B + p, data=json.dumps(body).encode() if body else None, headers={"User-Agent": "Mozilla/5.0"})
+    try: r = urllib.request.urlopen(q, timeout=30)
+    except urllib.error.HTTPError as e: r = e
+    return r.status, r.read().decode(), dict(r.headers)
+def store(*a): return subprocess.run([sys.executable, os.path.join(HERE, "store.py"), *a], capture_output=True, text=True).stdout
+code, page, head = http("/"); ok(code == 200 and "newView" in page and "MediaRecorder" in page, "page is not the new app")
+ok("camera=(self)" in {k.lower(): v for k, v in head.items()}.get("permissions-policy", ""), "camera permission header missing")
+ok(http("/lists/sample.json")[0] == 200, "sample list missing")
+r = json.loads(http("/api/resolve?url=" + urllib.parse.quote("https://shop.tiktok.com/us/pdp/plush-heart-pillow/1732449380230533675", safe=""))[1])
+ok(r.get("product_id") == "1732449380230533675" and r.get("name") == "Plush Heart Pillow", f"link reading: {r}")
+try:
+    ok(http("/api/new", {"id": VID, "product": "Live check", "type": "script", "by": "Azariah"})[0] == 200, "could not save a new video")
+    ok(VID in store("inbox"), "store.py inbox does not see the new request")
+    ok("HANDED" in store("handed", VID, "--session", "session_test", "--quiet") and VID not in store("inbox"), "a handed-over request still shows in the inbox")
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+        json.dump([{"direction": "Say it", "line": "Hello there."}], f); f.flush(); ok("SAVED" in store("shots", VID, f.name, "--quiet"), "could not save a shot list")
+    ok("SAVED" in store("status", VID, "ready", "--url", "https://example.com/x", "--quiet"), "could not set the status")
+    d = json.loads(http("/api/list?id=" + VID)[1]); ok(d.get("stage") == "ready" and d["shots"][0]["line"] == "Hello there." and d.get("review_url"), f"app does not see the update: {d}")
+finally:
+    ok("DELETED" in store("delete", VID), "test record not deleted")
+ok(http("/api/list?id=" + VID)[0] == 404, "test record still there")
+print("FAILED:\n- " + "\n- ".join(fails) if fails else "SHOTCAM_LIVE_OK"); sys.exit(bool(fails))

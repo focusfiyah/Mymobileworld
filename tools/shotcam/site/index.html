@@ -13,37 +13,42 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <style>
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(barlow-700.woff2) format("woff2")}
 :root{
   --bg:#101318; --panel:#1a1f27; --panel2:#232a34; --fg:#eef1f5; --muted:#9ba5b4; --line:#2e3642;
   --rec:#ff3b55; --badge:68px; --ok:#3ccf8e; --accent:#ffb547;
+  --blue:#86b6ff; --head:"Barlow Semi Condensed",-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--font);overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased;caret-color:var(--accent)}
+::selection{background:var(--accent);color:#2a1a00}
+h1{font-family:var(--head);font-weight:700;text-wrap:balance}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{transition:scale .15s var(--ease)}button:active{scale:.96}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 
 /* ---------- list view ---------- */
 #listView{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge)) max(16px,env(safe-area-inset-left,0px))}
-.brand{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
+h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 .sub{color:var(--muted);font-size:14px}
 .progress{height:6px;background:var(--panel2);border-radius:3px;margin:14px 0 18px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 .shots{display:flex;flex-direction:column;gap:10px}
 .shot{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:12px;padding:12px;text-align:left;width:100%}
-.num{width:44px;height:44px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font:700 16px var(--mono)}
+.num{width:44px;height:44px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font:700 22px var(--head)}
 .shot.done .num{background:var(--ok);color:#06210f}
 .shot .txt{min-width:0}
 .shot .dir{font-weight:600;font-size:15px}
 .shot .line{color:var(--muted);font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.tag{font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--panel2);color:var(--muted)}
-.count{font:600 13px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.tags{color:var(--muted);font-size:14px;margin-top:4px}
+.count{font:600 13px var(--font);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;white-space:nowrap}
 .shot.done .count{color:var(--ok)}
 .bottombar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px + var(--badge)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:10px}
 .btn{flex:1;padding:15px 12px;border-radius:12px;background:var(--panel2);font-weight:700;font-size:16px}
@@ -60,19 +65,19 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
   linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.22) calc(33.33% - .5px),rgba(255,255,255,.22) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.22) calc(66.66% - .5px),rgba(255,255,255,.22) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
   linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.22) calc(33.33% - .5px),rgba(255,255,255,.22) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.22) calc(66.66% - .5px),rgba(255,255,255,.22) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
 .card{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(16,19,24,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.card .k{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;justify-content:space-between;gap:8px}
-.card .d{font-weight:700;font-size:17px;line-height:1.3}
+.card .k{font:700 17px var(--head);color:var(--accent);display:flex;justify-content:space-between;gap:8px}
+.card .d{font-weight:700;font-size:18px;line-height:1.3;text-wrap:pretty}
 .card .l{font-size:15px;color:#d6dbe3;font-style:italic}
 .card.small .l{display:none}
 .topbtns{display:flex;gap:8px;margin-top:6px}
 .chip{background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600}
 .countdown{position:absolute;inset:0;display:grid;place-items:center;font:800 140px/1 var(--font);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none}
-.timer{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px + var(--badge));background:var(--rec);color:#fff;font:700 15px var(--mono);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.timer{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px + var(--badge));background:var(--rec);color:#fff;font:700 15px var(--font);font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
 .controls{position:absolute;left:0;right:0;bottom:0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px + var(--badge)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .side{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;background:none;padding:6px}
 .side .ic{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px}
 #recBtn{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:transparent;display:grid;place-items:center;padding:0}
-#recBtn i{display:block;width:62px;height:62px;border-radius:50%;background:var(--rec);transition:all .2s}
+#recBtn i{display:block;width:62px;height:62px;border-radius:50%;background:var(--rec);transition:width .2s var(--ease),height .2s var(--ease),border-radius .2s var(--ease)}
 #recBtn.on i{width:30px;height:30px;border-radius:6px}
 .camerr{position:absolute;left:16px;right:16px;top:45%;background:rgba(16,19,24,.9);border-radius:14px;padding:16px;text-align:center}
 
@@ -80,15 +85,15 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
 #reviewView{position:fixed;inset:0;background:#000;display:flex;flex-direction:column}
 #reviewVid{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
 .reviewbar{padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px + var(--badge)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.reviewbar .meta{font:600 12px var(--mono);color:var(--muted);text-align:center}
+.reviewbar .meta{font:600 12px var(--font);font-variant-numeric:tabular-nums;color:var(--muted);text-align:center}
 .row{display:flex;gap:10px}
 
 /* ---------- send sheet ---------- */
 #sendView,#doneView{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px + var(--badge)) max(16px,env(safe-area-inset-left,0px))}
 .takes{display:flex;flex-direction:column;gap:8px;margin:14px 0}
 .take{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 12px}
-.take .n{flex:1;min-width:0;font:600 14px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.take .s{font:12px var(--mono);color:var(--muted)}
+.take .n{flex:1;min-width:0;font:600 14px var(--font);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.take .s{font:13px var(--font);font-variant-numeric:tabular-nums;color:var(--muted)}
 .take button,.take a{background:var(--panel2);padding:8px 10px;border-radius:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none}
 .take.sent .n{color:var(--ok)}
 .steps{background:var(--panel);border-radius:12px;padding:14px 14px 14px 34px;margin:0;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
@@ -99,26 +104,46 @@ h1{font-size:24px;line-height:1.2;margin:4px 0 6px}
 .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--panel2);color:var(--muted)}
 .step.done .dot{background:var(--ok);color:#06210f}
 .step.now .dot{background:var(--accent);color:#2a1a00}
-.step.now .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#2a1a00;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{opacity:.25}}
+.step.now .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#2a1a00}
+.dot .ico{width:18px;height:18px;stroke-width:3}
 .step b{display:block;font-size:15px}
 .step span{color:var(--muted);font-size:13px}
 .step a{color:var(--accent);font-weight:700}
+.bigok .ico{width:36px;height:36px;stroke-width:3}
 .bigok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#06210f;display:grid;place-items:center;font-size:34px;font-weight:800;margin:6px 0 10px}
 .donebody{display:flex;flex-direction:column;gap:16px}
 .closehint{background:var(--panel);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px}
 .closehint b{color:var(--fg)}
 #statusBanner{margin:0 0 16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--badge));background:var(--panel2);padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;z-index:9;max-width:90vw;text-align:center}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:3s}}
 
 /* ---------- home + new video ---------- */
 #homeView,#newView{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge))}
-.vids{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.vid{background:var(--panel);border-radius:12px;padding:14px;text-align:left;width:100%}
-.vid b{display:block;font-size:16px;overflow-wrap:anywhere}.vid span{color:var(--muted);font-size:14px}
-.vid span.hot{color:var(--accent);font-weight:700}
-.home-link{background:none;padding:8px 0;color:var(--muted);font-weight:600;font-size:14px}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:14px;padding:4px;margin-top:18px}
+.tab{position:relative;z-index:1;background:none;min-height:46px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted);transition:color .25s var(--ease),scale .15s var(--ease)}
+.tab[aria-selected=true]{color:var(--fg)}
+.tab i{font:700 17px var(--head);margin-left:5px}
+.tab[data-t=film] i{color:var(--accent)}.tab[data-t=edit] i{color:var(--blue)}.tab[data-t=ready] i{color:var(--ok)}
+.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--panel2);transition:transform .25s var(--ease)}
+.vids{display:flex;flex-direction:column;margin-top:10px}
+.vid{border-bottom:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column;gap:12px}
+.vid:last-child{border-bottom:0}
+.vid .open{background:none;padding:0;text-align:left;width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.vid .open b{font:700 22px/1.15 var(--head);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .open .ico{color:var(--muted)}
+.vid .kind{color:var(--muted);font-size:14px;grid-column:1/-1}
+.strip{display:flex;gap:3px;height:14px}
+.strip i{flex:1;max-width:44px;border-radius:3px;background:var(--panel2)}
+.strip i.on{background:var(--accent)}
+.vid.edit .strip i{background:var(--blue)}.vid.ready .strip i{background:var(--ok)}
+.vid .state{font-size:15px;font-weight:600}
+.vid.edit .state{color:var(--blue)}.vid.ready .state{color:var(--ok)}
+.vid .watch{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#06210f;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;text-decoration:none}
+.empty{padding:44px 12px;text-align:center;color:var(--muted);text-wrap:balance}
+.empty b{display:block;color:var(--fg);font:700 22px var(--head);margin-bottom:4px}
+.spin{margin:44px auto;width:28px;height:28px;border-radius:50%;border:3px solid var(--panel2);border-top-color:var(--accent);animation:sp .9s linear infinite}@keyframes sp{to{rotate:1turn}}
+.home-link{display:inline-flex;align-items:center;gap:4px;background:none;padding:10px 12px 10px 0;margin-top:-8px;color:var(--muted);font-weight:600;font-size:14px}
 .field{display:block;margin-top:18px}.field>b,.legend{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
 .field small{display:block;color:var(--muted);font-size:13px;margin-top:5px}
 input[type=text],input[type=url],textarea{width:100%;font:16px/1.4 var(--font);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -126,24 +151,38 @@ textarea{min-height:110px;resize:vertical}
 input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .opts{display:flex;flex-direction:column;gap:8px}.opts.across{flex-direction:row}.opts.across .opt{flex:1;text-align:center}
 .opt{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
-.opt b{display:block;font-size:16px}.opt span{color:var(--muted);font-size:14px}
+.opt b{display:block;font-size:17px}.opt span{color:var(--muted);font-size:14px}
 .opt[aria-pressed=true]{border-color:var(--accent);background:var(--panel2)}
 .formerr{color:#ff8b9b;font-weight:600;margin-top:14px}
 .card .l{max-height:34vh;overflow:auto;white-space:pre-line}
+@media (max-width:350px){.tab{font-size:14px}.tab i{margin-left:3px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.5L20 8M20 4v4h-4M20 13a8 8 0 0 1-14 4.500L4 16M4 20v-4h4"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
+</svg>
 
 <section id="homeView" hidden>
-  <div class="brand">Shot Cam</div>
   <h1>My videos</h1>
-  <div class="sub" id="homeSub"></div>
-  <div class="vids" id="vids"></div>
+  <div class="tabs" role="tablist" aria-label="Where each video is" id="tabs">
+    <span class="pill" id="pill" aria-hidden="true"></span>
+    <button class="tab" role="tab" data-t="film" aria-controls="vids" aria-selected="true">To film<i></i></button>
+    <button class="tab" role="tab" data-t="edit" aria-controls="vids" aria-selected="false">Editing<i></i></button>
+    <button class="tab" role="tab" data-t="ready" aria-controls="vids" aria-selected="false">Ready<i></i></button>
+  </div>
+  <div class="vids" id="vids" role="tabpanel" aria-live="polite"></div>
   <div class="bottombar"><button class="btn primary" id="newBtn">New video</button></div>
 </section>
 
 <section id="newView" hidden>
-  <button class="home-link" id="newBack">‹ My videos</button>
+  <button class="home-link" id="newBack"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>My videos</button>
   <h1>New video</h1>
   <label class="field"><b>Product link</b><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"></label>
   <label class="field"><b>Product name</b><input type="text" id="fName" maxlength="80" autocomplete="off" placeholder="Fills in from the link when it can"></label>
@@ -151,11 +190,13 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <div class="opts" role="group" aria-labelledby="lgType" id="fType">
       <button class="opt" data-v="quick" aria-pressed="true"><b>Quick cuts</b><span>No talking, no sound. You add music in TikTok. Film it now.</span></button>
       <button class="opt" data-v="own" aria-pressed="false"><b>I have my own script</b><span>Paste it. It's kept word for word. Film it now.</span></button>
+      <button class="opt" data-v="roll" aria-pressed="false"><b>Use clips I already have</b><span>Pick them from your camera roll. We cut the best parts together.</span></button>
       <button class="opt" data-v="script" aria-pressed="false"><b>Write me a script</b><span>Azariah writes it, then your shots show up here.</span></button>
     </div></div>
   <div class="field" id="boxLen"><span class="legend" id="lgLen">How long?</span>
     <div class="opts across" role="group" aria-labelledby="lgLen" id="fLen">
       <button class="opt" data-v="7" aria-pressed="true"><b>7 seconds</b></button><button class="opt" data-v="10" aria-pressed="false"><b>10 seconds</b></button></div></div>
+  <div class="field" id="boxRoll" hidden><span class="legend">Your clips</span><button class="btn" id="rollBtn" style="width:100%">Choose clips</button><input type="file" id="fRoll" accept="video/*" multiple hidden><small id="rollTxt">Pick 3 to 12, in the order you want them.</small></div>
   <label class="field" id="boxScript" hidden><b>Your script</b><textarea id="fScript" maxlength="6000" placeholder="Paste or type it here"></textarea></label>
   <div class="field" id="boxVoice" hidden><span class="legend" id="lgVoice">How will you say it?</span>
     <div class="opts across" role="group" aria-labelledby="lgVoice" id="fVoice">
@@ -168,8 +209,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 </section>
 
 <section id="listView" hidden>
-  <button class="home-link" id="homeBtn">‹ My videos</button>
-  <div class="brand">Shot Cam</div>
+  <button class="home-link" id="homeBtn"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>My videos</button>
   <h1 id="title">Loading shot list…</h1>
   <div class="sub" id="sub"></div>
   <div class="progress"><i id="bar"></i></div>
@@ -192,8 +232,8 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <div class="d" id="cardD"></div>
     <div class="l" id="cardL"></div>
     <div class="topbtns">
-      <button class="chip" id="prevBtn">◀ Prev</button>
-      <button class="chip" id="nextBtn">Next ▶</button>
+      <button class="chip" id="prevBtn">Prev</button>
+      <button class="chip" id="nextBtn">Next</button>
       <button class="chip" id="lineBtn">Hide line</button>
     </div>
   </div>
@@ -201,11 +241,11 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <div class="timer" id="timer" hidden>0:00</div>
   <div class="camerr" id="camErr" hidden></div>
   <div class="controls">
-    <button class="side" id="backBtn"><span class="ic">✕</span>Shots</button>
+    <button class="side" id="backBtn"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span>Shots</button>
     <button id="recBtn" aria-label="Record"><i></i></button>
     <div style="display:flex;justify-content:center;gap:4px">
-      <button class="side" id="flipBtn"><span class="ic">⟲</span>Flip</button>
-      <button class="side" id="nativeBtn"><span class="ic">📷</span>Phone<br>camera</button>
+      <button class="side" id="flipBtn"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-flip"/></svg></span>Flip</button>
+      <button class="side" id="nativeBtn"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg></span>Phone<br>camera</button>
     </div>
   </div>
   <input type="file" id="nativeInput" accept="video/*" capture="environment" hidden>
@@ -223,7 +263,6 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 </section>
 
 <section id="sendView" hidden>
-  <div class="brand">Shot Cam</div>
   <h1>Send to Drive</h1>
   <ol class="steps">
     <li>Tap <b>Send all</b> (or one take at a time if the phone says the files are too big).</li>
@@ -240,8 +279,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 <section id="doneView" hidden>
   <div class="donebody">
     <div>
-      <div class="brand">Shot Cam</div>
-      <div class="bigok">✓</div>
+      <div class="bigok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
       <h1 style="margin:0">Sent to Drive</h1>
       <div class="sub" id="doneSum"></div>
     </div>
@@ -328,26 +366,47 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
 
   // ---------- home + new video ----------
-  const KIND = {quick: 'Quick cuts', own: 'Your script', script: 'Script by Azariah'};
-  const STAGE = {waiting: 'Script being written', filming: 'Ready to film', sent: 'Takes sent', cutting: 'Being edited', ready: 'Ready to watch'};
+  const KIND = {quick: 'Quick cuts', own: 'Your script', roll: 'Camera roll', script: 'Script by Azariah'};
+  const icon = n => { const t = document.createElement('template'); t.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; return t.content.firstChild; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const TAB = {waiting: 'film', filming: 'film', sent: 'edit', cutting: 'edit', ready: 'ready', done: 'ready'};
+  const EMPTY = {film: ['Nothing to film', 'Tap New video and paste a product link.'], edit: ['Nothing being edited', 'Videos land here once you send your takes.'], ready: ['No finished videos yet', 'Your first cut shows up here to watch.']};
+  let tab = '', vids = [];
+  // shots already filmed on this phone, read from the saved keys so no video is loaded
+  const filmedOn = id => tx('readonly', s => s.index('list').getAllKeys(id)).then(k => new Set((k || []).map(x => x.split(':')[1])).size).catch(() => 0);
   async function renderHome() {
     show('homeView');
-    const v = LS.get('shotcam-videos', []).filter(x => x.id !== 'sample');
-    $('homeSub').textContent = v.length ? 'Tap one to film it or see where it is.' : 'Nothing here yet. Tap New video and paste a product link.';
-    $('vids').replaceChildren(...v.map(x => {
-      const b = document.createElement('button'); b.className = 'vid';
-      const t = document.createElement('b'); t.textContent = x.title; const d = document.createElement('span'); d.textContent = KIND[x.type] || 'Shot list';
-      b.append(t, d); b.onclick = () => { location.search = '?list=' + x.id; };
-      fetchList(x.id).then(l => { if (!l || !l.stage) return; d.textContent = (KIND[l.type] || 'Shot list') + ' · ' + (STAGE[l.stage] || l.stage); d.classList.toggle('hot', l.stage === 'ready'); });
-      return b;
+    if (!vids.length) $('vids').replaceChildren(el('div', 'spin'));
+    vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async x => { const [l, f] = await Promise.all([fetchList(x.id), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: TAB[l.stage] || 'film'}; }))).filter(Boolean);
+    if (!tab) tab = (['film', 'edit', 'ready'].find(t => vids.some(v => v.tab === t))) || 'film';
+    drawTab();
+  }
+  function drawTab() {
+    [...document.querySelectorAll('.tab')].forEach((b, i) => {
+      const on = b.dataset.t === tab, n = vids.filter(v => v.tab === b.dataset.t).length;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('i').textContent = n || '';
+      if (on) $('pill').style.transform = 'translateX(' + i * 100 + '%)';
+    });
+    const rows = vids.filter(v => v.tab === tab);
+    if (!rows.length) { const e = el('div', 'empty'); e.append(el('b', '', EMPTY[tab][0]), EMPTY[tab][1]); $('vids').replaceChildren(e); return; }
+    $('vids').replaceChildren(...rows.map(({id, l, f}) => {
+      const n = (l.shots || []).length, st = l.stage, row = el('div', 'vid ' + tab), open = el('button', 'open');
+      open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
+      open.onclick = () => { location.search = '?list=' + id; };
+      row.append(open);
+      if (n) { const s = el('div', 'strip'); for (let i = 0; i < n; i++) s.append(el('i', i < f ? 'on' : '')); s.setAttribute('aria-hidden', 'true'); row.append(s); }
+      row.append(el('div', 'state', st === 'waiting' ? 'Script being written' : tab === 'film' ? (f ? f >= n ? 'All filmed. Send them to Drive.' : f + ' of ' + n + ' shots filmed' : n + (n > 1 ? ' shots' : ' shot') + ' to film')
+        : st === 'sent' ? 'Takes sent. Editing starts soon.' : st === 'cutting' ? l.note || 'Being edited now' : st === 'done' ? 'Approved and in Drive' : l.note || 'First cut is ready'));
+      if (l.review_url && /^https:/.test(l.review_url) && tab === 'ready') { const a = el('a', 'watch'); a.href = l.review_url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('play'), 'Watch it'); row.append(a); }
+      return row;
     }));
   }
   const pick = id => { const b = $(id).querySelector('[aria-pressed=true]'); return b ? b.dataset.v : ''; };
   const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   function syncForm() {
     const t = pick('fType');
-    $('boxLen').hidden = t !== 'quick'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick'; $('boxShow').hidden = t === 'own';
-    $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : 'Start filming';
+    $('boxLen').hidden = t !== 'quick' && t !== 'roll'; $('boxRoll').hidden = t !== 'roll'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick' || t === 'roll'; $('boxShow').hidden = t === 'own';
+    $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : t === 'roll' ? 'Add my clips' : 'Start filming';
   }
   const findUrl = t => (t.match(/https:\/\/[^\s]+/) || [''])[0];
   let prod = {}, autoName = '';
@@ -395,10 +454,12 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
     if (!name) return formErr('Add the product name.');
     if (type === 'own' && !script) return formErr('Paste your script first.');
+    const files = type === 'roll' ? [...$('fRoll').files].slice(0, 12) : [];
+    if (type === 'roll' && files.length < 3) return formErr('Choose at least 3 clips.');
     if (!by) return formErr('Choose who is filming.');
     formErr(''); $('makeBtn').disabled = true; LS.set('shotcam-by', by);
-    const len = type === 'quick' ? Number(pick('fLen')) : 0;
-    const shots = type === 'quick' ? quickShots(len, must) : type === 'own' ? scriptShots(script, voice) : [];
+    const len = type === 'quick' || type === 'roll' ? Number(pick('fLen')) : 0;
+    const shots = type === 'quick' ? quickShots(len, must) : type === 'own' ? scriptShots(script, voice) : files.map((f, i) => ({n: i + 1, direction: 'Clip ' + (i + 1) + ' from your camera roll', line: '', frame: '', hand: null, seconds: 0}));
     const code = (slugify(name) || 'product') + '-' + ((prod.product_id || '').slice(-4) || Math.random().toString(36).slice(2, 6).padEnd(4, '0')) + '-' + type;
     try {
       for (let k = 1; k < 30; k++) {
@@ -406,6 +467,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
         const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), type, voice, length: len, by, show: must.join('\n'), script: type === 'own' ? script : '', shots})});
         if (r.status === 409) continue;
         if (!r.ok) throw new Error(r.status);
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i], t = f.type || 'video/mp4', ext = /quicktime/.test(t) ? 'mov' : /webm/.test(t) ? 'webm' : 'mp4';
+          await putTake({id: id + ':' + (i + 1) + ':1:' + Date.now(), list: id, n: i + 1, take: 1, name: id + ' S' + pad(i + 1) + ' take1 phone.' + ext, type: t, blob: f, size: f.size, source: 'roll', res: '', ts: Date.now(), sent: false});
+        }
         location.search = '?list=' + id; return;
       }
       throw new Error('exists');
@@ -413,6 +478,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     $('makeBtn').disabled = false;
   }
 
+  const shotTags = (s, secs) => { const t = [s.frame, s.hand === true ? 'with hand' : s.hand === false ? 'no hand' : '', secs && s.seconds ? s.seconds + ' s' : ''].filter(Boolean).join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
   async function renderList() {
     const takes = await allTakes();
     const by = {}; takes.forEach(t => (by[t.n] = by[t.n] || []).push(t));
@@ -421,22 +487,21 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     list.shots.forEach((s, i) => {
       const n = (by[s.n] || []).length; if (n) done++;
       const b = document.createElement('button'); b.className = 'shot' + (n ? ' done' : ''); b.dataset.n = s.n;
-      const num = document.createElement('div'); num.className = 'num'; num.textContent = n ? '✓' : s.n;
+      const num = document.createElement('div'); num.className = 'num'; n ? num.append(icon('check')) : num.textContent = s.n;
       const tx_ = document.createElement('div'); tx_.className = 'txt';
       const d = document.createElement('div'); d.className = 'dir'; d.textContent = s.direction;
       const l = document.createElement('div'); l.className = 'line'; l.textContent = s.line ? '“' + s.line + '”' : '';
       const tags = document.createElement('div'); tags.className = 'tags';
-      [s.frame, s.hand === true ? 'hand' : s.hand === false ? 'no hand' : null, s.seconds ? s.seconds + ' s' : null].filter(Boolean)
-        .forEach(x => { const t = document.createElement('span'); t.className = 'tag'; t.textContent = x; tags.append(t); });
+      tags.textContent = shotTags(s, true);
       tx_.append(d, l, tags);
-      const c = document.createElement('div'); c.className = 'count'; c.textContent = n ? n + (n > 1 ? ' takes' : ' take') : 'Shot ' + s.n;
-      b.append(num, tx_, c); b.onclick = () => openCam(i);
+      const c = document.createElement('div'); c.className = 'count'; c.textContent = n ? n + (n > 1 ? ' takes' : ' take') : '';
+      b.append(num, tx_, c); b.onclick = () => { if (list.type !== 'roll') openCam(i); };
       box.append(b);
     });
     $('bar').style.width = (list.shots.length ? 100 * done / list.shots.length : 0) + '%';
     $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.'
-      : (quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
-    $('help').hidden = !list.shots.length;
+      : (list.type === 'roll' ? 'Clips from your camera roll · ' : quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
+    $('help').hidden = !list.shots.length || list.type === 'roll'; $('sendBtn').hidden = $('bar').parentElement.hidden = !list.shots.length;
     const unsent = takes.filter(t => !t.sent).length;
     $('sendBtn').disabled = !takes.length;
     $('sendBtn').textContent = !takes.length ? 'Send to Drive' : unsent ? 'Send to Drive (' + unsent + ')' : 'All sent · see what’s next';
@@ -447,7 +512,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   function setCard() {
     const s = list.shots[idx];
     $('cardK').textContent = 'Shot ' + s.n + ' of ' + list.shots.length;
-    $('cardTag').textContent = [s.frame, s.hand === true ? 'hand' : s.hand === false ? 'no hand' : ''].filter(Boolean).join(' · ');
+    $('cardTag').textContent = shotTags(s);
     $('cardD').textContent = s.direction;
     $('cardL').textContent = s.line ? '“' + s.line + '”' : '';
     $('card').classList.toggle('small', !showLine);
@@ -589,7 +654,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   function trackerHTML(takes) {
     const filmedShots = new Set(takes.map(t => t.n)).size, total = list.shots.length;
     const sent = takes.length > 0 && takes.every(t => t.sent);
-    const stage = remote.stage || '';
+    const stage = remote.stage === 'done' ? 'ready' : remote.stage || '';
     const steps = [
       {t: 'Filmed', d: filmedShots + ' of ' + total + ' shots', done: filmedShots === total},
       {t: 'Sent to Drive', d: sent ? takes.length + (takes.length > 1 ? ' takes' : ' take') + ' sent' : 'Not sent yet', done: sent},
@@ -601,7 +666,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     steps.forEach((x, i) => {
       const row = document.createElement('div');
       row.className = 'step' + (x.done ? ' done' : i === firstOpen ? ' now' : '');
-      const dot = document.createElement('div'); dot.className = 'dot'; dot.textContent = x.done ? '✓' : (row.classList.contains('now') ? '' : i + 1);
+      const dot = document.createElement('div'); dot.className = 'dot'; x.done ? dot.append(icon('check')) : dot.textContent = row.classList.contains('now') ? '' : i + 1;
       const tx_ = document.createElement('div'); const b = document.createElement('b'); b.textContent = x.t; const sp = document.createElement('span'); sp.textContent = x.d;
       tx_.append(b, sp);
       if (x.link) { const a = document.createElement('a'); a.href = x.link; a.textContent = ' Watch it'; a.target = '_blank'; a.rel = 'noopener'; sp.append(' · '); sp.append(a); }
@@ -650,7 +715,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     const box = $('takes'); box.textContent = '';
     takes.forEach(t => {
       const row = document.createElement('div'); row.className = 'take' + (t.sent ? ' sent' : '');
-      const n = document.createElement('div'); n.className = 'n'; n.textContent = (t.sent ? '✓ ' : '') + t.name;
+      const n = document.createElement('div'); n.className = 'n'; n.textContent = t.name;
       const sz = document.createElement('div'); sz.className = 's'; sz.textContent = fmtSize(t.size);
       const one = document.createElement('button'); one.textContent = 'Send'; one.onclick = () => share([t]);
       const del = document.createElement('button'); del.textContent = 'Delete';
@@ -701,11 +766,15 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     v.onloadedmetadata = () => { review(f, 'phone', v.duration, v.videoWidth ? v.videoWidth + 'x' + v.videoHeight : ''); URL.revokeObjectURL(v.src); };
     v.onerror = () => review(f, 'phone', 0, '');
   };
+  $('tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { tab = b.dataset.t; drawTab(); } };
+  $('tabs').onkeydown = e => { const o = ['film', 'edit', 'ready'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { tab = o[(o.indexOf(tab) + d + 3) % 3]; drawTab(); document.querySelector('.tab[aria-selected=true]').focus(); } };
   $('newBtn').onclick = () => { show('newView'); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); syncForm(); };
   $('newBack').onclick = renderHome;
   $('homeBtn').onclick = () => { location.href = location.pathname; };
   $('makeBtn').onclick = makeVideo;
   $('fLink').oninput = readLink;
+  $('rollBtn').onclick = () => $('fRoll').click();
+  $('fRoll').onchange = () => { const n = $('fRoll').files.length; $('fErr').hidden = true; $('rollTxt').textContent = n ? n + (n > 1 ? ' clips' : ' clip') + ' chosen.' + (n > 12 ? ' The first 12 are used.' : n < 3 ? ' Pick at least 3.' : '') : 'Pick 3 to 12, in the order you want them.'; };
   ['fType', 'fLen', 'fVoice', 'fBy'].forEach(id => $(id).onclick = e => { const b = e.target.closest('.opt'); if (b) { setPick(id, b.dataset.v); syncForm(); } });
   $('keepBtn').onclick = keep;
   $('retakeBtn').onclick = retake;
