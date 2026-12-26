@@ -36,6 +36,7 @@ Scope: a web page that opens from a link on iPhone and Android, shows a job's sh
 - [ ] G8: the hourly check holds the Shot Cam pickup step
   EVIDENCE: pending. 2026-12-26: the service refused the change from the Shot Cam session; Ralph must ask for it in the "Overall Telegram check" conversation. Until then the check still forwards Grace's uploads in "Shot Cam takes" to the Shot Cam session, which runs INTAKE.md part 1; new script requests and Ralph's own takes wait for "check Shot Cam".
 
-- [ ] G10: Freestyle is live (built and tested, publish held so Ralph's changes go out in the same one)
+- [x] G10: Freestyle is live (built and tested, publish held so Ralph's changes go out in the same one)
   CHECK: node -e "fetch('https://shotcam-azariah.netlify.app/').then(r=>r.text()).then(t=>console.log(t.includes('data-v=\"free\"')?'FREESTYLE_LIVE':'NOT_LIVE'))"
   EXPECT: FREESTYLE_LIVE
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e34bf88f2bb7bd4203318a442e6eb32cf194d4559ab0c1820e4d74b1658c298e; exit=0; EXPECT=matched; output-sha256=32d5d815d8ef7be77d9a778b1e9c8987b38d811a291428e21fc6f734a200a447; output-bytes=15; shell=/bin/sh; cwd=/home/user/Mymobileworld/tools/shotcam; path=ce0cd9f77ca7/16 entries
