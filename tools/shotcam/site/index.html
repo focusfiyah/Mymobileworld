@@ -281,14 +281,15 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <div class="donebody">
     <div>
       <div class="bigok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
-      <h1 style="margin:0">Sent to Drive</h1>
+      <h1 id="doneHead" style="margin:0">Sent to Drive</h1>
       <div class="sub" id="doneSum"></div>
     </div>
     <div class="tracker" id="doneTrack"></div>
-    <div class="closehint" id="doneHint"><b>You can close this page now.</b> Drive finishes the upload in the background (you'll see its progress in your notifications). You'll get a message on Telegram when the first cut is ready to watch.</div>
+    <div class="closehint" id="doneHint"></div>
     <div class="row">
       <button class="btn" id="doneBack">Back to shots</button>
-      <button class="btn" id="clearBtn">Free up phone space</button>
+      <button class="btn" id="againBtn">Send again</button>
+      <button class="btn" id="clearBtn" hidden>Free up phone space</button>
     </div>
   </div>
 </section>
@@ -700,14 +701,17 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     $('doneTrack').replaceChildren(...trackerHTML(takes).childNodes);
     const have = new Set(takes.map(t => t.n)), missing = free() ? [] : list.shots.filter(x => !have.has(x.n)).map(x => x.n);
     $('doneHint').replaceChildren();
+    const safe = ['cutting', 'ready', 'done'].includes(remote.stage);
     const hb = document.createElement('b');
     if (missing.length) {
       hb.textContent = (missing.length > 1 ? 'Shots ' : 'Shot ') + missing.join(', ') + (missing.length > 1 ? ' are' : ' is') + ' still to film.';
-      $('doneHint').append(hb, ' Tap Back to shots to film ' + (missing.length > 1 ? 'them' : 'it') + ', then send again. Everything you sent is already in Drive.');
+      $('doneHint').append(hb, ' Tap Back to shots to film ' + (missing.length > 1 ? 'them' : 'it') + ', then send those.');
     } else {
-      hb.textContent = 'You can close this page now.';
-      $('doneHint').append(hb, ' Drive finishes the upload in the background (you’ll see its progress in your notifications). You’ll get a message on Telegram when the first cut is ready to watch.');
+      hb.textContent = safe ? 'Your takes are safe in Drive.' : 'Keep your takes on this phone for now.';
+      $('doneHint').append(hb, safe ? ' You’ll get a message on Telegram when the first cut is ready to watch.' : ' Drive is uploading them. Open the Drive app to check they are in ' + (list.folder || 'Originals') + '. Not there? Tap Send again.');
     }
+    $('doneHead').textContent = safe ? 'Safe in Drive' : 'On the way to Drive';
+    $('clearBtn').hidden = !safe; $('againBtn').hidden = safe;   // only Azariah moving the video to "cutting" proves the files arrived
     $('clearBtn').textContent = 'Free up phone space'; delete $('clearBtn').dataset.sure;
     $('toast').hidden = true;
     show('doneView');
@@ -793,6 +797,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('sendBtn').onclick = async () => { const t = await allTakes(); (t.length && t.every(x => x.sent)) ? openDone() : openSend(); };
   $('doneBack').onclick = () => { show('listView'); renderList(); };
   $('clearBtn').onclick = clearSent;
+  $('againBtn').onclick = openSend;
   window.__shotcam_done = openDone;
   $('closeSend').onclick = () => { show('listView'); renderList(); };
   $('shareAll').onclick = async () => { const t = (await allTakes()).filter(x => !x.sent); share(t.length ? t : await allTakes()); };

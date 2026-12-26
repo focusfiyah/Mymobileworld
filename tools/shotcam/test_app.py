@@ -67,6 +67,11 @@ def main():
                 ok(kinds == ["video"], f"quick clip streams {kinds}, expected video only")
             pg.evaluate("window.__shotcam.markAllSent().then(() => window.__shotcam.tellSent())"); pg.wait_for_timeout(300)
             rec = api(vid); ok(rec["stage"] == "sent" and len(rec["takes"]) == 6, f"sent not recorded: {rec['stage']}")
+            pg.evaluate("window.__shotcam_done()"); pg.wait_for_selector("#doneView:not([hidden])")
+            ok(not pg.is_visible("#clearBtn") and "On the way" in pg.inner_text("#doneHead"), "offers to delete takes before Drive has them"); calm("sent")
+            pg.click("#againBtn"); pg.wait_for_selector("#sendView:not([hidden])"); ok(pg.locator(".take").count() == 6 and pg.is_enabled("#shareAll"), "no way to send again")
+            pg.route("**/api/list?*", lambda r: r.fulfill(json={**rec, "live": True, "stage": "cutting"})); pg.evaluate("window.__shotcam_done()"); pg.wait_for_selector("#doneView:not([hidden])")
+            ok(pg.is_visible("#clearBtn") and not pg.is_visible("#againBtn"), "clear should show once editing starts"); pg.unroute("**/api/list?*")
             # --- own script, word for word
             new("own"); pg.fill("#fName", "Plush Heart Pillow"); pg.fill("#fScript", SCRIPT); calm("new-own")
             pg.click("#makeBtn"); pg.wait_for_selector(".shot"); rec = api(re.search("list=(.+)", pg.url)[1])
