@@ -303,6 +303,15 @@ def pieces(x, a, b, st, ws=()):
     return [(max(0, r[0] / 100 - pad), min(len(x) / SR, r[1] / 100 + pad)) for r in runs if r[1] - r[0] >= 4]
 
 
+def strays(audio):
+    """A piece with under 0.35 s of voice is a clipped false start or a noise; the transcriber folds it into the next word (a double "because", 2026-12-27)."""
+    out, t = [], 0
+    for x in audio:
+        if loud(x).sum() < 35: out.append(f"a stray {len(x) / SR:.2f} s sound at {t:.1f} s: listen, then cut it or say why it stays")
+        t += len(x) / SR
+    return out
+
+
 def build(a, parts, audio, st):
     """Picture parts + voice pieces -> cut.mp4. Returns its path and length."""
     hdr = {p: probe(p)["hdr"] for p in {c["file"] for c, _, _ in parts}}
@@ -383,7 +392,7 @@ def talk(a, rec, style):
     ratio = difflib.SequenceMatcher(None, want, said, autojunk=False).ratio(); pause = longest_pause(sound(cut))
     print(f"script match {ratio:.0%}, longest pause {pause:.2f} s"); [print("  check:", d) for d in diff[:12]]
     extra = [" ".join(told[j1:j2]) for _, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, told, autojunk=False).get_opcodes() if (j2 - j1) - (i2 - i1) >= 3]
-    more = [f"extra words left in: '{e}'" for e in extra]
+    more = [f"extra words left in: '{e}'" for e in extra] + strays(audio)
     more += ([f"only {ratio:.0%} of the script heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": missing, "script_match": round(ratio, 3), "longest_pause": round(pause, 2), "differences": diff, "lines": plan}, cut, total, len(parts), False, more)
 
@@ -464,7 +473,7 @@ def free(a, rec, style):
     for sp, runs in zip(spans, stretches([(sp["file"], sp["b"], sp["e"]) for sp in spans], snd, a.out)):   # false starts the whole-file pass skipped
         mine = " ".join(text(l) for l in kept if l["file"] == sp["file"] and sp["first"] <= at[id(l)] <= sp["last"])
         for r in last_tries(mine, runs)[1]: print(f"  check: maybe a false start, S{sp['n']:02d} {r['a']:.1f}-{r['b']:.1f} s: {' '.join(r['t']) or '(noise)'}")
-    more = ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
+    more = strays(audio) + ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
     left = [n for n, _, _ in cutaways if n not in used]
     if left: print("  check: clips not used", left)
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": [], "kept": [text(l) for l in kept], "dropped": [text(l) for l in dropped], "cutaways": used}, cut, total, len(parts), False, more)
