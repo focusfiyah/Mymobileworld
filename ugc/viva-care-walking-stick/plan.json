@@ -9,57 +9,50 @@
  {
   "shot": 2,
   "take": "S02 take1",
-  "from": 0.01,
-  "to": 0.42,
-  "cut_at": 3.9
- },
- {
-  "shot": 2,
-  "take": "S02 take1",
   "from": 1.35,
   "to": 5.79,
-  "cut_at": 4.3
+  "cut_at": 3.9
  },
  {
   "shot": 2,
   "take": "S02 take1",
   "from": 11.76,
   "to": 13.92,
-  "cut_at": 8.73
+  "cut_at": 8.33
  },
  {
   "shot": 2,
   "take": "S02 take1",
   "from": 14.05,
   "to": 15.65,
-  "cut_at": 10.9
+  "cut_at": 10.5
  },
  {
   "shot": 2,
   "take": "S02 take1",
   "from": 25.86,
   "to": 29.23,
-  "cut_at": 12.5
+  "cut_at": 12.1
  },
  {
   "shot": 3,
   "take": "S03 take1",
   "from": 1.67,
   "to": 6.4,
-  "cut_at": 15.87
+  "cut_at": 15.47
  },
  {
   "shot": 4,
   "take": "S04 take1",
   "from": 1.1,
   "to": 5.71,
-  "cut_at": 20.6
+  "cut_at": 20.2
  },
  {
   "shot": 5,
   "take": "S05 take1",
   "from": 1.48,
   "to": 4.74,
-  "cut_at": 25.2
+  "cut_at": 24.8
  }
 ]

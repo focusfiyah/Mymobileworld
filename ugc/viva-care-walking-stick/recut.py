@@ -2,7 +2,7 @@
 import sys,json,os,types,difflib
 sys.path.insert(0,"/home/user/Mymobileworld/tools/shotcam"); import autocut as A
 B="takes/viva-care-walking-stick-with-l-2516-own "
-R=[(1,"S01 take2",1.24,5.06),(2,"S02 take1",0.05,5.72),(2,"S02 take1",11.8,15.6),(2,"S02 take1",25.88,29.17),(3,"S03 take1",1.7,6.33),(4,"S04 take1",1.14,5.63),(5,"S05 take1",1.52,4.68)]
+R=[(1,"S01 take2",1.24,5.06),(2,"S02 take1",1.38,5.72),(2,"S02 take1",11.8,15.6),(2,"S02 take1",25.88,29.17),(3,"S03 take1",1.7,6.33),(4,"S04 take1",1.14,5.63),(5,"S05 take1",1.52,4.68)]
 st=json.load(open("/home/user/Mymobileworld/tools/shotcam/styles/grace.json"))["talk"]
 a=types.SimpleNamespace(out="out2",preset="veryfast"); W=json.load(open("out/words.json")); W={os.path.basename(k):v for k,v in W.items()}
 parts,audio,plan=[],[],[]; t=0; names=[]
