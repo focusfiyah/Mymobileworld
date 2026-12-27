@@ -27,7 +27,10 @@ BADGE_JS = """() => {
   const zone = {l: innerWidth - 200, t: innerHeight - 64, r: innerWidth, b: innerHeight};
   return [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !(b.classList.contains('opt') || b.classList.contains('shot') || b.classList.contains('vid'))).map(b => {
     const r = b.getBoundingClientRect();
-    return (r.right > zone.l && r.left < zone.r && r.bottom > zone.t && r.top < zone.b) ? (b.id || b.textContent.trim()) : null;
+    const x1 = Math.max(r.left, zone.l), x2 = Math.min(r.right, zone.r), y1 = Math.max(r.top, zone.t), y2 = Math.min(r.bottom, zone.b);
+    if (x2 <= x1 || y2 <= y1) return null;
+    const top = document.elementFromPoint((x1 + x2) / 2, (y1 + y2) / 2);   // behind the pinned bottom bar: it has to be scrolled clear to be tapped anyway
+    return top && !b.contains(top) && top.closest('.bottombar') ? null : (b.id || b.textContent.trim());
   }).filter(Boolean);
 }"""
 

@@ -12,17 +12,19 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
   - **I have my own script**: pasted, kept word for word, on camera or voiceover.
   - **Freestyle**: filmed any way they like, in the app or picked from the camera roll (up to 20), with their voice or silent; we make the best version of it.
   - **Tell me what to film**: Azariah writes the script and shots, the shots then appear in the app.
-- "Send clips" uploads from the app itself in 4 MB pieces to the site's store (`/api/take`), resumes after a dropped signal, and only says Sent when the server has every byte. Nobody picks a folder (Ralph 2026-12-26, after the phone's share menu put Grace's first clips in her own Drive). `store.py pull` downloads them; they are filed in the shared Drive folder "Shot Cam takes" (1J4cLHJTbiW4OYZDLyyMdjqZ8rITEi2nU) / product / date and type, then `store.py filed` empties the store. Names: `<video id> S03 take2.mp4`. Sending costs well under 1 Netlify credit per video.
+- "Review and send" uploads from the app itself in 4 MB pieces to the site's store (`/api/take`), resumes after a dropped signal, and only says Sent when the server has every byte. Nobody picks a folder (Ralph 2026-12-26, after the phone's share menu put Grace's first clips in her own Drive). `store.py pull` downloads them; they are filed in the shared Drive folder "Shot Cam takes" (1J4cLHJTbiW4OYZDLyyMdjqZ8rITEi2nU) / product / date and type, then `store.py filed` empties the store. Names: `<video id> S03 take2.mp4`. Sending costs well under 1 Netlify credit per video.
 - "check Shot Cam" typed to Azariah picks up work right away. The hourly Telegram check picks up new requests and takes, one session per product: `INTAKE.md`.
 - `autocut.py` makes the first cut and checks itself. `styles/` holds each person's settings and notes; add a line when they give a note on a cut.
 - `store.py status` moves the video in the app and speaks the stage on Ralph's wrist.
 - A finished video shows as a green "New" card and the app opens on Ready until it is watched (Ralph 2026-12-26, after Grace saw nothing). It counts as ready only when it has a link she can open. "Turn on" registers the phone for alerts (`/api/alerts`, `site/sw.js`); `store.py status` then sends each alert once (`/api/nudge`). On iPhone alerts work only from the Home Screen icon. Signing keys: store key `vapid`, made by `store.py alertkey`; making new ones would switch off every phone.
+- Saved products (Ralph 2026-12-27: no typing a product twice): New video lists every product used on that phone; a tap fills in link, name and "must show" notes. The script starts empty because it is a different video. Kept on the phone, filled from its saved videos.
+- Review before sending (Grace, 2026-12-27): "Review and send" plays every clip back to back in filming order; tap one to play it, film it again (the old take goes only once the new one is kept) or delete it. Nothing uploads before Send.
 
 ## Files
 `site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `autocut.py` CUT_OK on real takes.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `autocut.py` CUT_OK on real takes.
 
 ## Decisions
 - Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.
