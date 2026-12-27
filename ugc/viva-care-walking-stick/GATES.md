@@ -17,5 +17,5 @@
 - [x] G5: review page published, app status ready, Ralph notified
   EVIDENCE: artifact TFfp7Wd9G5x2hsPLbnvW6n; store.py status ready; phone push sent
 
-- [ ] G6: Ralph OKs the cut; then CURRENT file in Drive, clips moved to Originals, status done
-  EVIDENCE: pending
+- [x] G6: Ralph OKs the cut; then CURRENT file in Drive, clips moved to Originals, status done
+  EVIDENCE: Ralph 2026-12-27 "The video is approved"; Drive file 40808302 bytes = local; 7 clips in Originals; store.py done
