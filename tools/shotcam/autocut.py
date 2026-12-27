@@ -179,14 +179,15 @@ def run_bytes(*a):
     return subprocess.run(a, capture_output=True, check=True).stdout
 
 
-def loud(x, ws=()):
+TIGHT = 16   # dB under her voice: quieter than this sounds like a gap, even with a breath, a word's tail or room noise in it
+def loud(x, ws=(), under=20):
     """True where someone is speaking, every 10 ms (level set from this clip's own voice and room noise).
     Between two words of ws only sound near voice level counts, so rustling in a gap is still a gap."""
     n = len(x) // HOP
     db = 20 * np.log10(np.sqrt((x[:n * HOP].reshape(n, HOP) ** 2).mean(1)) + 1e-6)
     db = np.convolve(db, np.ones(3) / 3, "same")
     floor, voice = np.percentile(db, 5), np.percentile(db, 90)
-    on = db > max(voice - 20, min(floor + 8, voice - 15))
+    on = db > max(voice - under, min(floor + 8, voice - 15))
     for p, q in zip(ws, ws[1:]):
         if q["a"] - p["b"] > 0.2:
             k = slice(round(p["b"] * 100) + 5, round(q["a"] * 100) - 5); on[k] &= db[k] > voice - 12
@@ -194,7 +195,7 @@ def loud(x, ws=()):
 
 
 def longest_pause(x):
-    on, best, k = loud(x), 0, 0
+    on, best, k = loud(x, under=TIGHT), 0, 0
     for v in on:
         k = 0 if v else k + 1; best = max(best, k)
     return best * HOP / SR
@@ -284,7 +285,7 @@ def last_tries(line, runs):
 
 def pieces(x, a, b, st, ws=()):
     """Speech stretches between a and b seconds with every pause over st.gap cut down to st.breath."""
-    on = loud(x, ws); n = len(on); lo, hi = int(a * 100), int(b * 100)
+    on = loud(x, ws, TIGHT); n = len(on); lo, hi = int(a * 100), int(b * 100)
     i = max(0, lo - 12); hi2 = min(n, hi + 30)
     while i < min(lo + 25, n) and not on[i]: i += 1          # first sound of the first word
     j = min(hi, n - 1)
@@ -394,7 +395,7 @@ def talk(a, rec, style):
     print(f"script match {ratio:.0%}, longest pause {pause:.2f} s"); [print("  check:", d) for d in diff[:12]]
     extra = [" ".join(told[j1:j2]) for _, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, told, autojunk=False).get_opcodes() if (j2 - j1) - (i2 - i1) >= 3]
     more = [f"extra words left in: '{e}'" for e in extra] + strays(audio)
-    more += ([f"only {ratio:.0%} of the script heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
+    more += ([f"only {ratio:.0%} of the script heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.22 else [])
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": missing, "script_match": round(ratio, 3), "longest_pause": round(pause, 2), "differences": diff, "lines": plan}, cut, total, len(parts), False, more)
 
 
@@ -474,7 +475,7 @@ def free(a, rec, style):
     for sp, runs in zip(spans, stretches([(sp["file"], sp["b"], sp["e"]) for sp in spans], snd, a.out)):   # false starts the whole-file pass skipped
         mine = " ".join(text(l) for l in kept if l["file"] == sp["file"] and sp["first"] <= at[id(l)] <= sp["last"])
         for r in last_tries(mine, runs)[1]: print(f"  check: maybe a false start, S{sp['n']:02d} {r['a']:.1f}-{r['b']:.1f} s: {' '.join(r['t']) or '(noise)'}")
-    more = strays(audio) + ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
+    more = strays(audio) + ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.22 else [])
     left = [n for n, _, _ in cutaways if n not in used]
     if left: print("  check: clips not used", left)
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": [], "kept": [text(l) for l in kept], "dropped": [text(l) for l in dropped], "cutaways": used}, cut, total, len(parts), False, more)

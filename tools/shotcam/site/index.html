@@ -130,13 +130,13 @@ h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:3s}}
 
 /* ---------- home + new video ---------- */
-#homeView,#newView{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge))}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:14px;padding:4px;margin-top:18px}
+#homeView,#newView,#scriptView{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge))}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-radius:14px;padding:4px;margin-top:18px}
 .tab{position:relative;z-index:1;background:none;min-height:46px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted);transition:color .25s var(--ease),scale .15s var(--ease)}
 .tab[aria-selected=true]{color:var(--fg)}
 .tab i{font:700 17px var(--head);margin-left:5px}
 .tab[data-t=film] i{color:var(--accent)}.tab[data-t=edit] i{color:var(--blue)}.tab[data-t=ready] i{color:var(--ok)}
-.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--panel2);transition:transform .25s var(--ease)}
+.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:10px;background:var(--panel2);transition:transform .25s var(--ease)}
 .tab i.new{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ok);color:#06210f!important;font-size:15px;vertical-align:1px}
 .vid.fresh,.vid.fresh:last-child{background:#12291f;border:2px solid var(--ok);border-radius:16px;padding:16px;margin-top:12px}
 .newtag{align-self:flex-start;background:var(--ok);color:#06210f;font-weight:700;font-size:14px;border-radius:8px;padding:3px 10px}
@@ -180,7 +180,21 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 .opt[aria-pressed=true]{border-color:var(--accent);background:var(--panel2)}
 .formerr{color:#ff8b9b;font-weight:600;margin-top:14px}
 .card .l{max-height:34vh;overflow:auto;white-space:pre-line}
-@media (max-width:350px){.tab{font-size:14px}.tab i{margin-left:3px}}
+.tab[data-t=script] i{color:var(--muted)}
+.quote{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid.script .state{color:var(--muted);font-weight:500}
+.vers{display:flex;flex-direction:column;margin-top:14px;background:var(--panel);border-radius:14px;padding:4px 14px}
+.ver{display:flex;align-items:center;gap:12px;min-height:60px;padding:7px 0;border-bottom:1px solid var(--line)}.ver:last-child{border-bottom:0}
+.ver div{flex:1;min-width:0}.ver b{display:block}.ver span{color:var(--muted);font-size:14px}
+.ver a,.ver button{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);color:var(--fg);font-weight:700;border-radius:12px;padding:10px 16px;min-height:46px;text-decoration:none;flex:none}
+.ver a{background:var(--ok);color:#06210f}
+.picks{display:flex;flex-direction:column;gap:8px}
+.picks button{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;text-align:left;background:var(--panel);border-radius:12px;padding:14px;min-height:56px}
+.picks .box{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--muted)}.picks .box .ico{width:18px;height:18px;stroke-width:3;visibility:hidden}
+.picks [aria-pressed=true] .box{background:var(--accent);color:#2a1a00;box-shadow:none}.picks [aria-pressed=true] .ico{visibility:visible}
+.picks b{display:block;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}.picks span span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.picks [aria-pressed=false] b{color:var(--muted)}
+@media (max-width:350px){.tab{font-size:13px}.tab i{margin-left:3px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -201,6 +215,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <button class="tab" role="tab" data-t="film" aria-controls="vids" aria-selected="true">To film<i></i></button>
     <button class="tab" role="tab" data-t="edit" aria-controls="vids" aria-selected="false">Editing<i></i></button>
     <button class="tab" role="tab" data-t="ready" aria-controls="vids" aria-selected="false">Ready<i></i></button>
+    <button class="tab" role="tab" data-t="script" aria-controls="vids" aria-selected="false">Scripts<i></i></button>
   </div>
   <div id="homeAsk"></div>
   <div class="vids" id="vids" role="tabpanel" aria-live="polite"></div>
@@ -237,10 +252,23 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <div class="bottombar"><button class="btn primary" id="makeBtn">Start filming</button></div>
 </section>
 
+<section id="scriptView" hidden>
+  <button class="home-link" id="scriptBack"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Scripts</button>
+  <h1 id="sTitle"></h1>
+  <div class="sub" id="sSub"></div>
+  <div class="vers" id="sVers"></div>
+  <div class="field" id="sBox"><span class="legend" id="lgPicks">What do you want to film again?</span>
+    <div class="picks" role="group" aria-labelledby="lgPicks" id="sPicks"></div><small>Tap to leave out any part that's already good.</small></div>
+  <label class="field"><b>Anything different this time? <span class="sub">(optional)</span></b><input type="text" id="sChange" maxlength="200" autocomplete="off" placeholder="Like: film it from the side"></label>
+  <div class="formerr" id="sErr" role="alert" hidden></div>
+  <div class="bottombar"><button class="btn" id="sEdit">Change the words</button><button class="btn primary" id="sAgain">Film it again</button></div>
+</section>
+
 <section id="listView" hidden>
   <button class="home-link" id="homeBtn"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>My videos</button>
   <h1 id="title">Loading shot list…</h1>
   <div class="sub" id="sub"></div>
+  <div class="sub" id="changed" style="color:var(--accent);font-weight:600" hidden></div>
   <div class="progress"><i id="bar"></i></div>
   <div class="tracker" id="statusBanner" hidden></div>
   <div class="shots" id="shots"></div>
@@ -361,14 +389,15 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const delTake = id => tx('readwrite', s => s.delete(id));
 
   function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, ms); }
-  const show = v => ['homeView', 'newView', 'listView', 'camView', 'reviewView', 'sendView', 'doneView'].forEach(x => $(x).hidden = x !== v);
+  const show = v => ['homeView', 'newView', 'scriptView', 'listView', 'camView', 'reviewView', 'sendView', 'doneView'].forEach(x => $(x).hidden = x !== v);
   const pad = n => String(n).padStart(2, '0');
   const slug = () => (list.slug || listId).replace(/[^a-z0-9_-]/gi, '-');
   const fmtSize = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' KB';
 
   // ---------- shot list ----------
   const LS = {get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
-  async function fetchList(id) {   // the saved record first, then a list file on the site, then this phone's last copy
+  async function fetchList(id, old) {   // the saved record first, then a list file on the site, then this phone's last copy
+    if (old) { const c = LS.get('shotcam-list-' + id, null); if (c && c.stage === 'done') return c; }   // finished long ago: this phone's copy will do
     try {
       const r = await fetch('/api/list?id=' + encodeURIComponent(id), {cache: 'no-store'});
       if (r.ok) { const d = await r.json(); LS.set('shotcam-list-' + id, d); return Object.assign(d, {live: true}); }
@@ -378,7 +407,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   function remember(l) {
     const v = LS.get('shotcam-videos', []).filter(x => x.id !== listId); v.unshift({id: listId, title: l.title, type: l.type || ''});
-    LS.set('shotcam-videos', v.slice(0, 60));
+    LS.set('shotcam-videos', v.slice(0, 200));
   }
   async function loadList() {
     if (!listId) { renderHome(); return; }
@@ -445,14 +474,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     };
     d.append(t, b); box.append(d);
   }
-  const EMPTY = {film: ['Nothing to film', 'Tap New video and paste a product link.'], edit: ['Nothing being edited', 'Videos land here once you send your takes.'], ready: ['No finished videos yet', 'Your first cut shows up here to watch.']};
+  const EMPTY = {film: ['Nothing to film', 'Tap New video and paste a product link.'], edit: ['Nothing being edited', 'Videos land here once you send your takes.'], ready: ['No finished videos yet', 'Your first cut shows up here to watch.'], script: ['No scripts yet', 'Every video you start saves its script and shots here.']};
   let tab = '', vids = [];
   // shots already filmed on this phone, read from the saved keys so no video is loaded
   const filmedOn = id => tx('readonly', s => s.index('list').getAllKeys(id)).then(k => new Set((k || []).map(x => x.split(':')[1])).size).catch(() => 0);
   async function renderHome() {
     show('homeView');
     if (!vids.length) $('vids').replaceChildren(el('div', 'spin'));
-    vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async x => { const [l, f] = await Promise.all([fetchList(x.id), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: tabOf(l)}; }))).filter(Boolean);
+    vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async (x, i) => { const [l, f] = await Promise.all([fetchList(x.id, i >= 30), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: tabOf(l)}; }))).filter(Boolean);
     const news = vids.filter(v => isNew(v.l) && !told.has(v.l.alert.key));
     if (news.length) { if (tab) toast(news.length > 1 ? 'You have new videos to watch.' : 'Your video is ready to watch.', 5000); news.forEach(v => told.add(v.l.alert.key)); tab = 'ready'; }
     vids.forEach(v => keepProduct(v.l)); badge(); askAlerts('homeAsk'); syncAlerts().catch(() => {});
@@ -461,16 +490,17 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   function drawTab() {
     [...document.querySelectorAll('.tab')].forEach((b, i) => {
-      const on = b.dataset.t === tab, n = vids.filter(v => v.tab === b.dataset.t).length;
+      const on = b.dataset.t === tab, n = b.dataset.t === 'script' ? scripts().length : vids.filter(v => v.tab === b.dataset.t).length;
       b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.querySelector('i').textContent = n || ''; b.querySelector('i').className = b.dataset.t === 'ready' && vids.some(v => isNew(v.l)) ? 'new' : '';
       if (on) $('pill').style.transform = 'translateX(' + i * 100 + '%)';
     });
+    if (tab === 'script' && scripts().length) { drawScripts(); return; }
     const rows = vids.filter(v => v.tab === tab).sort((a, b) => isNew(b.l) - isNew(a.l));
     if (!rows.length) { const e = el('div', 'empty'); e.append(el('b', '', EMPTY[tab][0]), EMPTY[tab][1]); $('vids').replaceChildren(e); return; }
     $('vids').replaceChildren(...rows.map(({id, l, f}) => {
       const n = (l.shots || []).length, st = l.stage, fresh = isNew(l), row = el('div', 'vid ' + tab + (fresh ? ' fresh' : '')), open = el('button', 'open');
       if (fresh) row.append(el('span', 'newtag', 'New'));
-      open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
+      open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.from ? (l.redo && l.redo.length ? ', ' + n + (n > 1 ? ' shots' : ' shot') + ' again' : ', filmed again') : '') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
       open.onclick = () => { location.search = '?list=' + id; };
       row.append(open);
       const fr = l.type === 'free', cells = fr ? f : n;
@@ -480,6 +510,64 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       if (l.review_url && /^https:/.test(l.review_url) && tab === 'ready') { const a = el('a', 'watch'); a.href = l.review_url; a.target = '_blank'; a.rel = 'noopener'; a.append(icon('play'), 'Watch it'); a.onclick = () => { saw(l); badge(); setTimeout(drawTab, 400); }; row.append(a); }
       return row;
     }));
+  }
+  // ---------- scripts: every video keeps its script and shots, so it can be filmed again ----------
+  // One entry per script. Videos filmed again from it are listed inside it, not as new scripts.
+  const scripts = () => vids.filter(v => (v.l.shots || []).length && !(v.l.from && vids.some(x => x.id === v.l.from)));
+  const versions = v => [v, ...vids.filter(x => x.l.from === v.id)].sort((a, b) => (a.l.created || '').localeCompare(b.l.created || ''));
+  const spoken = l => l.script || (l.shots || []).filter(x => x.frame !== 'voice').map(x => x.line).filter(Boolean).join('\n');
+  const day = t => { const d = new Date(t || NaN); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); };
+  const canWatch = l => ['ready', 'done'].includes(l.stage) && /^https:/.test(l.review_url || '');
+  function drawScripts() {
+    $('vids').replaceChildren(...scripts().map(v => {
+      const l = v.l, n = versions(v).length, row = el('div', 'vid script'), open = el('button', 'open'), said = spoken(l);
+      open.append(el('b', '', l.product || l.title), icon('go'), el('span', 'kind', [KIND[l.type] || 'Shot list', day(l.created)].filter(Boolean).join(', ')));
+      open.onclick = () => openScript(v); row.append(open);
+      if (said) row.append(el('div', 'quote', '\u201c' + said.replace(/\s+/g, ' ') + '\u201d'));
+      row.append(el('div', 'state', (l.type === 'free' ? '' : l.shots.length + (l.shots.length > 1 ? ' shots, ' : ' shot, ')) + n + (n > 1 ? ' videos' : ' video')));
+      return row;
+    }));
+  }
+  let cur = null, off = new Set();   // the open script, and the shots she does not need again
+  function openScript(v) {
+    cur = v; off = new Set(); const l = v.l; $('sTitle').textContent = l.product || l.title;
+    $('sSub').textContent = [KIND[l.type] || 'Shot list', l.length ? l.length + ' seconds' : '', l.voice === 'vo' ? 'voiceover' : ''].filter(Boolean).join(', ');
+    $('sVers').replaceChildren(...versions(v).map((x, i) => {
+      const row = el('div', 'ver'), t = el('div'), c = x.l.redo && x.l.redo.length; let b;
+      t.append(el('b', '', 'Video ' + (i + 1)), el('span', '', [day(x.l.created), c ? c + (c > 1 ? ' shots again' : ' shot again') : '', x.tab === 'film' ? 'to film' : x.tab === 'edit' ? 'being edited' : 'finished'].filter(Boolean).join(', ')));
+      if (canWatch(x.l)) { b = el('a'); b.href = x.l.review_url; b.target = '_blank'; b.rel = 'noopener'; b.append(icon('play'), 'Watch'); b.onclick = () => { saw(x.l); badge(); }; }
+      else { b = el('button', '', 'Open'); b.onclick = () => { location.search = '?list=' + x.id; }; }
+      row.append(t, b); return row;
+    }));
+    $('sPicks').replaceChildren(...l.shots.map(x => {
+      const b = el('button'), box = el('span', 'box'), t = el('span'), vo = x.frame === 'voice'; box.append(icon('check'));
+      t.append(el('b', '', vo ? 'The voiceover' : x.line || x.direction)); if (x.line && !vo) t.append(el('span', '', x.direction));
+      b.append(box, t); b.setAttribute('aria-pressed', 'true');
+      b.onclick = () => { off.has(x.n) ? off.delete(x.n) : off.add(x.n); b.setAttribute('aria-pressed', String(!off.has(x.n))); syncScript(); }; return b;
+    }));
+    $('sBox').hidden = l.type === 'free'; $('sEdit').hidden = !spoken(l); $('sChange').value = ''; $('sErr').hidden = true; syncScript(); show('scriptView'); scrollTo(0, 0);
+  }
+  function syncScript() { const all = cur.l.shots.length, n = all - off.size; $('sAgain').disabled = !n; $('sAgain').textContent = n === all || !n ? 'Film it again' : 'Film ' + n + (n > 1 ? ' shots' : ' shot') + ' again'; }
+  // A new video from a saved script. The first one, its clips and its script are never touched.
+  async function filmScript() {
+    const l = cur.l, keep = l.shots.filter(x => !off.has(x.n)); $('sAgain').disabled = true; $('sErr').hidden = true;
+    const nums = keep.map(x => l.redo && l.redo.length ? l.redo[x.n - 1] : x.n), part = off.size || (l.redo && l.redo.length);
+    try {
+      const base = cur.id.replace(/-(quick|own|free|script)\d*$/, '-$1');
+      for (let k = 2; k < 60; k++) {
+        const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id: base + k, product: l.product || l.title, product_id: l.product_id || '', link: l.link || '', type: l.type || 'own', voice: l.voice, length: l.length,
+          by: LS.get('shotcam-by', '') || l.by, show: l.show || '', script: l.script || spoken(l), shots: keep, from: l.from || cur.id, redo: part ? nums : [], change: $('sChange').value})});
+        if (r.status === 409) continue;
+        if (!r.ok) throw new Error(r.status);
+        location.search = '?list=' + (await r.json()).id; return;
+      }
+      throw new Error('exists');
+    } catch (e) { $('sErr').textContent = 'That didn\'t save (' + e.message + '). Check your internet and tap again.'; $('sErr').hidden = false; }
+    $('sAgain').disabled = false;
+  }
+  function editScript() {   // same product, her words ready to change, saved as its own new script
+    const l = cur.l; openNew(); using = pkey({name: l.product, link: l.link || '', product_id: l.product_id}); drawSaved(); prod = {product_id: l.product_id, url: l.link}; autoName = '';
+    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fShow').value = l.show || ''; setPick('fType', 'own'); setPick('fVoice', l.voice === 'vo' ? 'vo' : 'camera'); $('fScript').value = spoken(l); syncForm(); $('boxScript').scrollIntoView({block: 'center'});
   }
   const pick = id => { const b = $(id).querySelector('[aria-pressed=true]'); return b ? b.dataset.v : ''; };
   const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
@@ -603,6 +691,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       box.append(b);
     });
     $('bar').style.width = (list.shots.length ? 100 * done / list.shots.length : 0) + '%';
+    $('changed').textContent = list.change ? 'This time: ' + list.change : ''; $('changed').hidden = !list.change;
     $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.'
       : free() ? 'Freestyle, ' + (mute() ? list.length + ' s, no sound' : 'your voice stays') + ' · ' + done + (done === 1 ? ' clip' : ' clips') + ' filmed' : (quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
     $('help').hidden = $('sendBtn').hidden = !list.shots.length; $('bar').parentElement.hidden = !list.shots.length || free(); $('shots').style.marginTop = free() ? '16px' : '';
@@ -929,8 +1018,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     v.onerror = () => review(f, 'phone', 0, '');
   };
   $('tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { tab = b.dataset.t; drawTab(); } };
-  $('tabs').onkeydown = e => { const o = ['film', 'edit', 'ready'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { tab = o[(o.indexOf(tab) + d + 3) % 3]; drawTab(); document.querySelector('.tab[aria-selected=true]').focus(); } };
-  $('newBtn').onclick = () => { show('newView'); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
+  $('tabs').onkeydown = e => { const o = ['film', 'edit', 'ready', 'script'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { tab = o[(o.indexOf(tab) + d + 4) % 4]; drawTab(); document.querySelector('.tab[aria-selected=true]').focus(); } };
+  $('scriptBack').onclick = () => { tab = 'script'; renderHome(); };
+  $('sAgain').onclick = filmScript; $('sEdit').onclick = editScript;
+  const openNew = $('newBtn').onclick = () => { show('newView'); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
   $('savedMore').onclick = () => { allSaved = true; drawSaved(); };
   $('newBack').onclick = renderHome;
   $('homeBtn').onclick = () => { location.href = location.pathname; };

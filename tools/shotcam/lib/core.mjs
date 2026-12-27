@@ -107,6 +107,10 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     const rec = {id, slug: id, title: product, product, product_id: str(b.product_id, 24).replace(/\D/g, ''), link: str(b.link, 500), type,
       voice: ['vo', 'none'].includes(b.voice) ? b.voice : 'camera', length: Math.min(60, Math.max(0, Number(b.length) || 0)), by: str(b.by, 40), show: str(b.show, 1500),
       script: str(b.script, 6000), folder: 'Shot Cam takes', shots, stage: shots.length ? 'filming' : 'waiting', created: now().toISOString()};
+    if (typeof b.from === 'string' && ID.test(b.from) && await store.get('list/' + b.from)) {   // filmed again from a saved script; redo = which of its shots (empty: all)
+      rec.from = b.from; rec.change = str(b.change, 200);
+      rec.redo = (Array.isArray(b.redo) ? b.redo : []).filter(n => Number.isInteger(n) && n > 0 && n < 100).slice(0, 60); if (rec.redo.length !== shots.length) rec.redo = [];
+    }
     await store.set('list/' + id, rec);
     return json(200, rec);
   }
