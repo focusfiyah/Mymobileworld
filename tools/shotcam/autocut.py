@@ -248,6 +248,7 @@ def stretches(spans, snd, out):
         for i, v in enumerate(loud(snd[f])):
             if v and runs and i - runs[-1][1] <= 35: runs[-1][1] = i + 1
             elif v: runs.append([i, i + 1])
+        runs = [(max(b, int(t0 * 100) - 10), min(e, int(t1 * 100) + 15)) for b, e in runs]   # she may run straight on into the next line
         for b, e in (r for r in runs if r[1] - r[0] >= 12 and r[1] / 100 > t0 + 0.05 and r[0] / 100 < t1 - 0.05):
             p = os.path.join(d, f"{k:02d}_{b:05d}.wav")
             with wave.open(p, "wb") as h:
