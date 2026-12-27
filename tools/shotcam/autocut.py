@@ -238,6 +238,49 @@ def best_line(line, ws):
     return best
 
 
+def stretches(spans, snd, out):
+    """Every stretch of talking inside the chosen spans [(file, from, to)], heard on its own: one [{"a", "b", "t": words}] per span. Over a whole file the transcriber skips a
+    false start that is said again, so it stays in the cut unnoticed (walking stick, 2026-12-27)."""
+    import wave
+    d = os.path.join(out, "stretches"); os.makedirs(d, exist_ok=True); todo = []
+    for k, (f, t0, t1) in enumerate(spans):
+        runs = []
+        for i, v in enumerate(loud(snd[f])):
+            if v and runs and i - runs[-1][1] <= 35: runs[-1][1] = i + 1
+            elif v: runs.append([i, i + 1])
+        for b, e in (r for r in runs if r[1] - r[0] >= 12 and r[1] / 100 > t0 + 0.05 and r[0] / 100 < t1 - 0.05):
+            p = os.path.join(d, f"{k:02d}_{b:05d}.wav")
+            with wave.open(p, "wb") as h:
+                h.setnchannels(1); h.setsampwidth(2); h.setframerate(SR); h.writeframes((snd[f][max(0, b - 10) * HOP:(e + 10) * HOP] * 32767).astype("<i2").tobytes())
+            todo.append((k, b / 100, e / 100, p))
+    heard = transcribe([p for *_, p in todo], os.path.join(out, "stretches.json")) if todo else {}
+    res = [[] for _ in spans]
+    for k, b, e, p in todo: res[k].append({"a": b, "b": e, "t": [n for w in heard[p] for n in norm(w["w"])]})
+    return res
+
+
+def where(want, t):
+    """(words matched, first, last): the part of the line this stretch covers, or None when it is not part of the line."""
+    best = None
+    for i in range(len(want)):
+        m = [b for b in difflib.SequenceMatcher(None, want[i:i + len(t) + 2], t, autojunk=False).get_matching_blocks() if b.size]
+        hit = sum(b.size for b in m)
+        if m and m[0].a == 0 and (best is None or hit > best[0]): best = (hit, i, i + m[-1].a + m[-1].size)
+    return best
+
+
+def last_tries(line, runs):
+    """The stretches to keep: the chain, in order, that says most of the line without saying any part twice. The latest try wins a tie."""
+    want = norm(line); w = [where(want, r["t"]) for r in runs]; chain = {}
+    for i, x in enumerate(w):
+        if not x: continue
+        prev = max((j for j in chain if w[j][2] <= x[1] + 1), key=lambda j: (chain[j][0], j), default=None)
+        chain[i] = (x[0] + (chain[prev][0] if prev is not None else 0), prev)
+    i, keep = max(chain, key=lambda i: (chain[i][0], i), default=None), []
+    while i is not None: keep.append(i); i = chain[i][1]
+    return [runs[i] for i in sorted(keep)], [r for i, r in enumerate(runs) if i not in keep]
+
+
 def pieces(x, a, b, st, ws=()):
     """Speech stretches between a and b seconds with every pause over st.gap cut down to st.breath."""
     on = loud(x, ws); n = len(on); lo, hi = int(a * 100), int(b * 100)
@@ -292,6 +335,7 @@ def talk(a, rec, style):
     files = sorted({f for s in ([voice_shot] if vo else lines) for f in takes[s["n"]]})
     ws = transcribe(files, os.path.join(a.out, "words.json"))
     snd = {f: sound(f) for f in files}
+    told, best = [], {}   # told: every kept stretch, as heard on its own
     audio, parts, plan, zoom, weak, starved = [], [], [], False, [], []
     for s in lines:
         cand = []
@@ -300,8 +344,15 @@ def talk(a, rec, style):
             if m: cand.append((m[0], os.path.basename(f), f, m[1], m[2]))
         if not cand:
             weak.append(s["n"]); continue
-        cand.sort(key=lambda c: (round(c[0], 2), c[1])); score, _, f, t0, t1 = cand[-1]
-        ps, used = pieces(snd[f], t0, t1, st, ws[f]), []
+        cand.sort(key=lambda c: (round(c[0], 2), c[1])); best[s["n"]] = cand[-1]
+    if weak: print("LINE_NOT_SAID", *weak); sys.exit(2)
+    apart = dict(zip(best, stretches([(f, t0, t1) for _, _, f, t0, t1 in best.values()], snd, a.out)))
+    for s in lines:
+        score, _, f, t0, t1 = best[s["n"]]
+        keep, drop = last_tries(s["line"], apart[s["n"]]); used = []
+        ps = [p for r in keep for p in pieces(snd[f], max(r["a"], t0 if r is keep[0] and t0 < r["b"] else r["a"]), min(r["b"], max(t1, r["a"] + 0.2)), st, ws[f])] or pieces(snd[f], t0, t1, st, ws[f])
+        told += [n for r in keep for n in r["t"]]
+        for r in drop: print(f"  left out S{s['n']:02d} {r['a']:.1f}-{r['b']:.1f} s: {' '.join(r['t']) or '(noise)'}")
         frames = [max(3, round((e - b) * 30)) for b, e in ps]
         for (b, e), n in zip(ps, frames):
             audio.append(voice_piece(snd[f], b, n))
@@ -323,7 +374,6 @@ def talk(a, rec, style):
             parts += [(w, n / 30, 1.0) for w, n in zip(used, sizes)]
         plan.append({"n": s["n"], "line": s["line"], "take": os.path.basename(f), "said": round(score, 2), "from": round(t0, 2), "to": round(t1, 2)})
         print(f"S{s['n']:02d} {os.path.basename(f)} {t0:.1f}-{t1:.1f} s, words {score:.0%}")
-    if weak: print("LINE_NOT_SAID", *weak); sys.exit(2)
     if starved: print("TOO_SHORT_SHOTS", *starved, "(film these a little longer)"); sys.exit(2)
     cut, total = build(a, parts, audio, st)
     said = [n for w in transcribe([cut], os.path.join(a.out, "check.json"))[cut] for n in norm(w["w"])]
@@ -332,7 +382,9 @@ def talk(a, rec, style):
     diff = [f"'{' '.join(want[i1:i2])}' heard as '{' '.join(said[j1:j2])}'" for _, i1, i2, j1, j2 in ops]
     ratio = difflib.SequenceMatcher(None, want, said, autojunk=False).ratio(); pause = longest_pause(sound(cut))
     print(f"script match {ratio:.0%}, longest pause {pause:.2f} s"); [print("  check:", d) for d in diff[:12]]
-    more = ([f"only {ratio:.0%} of the script heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
+    extra = [" ".join(told[j1:j2]) for _, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, told, autojunk=False).get_opcodes() if (j2 - j1) - (i2 - i1) >= 3]
+    more = [f"extra words left in: '{e}'" for e in extra]
+    more += ([f"only {ratio:.0%} of the script heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
     finish(a, {"id": rec["id"], "length": round(total, 2), "missing": missing, "script_match": round(ratio, 3), "longest_pause": round(pause, 2), "differences": diff, "lines": plan}, cut, total, len(parts), False, more)
 
 
@@ -409,6 +461,9 @@ def free(a, rec, style):
     for l in kept: print(f"  keep S{l['n']:02d}: {text(l)}")
     for l in dropped: print(f"  dropped repeat S{l['n']:02d}: {text(l)}")
     print(f"words kept {ratio:.0%}, longest pause {pause:.2f} s, cutaways {used}")
+    for sp, runs in zip(spans, stretches([(sp["file"], sp["b"], sp["e"]) for sp in spans], snd, a.out)):   # false starts the whole-file pass skipped
+        mine = " ".join(text(l) for l in kept if l["file"] == sp["file"] and sp["first"] <= at[id(l)] <= sp["last"])
+        for r in last_tries(mine, runs)[1]: print(f"  check: maybe a false start, S{sp['n']:02d} {r['a']:.1f}-{r['b']:.1f} s: {' '.join(r['t']) or '(noise)'}")
     more = ([f"only {ratio:.0%} of the kept words heard"] if ratio < 0.9 else []) + ([f"a {pause:.2f} s pause"] if pause > 0.3 else [])
     left = [n for n, _, _ in cutaways if n not in used]
     if left: print("  check: clips not used", left)

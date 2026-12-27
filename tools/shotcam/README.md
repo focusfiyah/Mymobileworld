@@ -19,12 +19,13 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
 - A finished video shows as a green "New" card and the app opens on Ready until it is watched (Ralph 2026-12-26, after Grace saw nothing). It counts as ready only when it has a link she can open. "Turn on" registers the phone for alerts (`/api/alerts`, `site/sw.js`); `store.py status` then sends each alert once (`/api/nudge`). On iPhone alerts work only from the Home Screen icon. Signing keys: store key `vapid`, made by `store.py alertkey`; making new ones would switch off every phone.
 - Saved products (Ralph 2026-12-27: no typing a product twice): New video lists every product used on that phone; a tap fills in link, name and "must show" notes. The script starts empty because it is a different video. Kept on the phone, filled from its saved videos.
 - Review before sending (Grace, 2026-12-27): "Review and send" plays every clip back to back in filming order; tap one to play it, film it again (the old take goes only once the new one is kept) or delete it. Nothing uploads before Send.
+- False starts (walking stick, 2026-12-27): the transcriber skips a line she restarts when it hears the whole file, so `autocut.py` hears each stretch of the chosen take on its own, keeps the last full try of every part, prints what it left out, and fails on extra words. Freestyle only warns (`check: maybe a false start`). Zoom between cuts is off (`punch` 1.0): it cropped the top of the cane.
 
 ## Files
 `site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `autocut.py` CUT_OK on real takes.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `autocut.py` CUT_OK on real takes.
 
 ## Decisions
 - Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.
