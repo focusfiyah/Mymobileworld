@@ -44,6 +44,11 @@ elif m=="page":
             ok=g.evaluate("(()=>{const v=document.querySelector('#phone video.on');return [v.getAttribute('src'),v.error&&v.error.code]})()")
             if not os.path.exists("page/"+ok[0]):bad.append(ok)
         if n!=13:bad.append(("chips",n))
+        for i in range(g.locator("#moons button").count()):
+            g.locator("#moons button").nth(i).click();g.wait_for_timeout(200)
+            if not g.evaluate("document.getElementById('moon').naturalWidth"):bad.append(("moon",i))
+            g.locator(".sky").screenshot(path=f"work/m{i}.png")
+        if i!=7:bad.append("moons")
         g.locator("#hide").click()
         if g.locator("#ui").is_visible():bad.append("hide")
         g.locator("#hide").click();g.locator("#cities button").first.click();g.wait_for_timeout(300);g.locator("#phone").screenshot(path="work/phone.png")

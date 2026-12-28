@@ -16,7 +16,7 @@ def moon_up(lat,lon,t):
     M=R(134.963+13.064993*d);Fm=R(93.272+13.229350*d);l=R(218.316+13.176396*d)+R(6.289)*math.sin(M);b=R(5.128)*math.sin(Fm);e=R(23.439)
     ra=math.atan2(math.sin(l)*math.cos(e)-math.tan(b)*math.sin(e),math.cos(l));dec=math.asin(math.sin(b)*math.cos(e)+math.cos(b)*math.sin(e)*math.sin(l))
     h=R((280.46061837+360.98564736629*d+lon)%360)-ra;p=R(lat);el=math.degrees(math.asin(math.sin(p)*math.sin(dec)+math.cos(p)*math.cos(dec)*math.cos(h)))
-    sun=R((280.46+.9856474*d)%360);return el>5 and (1-math.cos(l-sun))/2>.1
+    sun=R((280.46+.9856474*d)%360);return el>5 and (1-math.cos(l-sun))/2>.02
 def scene(txt,lat,lon,t):
     now=elev(lat,lon,t);later=elev(lat,lon,t+D.timedelta(minutes=10));pm=later<now;w=txt.lower()
     dark=now<-4;tod="night" if dark else "sunset" if now<6 else "afternoon" if pm and now<18 else "day"
