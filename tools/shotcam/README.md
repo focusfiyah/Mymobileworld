@@ -21,12 +21,13 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
 - Review before sending (Grace, 2026-12-27): "Review and send" plays every clip back to back in filming order; tap one to play it, film it again (the old take goes only once the new one is kept) or delete it. Nothing uploads before Send.
 - False starts (walking stick, 2026-12-27): the transcriber skips a line she restarts when it hears the whole file, so `autocut.py` hears each stretch of the chosen take on its own, keeps the last full try of every part, prints what it left out, and fails on extra words or a stray sound under 0.35 s (a double "because" reached Ralph in V1). Pauses are measured 16 dB under her voice and stay under about 0.2 s (Ralph 2026-12-27: "the editing needs to be tight"). Freestyle only warns (`check: maybe a false start`). Zoom between cuts is off (`punch` 1.0): it cropped the top of the cane.
 - Scripts tab (Ralph 2026-12-27: "saves the scripts with the corresponding video and product ... so she doesn't have to start from scratch"): every video this phone knows keeps its product, script and shots there. Film it again makes a new video (`from` = the first one, `redo` = the shots picked, `change` = what is different); the first video is never touched. Change the words opens a new video with the script filled in. `store.py refilm` joins a part refilm with the first video's clips.
+- New video always opens blank, and a new link clears the last name (Grace's iPhone, 2026-12-29: the old name stayed, and at exactly 80 characters the box's `maxlength` ignored every key, so it looked locked). No `maxlength` on boxes the app fills in; the name is cut to 80 on save.
 
 ## Files
 `site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `autocut.py` CUT_OK on real takes.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `test_newproduct.py` NEWPRODUCT_TEST_OK, `autocut.py` CUT_OK on real takes.
 
 ## Decisions
 - Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.

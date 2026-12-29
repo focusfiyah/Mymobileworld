@@ -145,6 +145,7 @@ h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 .askbox div{flex:1}.askbox b{display:block}.askbox span{color:var(--muted);font-size:14px}
 .askbox button{background:var(--accent);color:#2a1a00;font-weight:700;border-radius:12px;min-height:46px;padding:10px 16px;flex:none}
 .step .watch{display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#06210f;font-weight:700;border-radius:12px;padding:10px 18px;min-height:46px;text-decoration:none;margin-top:8px}
+.clearable{position:relative}.clearable input[type=text]{padding-right:50px}.clearable button{position:absolute;right:0;top:0;bottom:0;width:48px;display:grid;place-items:center;background:none;color:var(--muted)}
 .saved{display:flex;flex-direction:column;gap:8px}
 .saved button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;text-align:left;background:var(--panel);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
 .saved button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -228,7 +229,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <div class="field" id="boxSaved" hidden><span class="legend" id="lgSaved">Your products</span>
     <div class="saved" role="group" aria-labelledby="lgSaved" id="saved"></div><button class="more" id="savedMore" hidden></button></div>
   <label class="field"><b>Product link</b><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"></label>
-  <label class="field"><b>Product name</b><input type="text" id="fName" maxlength="80" autocomplete="off" placeholder="Fills in from the link when it can"></label>
+  <div class="field"><label class="legend" for="fName">Product name</label><div class="clearable"><input type="text" id="fName" autocomplete="off" placeholder="Fills in from the link when it can"><button id="nameX" aria-label="Clear product name" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
   <div class="field"><span class="legend" id="lgType">What kind of video?</span>
     <div class="opts" role="group" aria-labelledby="lgType" id="fType">
       <button class="opt" data-v="quick" aria-pressed="true"><b>Quick cuts</b><span>No talking, no sound. You add music in TikTok. Film it now.</span></button>
@@ -567,7 +568,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   function editScript() {   // same product, her words ready to change, saved as its own new script
     const l = cur.l; openNew(); using = pkey({name: l.product, link: l.link || '', product_id: l.product_id}); drawSaved(); prod = {product_id: l.product_id, url: l.link}; autoName = '';
-    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fShow').value = l.show || ''; setPick('fType', 'own'); setPick('fVoice', l.voice === 'vo' ? 'vo' : 'camera'); $('fScript').value = spoken(l); syncForm(); $('boxScript').scrollIntoView({block: 'center'});
+    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fShow').value = l.show || ''; setPick('fType', 'own'); setPick('fVoice', l.voice === 'vo' ? 'vo' : 'camera'); $('fScript').value = spoken(l); syncX(); syncForm(); $('boxScript').scrollIntoView({block: 'center'});
   }
   const pick = id => { const b = $(id).querySelector('[aria-pressed=true]'); return b ? b.dataset.v : ''; };
   const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
@@ -585,6 +586,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   const keepProduct = l => saveProduct({name: l.product || '', link: l.link || '', product_id: l.product_id || '', show: l.show || '', at: l.created || ''});
   let allSaved = false, using = '';
+  const syncX = () => { $('nameX').hidden = !$('fName').value; };
   function drawSaved() {
     const all = LS.get('shotcam-products', []), rows = allSaved ? all : all.slice(0, 4);
     $('boxSaved').hidden = !all.length; $('savedMore').hidden = allSaved || all.length <= 4; $('savedMore').textContent = 'Show all ' + all.length;
@@ -593,7 +595,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       b.onclick = () => {
         const off = using === pkey(p); using = off ? '' : pkey(p); autoName = '';
         prod = off ? {} : {product_id: p.product_id, url: p.link};
-        $('fLink').value = off ? '' : p.link; $('fName').value = off ? '' : p.name; $('fShow').value = off ? '' : p.show; formErr(''); drawSaved();
+        $('fLink').value = off ? '' : p.link; $('fName').value = off ? '' : p.name; $('fShow').value = off ? '' : p.show; formErr(''); drawSaved(); syncX();
       };
       return b;
     }));
@@ -601,14 +603,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const findUrl = t => (t.match(/https:\/\/[^\s]+/) || [''])[0];
   let prod = {}, autoName = '';
   async function readLink() {
-    const u = findUrl($('fLink').value); prod = {};
-    if (using) { using = ''; $('fName').value = ''; $('fShow').value = ''; drawSaved(); }   // a new link is a new product
+    const u = findUrl($('fLink').value), had = using || prod.product_id; prod = {};
+    if (had) { if (using) $('fShow').value = ''; using = ''; $('fName').value = ''; drawSaved(); syncX(); }   // a new link is a new product: the last name never stays
     if (!u) return;
     try {
       const r = await fetch('/api/resolve?url=' + encodeURIComponent(u)); const d = r.ok ? await r.json() : {};
       if (findUrl($('fLink').value) !== u) return;
       prod = d;
-      if (d.name && (!$('fName').value.trim() || $('fName').value === autoName)) { autoName = d.name.slice(0, 80); $('fName').value = autoName; }
+      if (d.name && (!$('fName').value.trim() || $('fName').value === autoName)) { autoName = d.name.slice(0, 80); $('fName').value = autoName; syncX(); }
     } catch (e) {}
   }
   function quickShots(len, must) {
@@ -641,7 +643,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30).replace(/-$/, '');
   function formErr(m) { $('fErr').textContent = m; $('fErr').hidden = !m; if (m) $('fErr').scrollIntoView({block: 'center'}); }
   async function makeVideo() {
-    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
+    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim().slice(0, 80).trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
     const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
     if (!name) return formErr('Add the product name.');
     if (type === 'own' && !script) return formErr('Paste your script first.');
@@ -1021,12 +1023,16 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('tabs').onkeydown = e => { const o = ['film', 'edit', 'ready', 'script'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { tab = o[(o.indexOf(tab) + d + 4) % 4]; drawTab(); document.querySelector('.tab[aria-selected=true]').focus(); } };
   $('scriptBack').onclick = () => { tab = 'script'; renderHome(); };
   $('sAgain').onclick = filmScript; $('sEdit').onclick = editScript;
-  const openNew = $('newBtn').onclick = () => { show('newView'); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
+  const openNew = $('newBtn').onclick = () => { show('newView');   // always blank: nothing from the last product
+    ['fLink', 'fName', 'fShow', 'fScript', 'fRoll'].forEach(id => $(id).value = ''); $('fRoll').onchange(); using = autoName = ''; prod = {}; formErr(''); $('makeBtn').disabled = false; syncX(); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
   $('savedMore').onclick = () => { allSaved = true; drawSaved(); };
   $('newBack').onclick = renderHome;
   $('homeBtn').onclick = () => { location.href = location.pathname; };
   $('makeBtn').onclick = makeVideo;
   $('fLink').oninput = readLink;
+  $('fName').oninput = syncX;
+  $('nameX').onclick = () => { if (using) { using = ''; prod = {}; $('fLink').value = $('fShow').value = ''; drawSaved(); } $('fName').value = ''; syncX(); $('fName').focus(); };
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });   // swiping back brings up an old copy of the page
   $('rollBtn').onclick = () => $('fRoll').click();
   $('fRoll').onchange = () => { const n = $('fRoll').files.length; $('fErr').hidden = true; $('rollTxt').textContent = n ? n + (n > 1 ? ' videos' : ' video') + ' chosen.' + (n > 20 ? ' The first 20 are used.' : '') : 'Leave this empty to film it here.'; syncForm(); };
   ['fType', 'fLen', 'fVoice', 'fSound', 'fBy'].forEach(id => $(id).onclick = e => { const b = e.target.closest('.opt'); if (b) { setPick(id, b.dataset.v); syncForm(); } });
