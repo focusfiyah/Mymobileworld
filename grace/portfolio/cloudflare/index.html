@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grace With The Glow</title>
+<meta name="description" content="Grace With The Glow: New York-based UGC creator making videos that sell products. See her work and email her your brief.">
+<meta property="og:title" content="Grace With The Glow | UGC Creator">
+<meta property="og:description" content="Grace With The Glow: New York-based UGC creator making videos that sell products. See her work and email her your brief.">
+<meta property="og:image" content="media/photo-hero-v2.jpg">
+<meta property="og:type" content="website">
+<style>[hidden]{display:none!important}.btn--mail{margin-top:22px;width:100%}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
+<style>
+/* Layout: Grace's Canva "Creator Pathway" one-pager, section for section (hero, meet the creator,
+   recent UGC examples 4 x 2, what to expect, final call to action), in her powder pink (option A).
+   One committed light look by her choice, every colour set explicitly. */
+:root{
+  --bg:#f8e4e6;        /* powder pink A, Grace 2026-11-06 */
+  --bg-deep:#f2d3d7;   /* frames and the closing band */
+  --ink:#2b2326;
+  --ink-soft:#5a4a4f;
+  --rose:#b8546c;      /* accent: buttons, accent words, numbers */
+  --white:#fffafa;
+  --display:"Poppins",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;
+  --body:"Poppins",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(56px,8vw,96px)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.02}
+h2 em,h1 em{font-style:normal;color:var(--rose)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.brand span{color:var(--rose)}
+.links{display:flex;gap:22px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:10px 2px}
+.links a:hover{color:var(--rose)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--rose);transition:transform .15s ease,background-color .15s ease,color .15s ease}
+.form-msg{margin:0;font-weight:600;font-size:14px}
+.form-msg.is-err{color:#9a2140}
+.form-msg.is-ok{color:var(--rose)}
+.btn--fill{background:var(--rose);color:var(--white)}
+.btn--line{color:var(--rose);background:transparent}
+.btn:hover{transform:translateY(-1px)}
+.btn--line:hover{background:var(--rose);color:var(--white)}
+.btn:active{transform:scale(.97)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;line-height:.96}
+.hero .lede{font-size:clamp(16px,1.6vw,18px);color:var(--ink-soft);max-width:34ch;margin:26px 0 32px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.proof li{list-style:none;display:flex;align-items:center;gap:18px}
+.proof li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose);opacity:.5;margin-left:-0px}
+.proof{padding:0;margin-bottom:0}
+.hero-photo{margin:0;justify-self:end;width:100%;max-width:420px}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:0 24px 60px rgba(60,20,30,.16)}
+
+/* meet the creator */
+.meet .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,72px);align-items:start}
+.intro{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--bg-deep);aspect-ratio:9/16;max-width:380px;width:100%;box-shadow:0 18px 44px rgba(60,20,30,.12)}
+.intro video{display:block;width:100%;height:100%;object-fit:cover}
+.meet .hi{font-family:var(--display);font-weight:700;font-size:22px;margin:18px 0 8px;color:var(--rose)}
+.meet .bio{color:var(--ink-soft);margin:0 0 30px;max-width:56ch}
+.adv{display:grid;gap:22px;padding:0;margin:0 0 34px}
+.adv + .cats-h,.cats-h{margin-top:0}
+.adv li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.adv svg{width:30px;height:30px;stroke:var(--rose);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.adv h3{font-size:17px;font-weight:700;letter-spacing:0;text-transform:uppercase}
+.adv p{font-size:15px;color:var(--ink-soft);margin-top:2px}
+.cats-h{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:0;margin:0}
+.cats li{list-style:none;font-weight:700;color:var(--rose);font-size:16px;display:flex;gap:8px;align-items:center}
+.cats li::before{content:"★";font-size:14px}
+
+/* videos */
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.work .head p{color:var(--ink-soft);max-width:36ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.card{margin:0}
+.win{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--bg-deep);box-shadow:0 14px 34px rgba(60,20,30,.12)}
+.win img,.win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.play span{width:58px;height:58px;border-radius:50%;background:rgba(255,250,250,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s ease}
+.play:hover span{transform:scale(1.06)}
+.play svg{width:22px;height:22px;fill:var(--rose);margin-left:3px}
+.win.is-playing .play,.win.is-playing img{display:none}
+.is-loading::after{content:"Loading video...";position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:rgba(255,250,250,.94);color:var(--ink);font:600 13px var(--body);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.is-failed::after{content:"Video could not load. Watch it on TikTok.";position:absolute;left:8px;right:8px;bottom:16px;z-index:3;background:rgba(255,250,250,.94);color:var(--ink);font:600 12px var(--body);padding:8px 10px;border-radius:12px;text-align:center}
+.card figcaption{margin-top:14px;text-align:center;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.card figcaption small{display:block;font-weight:500;letter-spacing:0;text-transform:none;font-size:13px;color:var(--ink-soft);margin-top:2px}
+
+/* what to expect */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);padding:0;margin:44px 0 0}
+.steps li{list-style:none;position:relative}
+.steps .n{font-family:var(--display);font-weight:800;font-size:clamp(48px,6vw,68px);line-height:1;color:var(--rose);display:flex;align-items:center;gap:14px}
+.steps li:not(:last-child) .n::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.2;border-radius:2px}
+.steps h3{font-size:19px;font-weight:700;margin:16px 0 6px;letter-spacing:-.01em}
+.steps p{color:var(--ink-soft);font-size:15px;max-width:30ch}
+.expect .lede{color:var(--ink-soft);margin-top:14px;max-width:46ch}
+
+/* closing */
+.close{background:var(--bg-deep)}
+.close .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,72px);align-items:center}
+.fade{margin:0;position:relative;border-radius:var(--r);overflow:hidden;max-width:420px;width:100%}
+.fade img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.fade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--bg-deep) 100%),linear-gradient(0deg,var(--bg-deep) 0%,transparent 30%)}
+.close .lede{color:var(--ink-soft);margin:18px 0 30px;max-width:40ch;font-size:17px}
+.mail{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px}
+.mail code{font-family:var(--body);font-weight:600;user-select:all}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:600 13px var(--body);color:var(--ink);cursor:pointer}
+.copy.is-done{border-color:var(--rose);color:var(--rose)}
+footer{padding-block:28px;font-size:13px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* phone */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero .wrap,.meet .wrap,.close .wrap{grid-template-columns:1fr}
+  .hero-photo{justify-self:start;max-width:360px}
+  .intro{max-width:320px}
+  .steps{grid-template-columns:1fr}
+  .steps li .n::after{display:none}
+  .fade::after{background:linear-gradient(0deg,var(--bg-deep) 0%,transparent 35%)}
+}
+@media (max-width:420px){.links{gap:14px}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.btn,.play span{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Grace <span>With The Glow</span></a>
+    <nav class="links" aria-label="Contact">
+      <a href="mailto:graceglows.ugc@gmail.com?subject=UGC%20brief&amp;body=Brand%3A%0AProduct%20link%3A%0AWhat%20you%20need%20(number%20of%20videos%2C%20where%20they%27ll%20run%2C%20timeline)%3A%0A">Email me your brief</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Videos that show<br><em>your product</em><br><em>at its best</em></h1>
+        <p class="lede">New York-based creator producing content that gives people a reason to buy.</p>
+        <div class="btns">
+          <a class="btn btn--fill" href="mailto:graceglows.ugc@gmail.com?subject=UGC%20brief&amp;body=Brand%3A%0AProduct%20link%3A%0AWhat%20you%20need%20(number%20of%20videos%2C%20where%20they%27ll%20run%2C%20timeline)%3A%0A">Email me your brief</a>
+        </div>
+        <ul class="proof">
+          <li>UGC creator</li>
+          <li>New York</li>
+          <li>First draft in 7 business days</li>
+        </ul>
+      </div>
+      <figure class="hero-photo"><img src="media/photo-hero-v2.jpg" alt="Grace in a black off-shoulder top, one hand tucking her hair behind her ear, soft window light on a beige wall" fetchpriority="high"></figure>
+    </div>
+  </section>
+
+  <section class="meet" id="about">
+    <div class="wrap">
+      <figure class="intro">
+        <video id="intro" src="media/intro-v3.mp4" poster="media/intro-v3.jpg" controls playsinline preload="metadata" aria-label="Grace's intro video">
+          <track kind="captions" srclang="en" label="English" id="intro-cc">
+        </video>
+      </figure>
+      <div>
+        <h2>Meet the <em>Creator</em></h2>
+        <p class="hi">Hi, I'm Grace!</p>
+        <p class="bio">As a mom and content creator, I bring real-life experience into every video I make. Whether I'm showing a skincare routine, testing a home essential, or sharing a product that makes everyday life easier, I shape each video around the product, what it does, and the people it's for.</p>
+        <p class="cats-h">My creator advantages</p>
+        <ul class="adv">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M13.5 20a3.5 3.5 0 0 1 7 0"/></svg>
+            <div><h3>Real-life perspective</h3><p>Being a mom and my everyday routines give products a natural place to shine.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg>
+            <div><h3>Range of content styles</h3><p>I'm comfortable making talking-head videos, voiceovers, product demos, and lifestyle content.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            <div><h3>Product-focused experience</h3><p>My videos have sold over 140 products, from toddler bathtubs to portable toilet bags.</p></div>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Recent <em>UGC Examples</em></h2>
+        <p>Tap a video to watch it with sound.</p>
+      </div>
+      <div class="grid">
+        <figure class="card" data-video="7681820759597042975"><div class="win"><img src="media/7681820759597042975.jpg" alt=""><button class="play" aria-label="Play: liquid collagen drink"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>POV<small>Liquid collagen</small></figcaption></figure>
+        <figure class="card" data-video="7692132082188946719"><div class="win"><img src="media/7692132082188946719-v2.jpg" alt=""><button class="play" aria-label="Play: toddler bathtub with my daughter"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Family Concept<small>Toddler bathtub</small></figcaption></figure>
+        <figure class="card" data-video="7700672775324732703"><div class="win"><img src="media/7700672775324732703-v2.jpg" alt=""><button class="play" aria-label="Play: perfume set, four scents for every plan"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Talking Head<small>Perfume set</small></figcaption></figure>
+        <figure class="card" data-video="7700661746859511070"><div class="win"><img src="media/7700661746859511070.jpg" alt=""><button class="play" aria-label="Play: holiday party dress try-on"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Try-On Voiceover<small>Holiday dress</small></figcaption></figure>
+        <figure class="card" data-video="7690769787810499870"><div class="win"><img src="media/7690769787810499870.jpg" alt=""><button class="play" aria-label="Play: emergency toilet bags for storm season"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Problem / Solution<small>Emergency toilet bags</small></figcaption></figure>
+        <figure class="card" data-video="7704380444141194526"><div class="win"><img src="media/7704380444141194526.jpg" alt=""><button class="play" aria-label="Play: gold statement ring"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Product Showcase<small>Statement ring</small></figcaption></figure>
+        <figure class="card" data-video="7704141852458421535"><div class="win"><img src="media/7704141852458421535.jpg" alt=""><button class="play" aria-label="Play: glueless 28 inch wig"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Product Showcase<small>Glueless wig</small></figcaption></figure>
+        <figure class="card" data-video="7683351550965648670"><div class="win"><img src="media/7683351550965648670.jpg" alt=""><button class="play" aria-label="Play: toenail fungus treatment"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button></div><figcaption>Educational<small>Toenail treatment</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="expect" id="process">
+    <div class="wrap">
+      <h2>What to <em>Expect</em></h2>
+      <p class="lede">Three simple steps from your brief to a finished video you can post or run as an ad.</p>
+      <ol class="steps">
+        <li><div class="n">01</div><h3>Email me your brief</h3><p>Tell me what you're selling, who it's for and what you need.</p></li>
+        <li><div class="n">02</div><h3>I confirm the concept</h3><p>You approve the direction before I film anything.</p></li>
+        <li><div class="n">03</div><h3>First draft in 7 business days</h3><p>Up to two rounds of revisions included.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="wrap">
+      <figure class="fade"><img src="media/photo-closing-v2.jpg" alt="Grace smiling in a white long-sleeve top, hands together"></figure>
+      <div>
+        <h2>Ready to <em>work together?</em></h2>
+        <p class="lede">You've seen my work. Send me your product and what you need, and I'll come back with a plan.</p>
+        <a class="btn btn--fill btn--mail" id="brief" href="mailto:graceglows.ugc@gmail.com?subject=UGC%20brief&amp;body=Brand%3A%0AProduct%20link%3A%0AWhat%20you%20need%20(number%20of%20videos%2C%20where%20they%27ll%20run%2C%20timeline)%3A%0A">Email me your brief</a>
+        <p class="mail">No mail app? Copy my email: <code id="email">graceglows.ugc@gmail.com</code><button class="copy" id="copy" type="button">Copy email</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Grace With The Glow · UGC creator · New York</span></div></footer>
+
+<script type="text/vtt" id="intro-vtt">
+WEBVTT
+
+00:00.000 --> 00:03.300
+What do portable toilet bags and toddler bathtubs have in common?
+
+00:03.400 --> 00:07.400
+Absolutely nothing, except I've sold over 140 of them.
+
+00:07.700 --> 00:10.700
+Hi, I'm Grace, a New York-based UGC creator.
+
+00:11.000 --> 00:16.500
+I make TikTok and ad videos for beauty, mom life, fashion, and products that fix everyday problems.
+
+00:16.700 --> 00:23.500
+From product demos to storytelling, I find the angle that makes people stop scrolling and see the value and want it for themselves.
+
+00:23.900 --> 00:25.300
+Your product could be next.
+
+00:25.380 --> 00:29.200
+Send me your product brief, and I'll send you three free video ideas.
+</script>
+<script>
+// captions ship inline
+const intro = document.getElementById("intro");
+document.getElementById("intro-cc").src = URL.createObjectURL(new Blob([document.getElementById("intro-vtt").textContent.trim() + "\n"], { type: "text/vtt" }));
+let current = null;
+intro.addEventListener("play", () => { if (current && current !== intro) current.pause(); current = intro; intro.textTracks[0].mode = "showing"; });
+
+/* Some phones (Safari on iPhone) refuse a video when the host can't send it in pieces.
+   If a video errors or hasn't started 4 s after a play request, download it whole and play it from memory. */
+function rescue(vid, autoplay = true) {
+  if (vid.dataset.rescued) return;
+  vid.dataset.rescued = "1";
+  const url = vid.getAttribute("src");
+  const box = vid.parentElement; box.classList.add("is-loading");
+  fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => { vid.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); vid.load(); box.classList.remove("is-loading"); if (autoplay) vid.play().catch(() => {}); })
+    .catch(() => { box.classList.remove("is-loading"); box.classList.add("is-failed"); });
+}
+function guard(vid) {
+  if (vid.error) rescue(vid, false); // failed while the page was loading
+  vid.addEventListener("error", () => rescue(vid, !vid.paused));
+  vid.addEventListener("play", () => setTimeout(() => { if (vid.readyState < 3 && !vid.dataset.rescued) rescue(vid); }, 4000));
+}
+guard(intro);
+
+/* one video plays at a time; a poster turns into the real video on tap, with sound */
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".play");
+  if (!btn) return;
+  const id = btn.closest("[data-video]").dataset.video;
+  const win = btn.parentElement;
+  let vid = win.querySelector("video");
+  if (!vid) {
+    vid = document.createElement("video");
+    vid.src = `media/${id}.mp4`;
+    vid.poster = win.querySelector("img").src;
+    vid.controls = true;
+    vid.playsInline = true;
+    vid.preload = "auto";
+    vid.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^Play: /, ""));
+    vid.addEventListener("play", () => { if (current && current !== vid) current.pause(); current = vid; });
+    guard(vid);
+    win.insertBefore(vid, btn);
+  }
+  win.classList.add("is-playing");
+  vid.muted = false;
+  vid.play().catch(err => { if (err && err.name === "NotSupportedError") rescue(vid); });
+  vid.focus({ preventScroll: true });
+});
+
+/* copy email from the click; if the frame refuses, select the address instead */
+const copyBtn = document.getElementById("copy"), email = document.getElementById("email");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(email.textContent.trim());
+    copyBtn.textContent = "Copied"; copyBtn.classList.add("is-done");
+    setTimeout(() => { copyBtn.textContent = "Copy email"; copyBtn.classList.remove("is-done"); }, 2200);
+  } catch {
+    const r = document.createRange(); r.selectNodeContents(email);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+});
+
+</script>
+
+</body>
+</html>
