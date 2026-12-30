@@ -1,0 +1,7 @@
+# Creator Pathway round 3 (2026-12-30)
+Lane: other (OUT OF LANE for Grace: outdoors, baby/kids, home/cleaning). Flagged to Ralph.
+Product screen: OUT OF LANE | pain step 4 (daily, private) | belief low (comments split, evidence weak) | friction medium | stars 4.8 (94 reviews; the 5 on page one are all from free product) | units sold 538 (below the 10,000 floor) | shipping free y | price band top of the under-$40 band | commission % not shown | recent-video GMV not known | brand pushes creators y (creator program) | creators on it 14 videos found, best 523 views | format story, V4 and V5 demo | trust source product | 3 features: body odor support, 200 mg each of three greens, outside lab testing; flag risk: odor and detox claims | would she use it at home: not confirmed
+Template: #58 If There's A ___ Use It (V4 body); V1 #50 The Annoying Moment, V2 #31 The Old Way Callout, V3 #35 Whoever Invented This, V5 #1 The Reverse Objection
+Authority: product (exact amounts, outside lab testing) and real public comments; no personal claim until Grace confirms one
+Pre-script checklist: audience = clean people who still worry; one idea per video; hook = library id each; trust = plain facts; product after the pain, except V4 and V5 where it is the subject; retention = each line opens the next; CTA = January (V2, V3), two people two jars (V4)
+Violation check: no word from the risky list is in the scripts. "Body odor support" and "helps support fresher breath" follow the listing. No day count, no price, no celebrity, no other brand named.
