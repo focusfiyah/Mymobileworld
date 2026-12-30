@@ -106,7 +106,7 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     await store.set(day, {n: used + 1});
     const shots = cleanShots(b.shots);
     const rec = {id, slug: id, title: product, product, product_id: str(b.product_id, 24).replace(/\D/g, ''), link: str(b.link, 500), type,
-      voice: ['vo', 'none'].includes(b.voice) ? b.voice : 'camera', length: Math.min(60, Math.max(0, Number(b.length) || 0)), by: str(b.by, 40), show: str(b.show, 1500),
+      voice: ['vo', 'none'].includes(b.voice) ? b.voice : 'camera', length: Math.min(60, Math.max(0, Number(b.length) || 0)), by: str(b.by, 40), show: str(b.show, 1500), brief: str(b.brief, 20000),
       script: str(b.script, 6000), folder: 'Shot Cam takes', shots, stage: shots.length ? 'filming' : 'waiting', created: now().toISOString()};
     if (typeof b.from === 'string' && ID.test(b.from) && await store.get('list/' + b.from)) {   // filmed again from a saved script; redo = which of its shots (empty: all)
       rec.from = b.from; rec.change = str(b.change, 200);
@@ -132,6 +132,14 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     const codes = await Promise.all(p.subs.map(x => store.push(x, {title: a.title, body: a.body, tag: id, badge: true, url: a.kind === 'watch' ? './' : './?list=' + id})));
     p.subs = p.subs.filter((x, i) => ![404, 410].includes(codes[i])); await store.set('push/' + id, p);
     return json(200, {alerted: codes.filter(c => c >= 200 && c < 300).length, codes});
+  }
+  if (path === 'edit') {   // details only: script, shots and clips never change here. The last versions are kept.
+    const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id), product = str(b.product, 90); if (!rec || rec.deleted_at) return json(404, {error: 'not found'});
+    if (!product) return json(400, {error: 'missing product'}); if (rec.stage === 'done') return json(409, {error: 'finished'});
+    const next = {product, title: product, product_id: str(b.product_id, 24).replace(/\D/g, ''), link: str(b.link, 500), brief: str(b.brief, 20000), show: str(b.show, 1500)};
+    const old = Object.fromEntries(Object.keys(next).filter(k => (rec[k] || '') !== next[k]).map(k => [k, rec[k] || '']));
+    if (Object.keys(old).length) { Object.assign(rec, next, {edited_at: now().toISOString()}); rec.before = [...(rec.before || []), {until: rec.edited_at, ...old}].slice(-5); await store.set('list/' + id, rec); }
+    return json(200, rec);
   }
   if (path === 'remove') {   // anyone with the link can do this, so the record is only hidden: store.py restore brings it back
     const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id); if (!rec) return json(404, {error: 'not found'});

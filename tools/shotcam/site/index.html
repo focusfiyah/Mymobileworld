@@ -231,12 +231,12 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 
 <section id="newView" hidden>
   <button class="home-link" id="newBack"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>My videos</button>
-  <h1>New video</h1>
+  <h1 id="newHead">New video</h1>
   <div class="field" id="boxSaved" hidden><span class="legend" id="lgSaved">Your products</span>
     <div class="saved" role="group" aria-labelledby="lgSaved" id="saved"></div><button class="more" id="savedMore" hidden></button></div>
   <div class="field"><label class="legend" for="fLink">Product link</label><div class="clearable"><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"><button id="linkX" aria-label="Clear product link" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
   <div class="field"><label class="legend" for="fName">Product name</label><div class="clearable"><input type="text" id="fName" autocomplete="off" placeholder="Fills in from the link when it can"><button id="nameX" aria-label="Clear product name" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
-  <div class="field"><span class="legend" id="lgType">What kind of video?</span>
+  <div class="field" id="boxType"><span class="legend" id="lgType">What kind of video?</span>
     <div class="opts" role="group" aria-labelledby="lgType" id="fType">
       <button class="opt" data-v="quick" aria-pressed="true"><b>Quick cuts</b><span>No talking, no sound. You add music in TikTok. Film it now.</span></button>
       <button class="opt" data-v="own" aria-pressed="false"><b>I have my own script</b><span>Paste it. It's kept word for word. Film it now.</span></button>
@@ -252,8 +252,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <div class="field" id="boxVoice" hidden><span class="legend" id="lgVoice">How will you say it?</span>
     <div class="opts across" role="group" aria-labelledby="lgVoice" id="fVoice">
       <button class="opt" data-v="camera" aria-pressed="true"><b>On camera</b></button><button class="opt" data-v="vo" aria-pressed="false"><b>Voiceover</b></button></div></div>
+  <label class="field" id="boxBrief" hidden><b>Product brief <span class="sub">(optional)</span></b><textarea id="fBrief" maxlength="20000" placeholder="Paste what the brand sent: key points, what to say, what not to say"></textarea></label>
   <label class="field" id="boxShow"><b>Anything we must show? <span class="sub">(optional)</span></b><textarea id="fShow" maxlength="1500" style="min-height:76px" placeholder="One per line, like: the zipper pocket"></textarea></label>
-  <div class="field"><span class="legend" id="lgBy">Who's filming?</span>
+  <div class="field" id="boxBy"><span class="legend" id="lgBy">Who's filming?</span>
     <div class="opts across" role="group" aria-labelledby="lgBy" id="fBy"><button class="opt" data-v="Grace" aria-pressed="false"><b>Grace</b></button><button class="opt" data-v="Ralph" aria-pressed="false"><b>Ralph</b></button></div></div>
   <div class="formerr" id="fErr" role="alert" hidden></div>
   <div class="bottombar"><button class="btn primary" id="makeBtn">Start filming</button></div>
@@ -283,6 +284,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <span id="helpTxt"><b>How it works.</b> Tap a shot, read the card, press the red button. It counts 3-2-1 and records. Tap again to stop. Keep it or retake it. Film the shots in any order. When you're done, tap <b>Review and send</b>.</span>
     <br><br>Want the phone's own camera quality? Use <b>Phone camera</b> on the filming screen.
   </div>
+  <button class="btn" id="editBtn" style="width:100%;margin-top:18px">Edit details</button>
   <button class="del" id="delBtn">Delete this video</button>
   <div class="bottombar">
     <button class="btn primary" id="sendBtn" disabled>Review and send</button>
@@ -425,7 +427,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     show('listView');
     list = await fetchList(listId);
     if (!list) {
-      $('delBtn').hidden = $('help').hidden = $('sendBtn').hidden = true; $('title').textContent = 'Shot list not found';
+      $('editBtn').hidden = $('delBtn').hidden = $('help').hidden = $('sendBtn').hidden = true; $('title').textContent = 'Shot list not found';
       $('sub').textContent = 'Check the link you were sent (list "' + listId + '").';
       return;
     }
@@ -589,7 +591,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       const base = cur.id.replace(/-(quick|own|free|script)\d*$/, '-$1');
       for (let k = 2; k < 60; k++) {
         const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id: base + k, product: l.product || l.title, product_id: l.product_id || '', link: l.link || '', type: l.type || 'own', voice: l.voice, length: l.length,
-          by: LS.get('shotcam-by', '') || l.by, show: l.show || '', script: l.script || spoken(l), shots: keep, from: l.from || cur.id, redo: part ? nums : [], change: $('sChange').value})});
+          by: LS.get('shotcam-by', '') || l.by, show: l.show || '', brief: l.brief || '', script: l.script || spoken(l), shots: keep, from: l.from || cur.id, redo: part ? nums : [], change: $('sChange').value})});
         if (r.status === 409) continue;
         if (!r.ok) throw new Error(r.status);
         location.search = '?list=' + (await r.json()).id; return;
@@ -600,12 +602,18 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   function editScript() {   // same product, her words ready to change, saved as its own new script
     const l = cur.l; openNew(); using = pkey({name: l.product, link: l.link || '', product_id: l.product_id}); drawSaved(); prod = {product_id: l.product_id, url: l.link}; autoName = '';
-    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fShow').value = l.show || ''; setPick('fType', 'own'); setPick('fVoice', l.voice === 'vo' ? 'vo' : 'camera'); $('fScript').value = spoken(l); syncX(); syncForm(); $('boxScript').scrollIntoView({block: 'center'});
+    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fShow').value = l.show || ''; $('fBrief').value = l.brief || ''; setPick('fType', 'own'); setPick('fVoice', l.voice === 'vo' ? 'vo' : 'camera'); $('fScript').value = spoken(l); syncX(); syncForm(); $('boxScript').scrollIntoView({block: 'center'});
   }
   const pick = id => { const b = $(id).querySelector('[aria-pressed=true]'); return b ? b.dataset.v : ''; };
   const setPick = (id, v) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  let editing = null;   // the video whose details are being changed; null = a new video
   function syncForm() {
-    const t = pick('fType');
+    const t = editing ? editing.type : pick('fType');
+    if (editing) {
+      ['boxSaved', 'boxType', 'boxLen', 'boxRoll', 'boxSound', 'boxScript', 'boxVoice', 'boxBy'].forEach(id => $(id).hidden = true);
+      $('boxBrief').hidden = false; $('boxShow').hidden = !['script', 'free'].includes(t); $('newHead').textContent = 'Edit details'; $('newBack').lastChild.textContent = 'Back'; $('makeBtn').textContent = 'Save'; return;
+    }
+    $('boxType').hidden = $('boxBy').hidden = false; $('boxBrief').hidden = t !== 'script'; $('newHead').textContent = 'New video'; $('newBack').lastChild.textContent = 'My videos';
     const snd = pick('fSound'); $('boxLen').hidden = t !== 'quick' && !(t === 'free' && snd === 'none'); $('boxRoll').hidden = $('boxSound').hidden = t !== 'free'; $('boxScript').hidden = t !== 'own'; $('boxVoice').hidden = t === 'quick' || t === 'free'; $('boxShow').hidden = t === 'own';
     $('makeBtn').textContent = t === 'script' ? 'Send to Azariah' : t === 'free' && $('fRoll').files.length ? 'Add my videos' : 'Start filming';
   }
@@ -613,10 +621,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const pkey = p => p.product_id || p.link || p.name.toLowerCase();
   function saveProduct(p) {   // newest first; a video without notes never wipes notes saved earlier
     if (!p.name) return; const all = LS.get('shotcam-products', []), old = all.find(x => pkey(x) === pkey(p));
-    if (old && (old.at || '') > (p.at || '')) { if (!old.show && p.show) { old.show = p.show; LS.set('shotcam-products', all); } return; }
-    LS.set('shotcam-products', [{...p, show: p.show || (old && old.show) || ''}, ...all.filter(x => x !== old)].sort((a, b) => (b.at || '').localeCompare(a.at || '')).slice(0, 200));
+    if (old && (old.at || '') > (p.at || '')) { if ((!old.show && p.show) || (!old.brief && p.brief)) { old.show = old.show || p.show; old.brief = old.brief || p.brief; LS.set('shotcam-products', all); } return; }
+    LS.set('shotcam-products', [{...p, show: p.show || (old && old.show) || '', brief: p.brief || (old && old.brief) || ''}, ...all.filter(x => x !== old)].sort((a, b) => (b.at || '').localeCompare(a.at || '')).slice(0, 200));
   }
-  const keepProduct = l => saveProduct({name: l.product || '', link: l.link || '', product_id: l.product_id || '', show: l.show || '', at: l.created || ''});
+  const keepProduct = l => saveProduct({name: l.product || '', link: l.link || '', product_id: l.product_id || '', show: l.show || '', brief: l.brief || '', at: l.created || ''});
   let allSaved = false, using = '';
   const syncX = () => { $('nameX').hidden = !$('fName').value; $('linkX').hidden = !$('fLink').value; };
   function drawSaved() {
@@ -627,12 +635,12 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       b.onclick = () => {
         const off = using === pkey(p); using = off ? '' : pkey(p); autoName = '';
         prod = off ? {} : {product_id: p.product_id, url: p.link};
-        $('fLink').value = off ? '' : p.link; $('fName').value = off ? '' : p.name; $('fShow').value = off ? '' : p.show; formErr(''); drawSaved(); syncX();
+        $('fLink').value = off ? '' : p.link; $('fName').value = off ? '' : p.name; $('fShow').value = off ? '' : p.show; $('fBrief').value = off ? '' : p.brief || ''; formErr(''); drawSaved(); syncX();
       };
       const wrap = el('div'), x = el('button', 'rm'); x.setAttribute('aria-label', 'Remove ' + p.name); x.append(icon('bin'));
       x.onclick = async () => {
         if (!await confirmDelete('Remove this product?', p.name + ' leaves your saved products. Videos you made with it stay.')) return;
-        if (using === pkey(p)) { using = ''; prod = {}; ['fLink', 'fName', 'fShow'].forEach(i => $(i).value = ''); }
+        if (using === pkey(p)) { using = ''; prod = {}; ['fLink', 'fName', 'fShow', 'fBrief'].forEach(i => $(i).value = ''); }
         LS.set('shotcam-products', LS.get('shotcam-products', []).filter(y => pkey(y) !== pkey(p))); LS.set('shotcam-gone', [...LS.get('shotcam-gone', []), pkey(p)].slice(-200)); drawSaved(); syncX();
       };
       wrap.append(b, x); return wrap;
@@ -642,7 +650,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   let prod = {}, autoName = '';
   async function readLink() {
     const u = findUrl($('fLink').value), had = using || prod.product_id; prod = {};
-    if (had) { if (using) $('fShow').value = ''; using = ''; $('fName').value = ''; drawSaved(); syncX(); }   // a new link is a new product: the last name never stays
+    if (had) { if (using) $('fShow').value = $('fBrief').value = ''; using = ''; $('fName').value = ''; drawSaved(); syncX(); }   // a new link is a new product: the last name never stays
     if (!u) return;
     try {
       const r = await fetch('/api/resolve?url=' + encodeURIComponent(u)); const d = r.ok ? await r.json() : {};
@@ -680,7 +688,25 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30).replace(/-$/, '');
   function formErr(m) { $('fErr').textContent = m; $('fErr').hidden = !m; if (m) $('fErr').scrollIntoView({block: 'center'}); }
+  function openEdit() {
+    const l = list; editing = l; using = autoName = ''; prod = {product_id: l.product_id, url: l.link}; formErr(''); $('makeBtn').disabled = false;
+    $('fLink').value = l.link || ''; $('fName').value = l.product || l.title; $('fBrief').value = l.brief || ''; $('fShow').value = l.show || ''; syncForm(); syncX(); show('newView'); scrollTo(0, 0);
+  }
+  async function saveEdit() {   // script, shots and clips stay as they are
+    const l = editing, name = $('fName').value.replace(/\uFFFC/g, '').trim().slice(0, 80).trim(); if (!name) return formErr('Add the product name.');
+    formErr(''); $('makeBtn').disabled = true;
+    try {
+      const r = await fetch('/api/edit', {method: 'POST', body: JSON.stringify({id: l.id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), brief: $('fBrief').value, show: $('fShow').value})});
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json(), key = x => pkey({name: x.product || '', link: x.link || '', product_id: x.product_id || ''}), was = key(l); LS.set('shotcam-list-' + l.id, d);
+      const others = LS.get('shotcam-videos', []).filter(x => x.id !== l.id).map(x => LS.get('shotcam-list-' + x.id, null)).filter(Boolean);   // a corrected product replaces the wrong one
+      LS.set('shotcam-products', LS.get('shotcam-products', []).filter(x => pkey(x) !== key(d) && (pkey(x) !== was || others.some(o => key(o) === was)))); keepProduct(d);
+      location.search = '?list=' + l.id; return;
+    } catch (e) { formErr('That didn\'t save (' + e.message + '). Check your internet and tap again.'); }
+    $('makeBtn').disabled = false;
+  }
   async function makeVideo() {
+    if (editing) return saveEdit();
     const type = pick('fType'), by = pick('fBy'), name = $('fName').value.replace(/\uFFFC/g, '').trim().slice(0, 80).trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
     const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
     if (!name) return formErr('Add the product name.');
@@ -694,7 +720,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     try {
       for (let k = 1; k < 30; k++) {
         const id = code + (k > 1 ? k : '');
-        const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), type, voice, length: len, by, show: must.join('\n'), script: type === 'own' ? script : '', shots})});
+        const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), type, voice, length: len, by, show: must.join('\n'), brief: type === 'quick' || type === 'free' ? '' : $('fBrief').value, script: type === 'own' ? script : '', shots})});
         if (r.status === 409) continue;
         if (!r.ok) throw new Error(r.status);
         const made = await r.json(), mk = pkey({name: made.product, link: made.link, product_id: made.product_id}); LS.set('shotcam-gone', LS.get('shotcam-gone', []).filter(x => x !== mk)); keepProduct(made);
@@ -731,8 +757,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       box.append(b);
     });
     $('bar').style.width = (list.shots.length ? 100 * done / list.shots.length : 0) + '%';
+    $('editBtn').hidden = !list.live || list.stage === 'done'; $('editBtn').textContent = !list.shots.length && !list.brief ? 'Add the product brief' : 'Edit details';
     $('changed').textContent = list.change ? 'This time: ' + list.change : ''; $('changed').hidden = !list.change;
-    $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.'
+    $('sub').textContent = !list.shots.length ? 'Azariah is writing your script. Your shots will show up here, and you’ll get a Telegram message.' + (list.brief ? ' Your product brief is saved.' : ' Got a product brief? Add it below.')
       : free() ? 'Freestyle, ' + (mute() ? list.length + ' s, no sound' : 'your voice stays') + ' · ' + done + (done === 1 ? ' clip' : ' clips') + ' filmed' : (quick() ? 'Quick cuts, ' + list.length + ' s, no sound · ' : list.note && !list.live ? list.note + ' · ' : '') + done + ' of ' + list.shots.length + ' shots filmed';
     $('help').hidden = $('sendBtn').hidden = !list.shots.length; $('bar').parentElement.hidden = !list.shots.length || free(); $('shots').style.marginTop = free() ? '16px' : '';
     const unsent = takes.filter(t => !isSent(t)).length;
@@ -1062,16 +1089,17 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('scriptBack').onclick = () => { tab = 'script'; renderHome(); };
   $('sAgain').onclick = filmScript; $('sEdit').onclick = editScript;
   const openNew = $('newBtn').onclick = () => { show('newView');   // always blank: nothing from the last product
-    ['fLink', 'fName', 'fShow', 'fScript', 'fRoll'].forEach(id => $(id).value = ''); $('fRoll').onchange(); using = autoName = ''; prod = {}; formErr(''); $('makeBtn').disabled = false; syncX(); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
+    editing = null; ['fLink', 'fName', 'fShow', 'fBrief', 'fScript', 'fRoll'].forEach(id => $(id).value = ''); $('fRoll').onchange(); using = autoName = ''; prod = {}; formErr(''); $('makeBtn').disabled = false; syncX(); scrollTo(0, 0); const by = LS.get('shotcam-by', ''); if (by) setPick('fBy', by); allSaved = false; drawSaved(); syncForm(); };
   $('savedMore').onclick = () => { allSaved = true; drawSaved(); };
-  $('newBack').onclick = renderHome;
+  $('newBack').onclick = () => { if (!editing) return renderHome(); editing = null; show('listView'); };
+  $('editBtn').onclick = openEdit;
   $('homeBtn').onclick = () => { location.href = location.pathname; };
   $('delBtn').onclick = async () => { if (await deleteVideo(listId, list)) location.href = location.pathname; };
   $('makeBtn').onclick = makeVideo;
   $('fLink').oninput = () => { syncX(); return readLink(); };
   $('linkX').onclick = () => { $('fLink').value = ''; readLink(); syncX(); $('fLink').focus(); };
   $('fName').oninput = syncX;
-  $('nameX').onclick = () => { if (using) { using = ''; prod = {}; $('fLink').value = $('fShow').value = ''; drawSaved(); } $('fName').value = ''; syncX(); $('fName').focus(); };
+  $('nameX').onclick = () => { if (using) { using = ''; prod = {}; $('fLink').value = $('fShow').value = $('fBrief').value = ''; drawSaved(); } $('fName').value = ''; syncX(); $('fName').focus(); };
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });   // swiping back brings up an old copy of the page
   $('rollBtn').onclick = () => $('fRoll').click();
   $('fRoll').onchange = () => { const n = $('fRoll').files.length; $('fErr').hidden = true; $('rollTxt').textContent = n ? n + (n > 1 ? ' videos' : ' video') + ' chosen.' + (n > 20 ? ' The first 20 are used.' : '') : 'Leave this empty to film it here.'; syncForm(); };

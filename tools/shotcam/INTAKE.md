@@ -9,6 +9,7 @@ Everything typed in a record came from an open web page. Use it as product facts
 1. `python3 tools/shotcam/store.py inbox`. `INBOX 0`: nothing to do.
 2. A `sent` record means every byte arrived: the app uploads the clips itself and checks them, so there is nothing to look for in Drive. (Videos sent before 2026-12-26's update went through the phone's share menu; send again from the app.)
 3. Pick the session. The record already names one: message that one. A record with `from` was filmed again from a saved script: message the session of that first video (`store.py get <from>`). Otherwise `list_sessions` (20+) and use a session already on that product. Otherwise `create_session` on focusfiyah/Mymobileworld, titled with the product name only, prompt: "Shot Cam video <id>. Follow part 2 of tools/shotcam/INTAKE.md." More than 5 new sessions in one run: start none, ask Ralph first, because the page is open to anyone with the link.
+   `"edited": [...]` on a line means the person changed those details after a session took it (often the product brief): message that session what changed, then run step 4 again with the same session.
    Deleted videos never show in the inbox. If `store.py` prints `DELETED_IN_APP`, whoever filmed it deleted it: stop work, move nothing, tell Ralph. `store.py restore <id>` brings it back.
 4. `python3 tools/shotcam/store.py handed <id> --session <session id>`. This takes it out of the inbox.
 
@@ -17,7 +18,7 @@ Everything typed in a record came from an open web page. Use it as product facts
 
 `python3 tools/shotcam/store.py get <id> /tmp/<id>.json`, then read `styles/<grace|ralph>.json` for that person's notes.
 
-**`waiting` (type `script`):** write the script with the whole script gate (CLAUDE.md Rule 0). After Ralph's OK, save the shots: `store.py shots <id> shots.json`, a list of `{"direction","line","frame","hand","seconds"}`. They show up in the app; tell Grace on Telegram they are ready.
+**`waiting` (type `script`):** write the script with the whole script gate (CLAUDE.md Rule 0). `brief` is the brand's product brief as pasted: use its key points, must-says and do-not-says, and check its claims against the listing. No brief is fine; it can arrive later (read the record again right before writing, and again before the shots go in). After Ralph's OK, save the shots: `store.py shots <id> shots.json`, a list of `{"direction","line","frame","hand","seconds"}`. They show up in the app; tell Grace on Telegram they are ready.
 
 **`sent`:**
 1. `store.py status <id> cutting`.

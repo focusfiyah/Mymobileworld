@@ -99,6 +99,11 @@ def turn(r):
     return r["stage"] + ":" + str(r.get("sent_at") or "")
 
 
+def edited(r):
+    """Details changed in the app after a session took it: that session has to hear about it."""
+    return bool(r.get("session") and r.get("edited_at") and r["edited_at"] != r.get("edit_seen") and r["stage"] != "done")
+
+
 def put(rec):
     code, body = curl("-X", "PUT", "-H", "Content-Type: application/json", "--data-binary", "@-", signed("PUT", "list/" + rec["id"]), inp=json.dumps(rec))
     if code not in (200, 201): sys.exit(f"STORE_ERROR writing {rec['id']}: {code} {body[:200]}")
@@ -145,9 +150,9 @@ def main():
     a = ap.parse_args()
     if a.cmd in ("inbox", "list"):
         recs = sorted(filter(None, map(get, ids())), key=lambda r: r["created"], reverse=True)
-        if a.cmd == "inbox": recs = [r for r in recs if not r.get("deleted_at") and r["stage"] in ("waiting", "sent") and r.get("handed") != turn(r)]
+        if a.cmd == "inbox": recs = [r for r in recs if not r.get("deleted_at") and (edited(r) or r["stage"] in ("waiting", "sent") and r.get("handed") != turn(r))]
         for r in recs:
-            print(json.dumps({k: r.get(k) for k in ("id", "stage", "type", "voice", "product", "product_id", "link", "length", "by", "session", "sent_at", "created", "from", "redo", "change", "deleted_at") if k in r or k not in ("from", "redo", "change", "deleted_at")} | {"takes": len(r.get("takes") or [])}))
+            print(json.dumps({k: r.get(k) for k in ("id", "stage", "type", "voice", "product", "product_id", "link", "length", "by", "session", "sent_at", "created", "from", "redo", "change", "deleted_at") if k in r or k not in ("from", "redo", "change", "deleted_at")} | {"takes": len(r.get("takes") or []), "brief": bool(r.get("brief"))} | ({"edited": sorted(k for k in r["before"][-1] if k != "until")} if edited(r) else {})))
         print(f"{'INBOX' if a.cmd == 'inbox' else 'VIDEOS'} {len(recs)}"); return
     if a.cmd == "alertkey":
         code, _ = curl(signed("GET", "vapid"))
@@ -165,7 +170,7 @@ def main():
     if a.cmd == "handed":
         if not a.session: sys.exit("handed needs --session")
         if r.get("handed") != turn(r): r["said"] = []   # new takes: every stage is spoken again for this round
-        r["session"], r["handed"] = a.session, turn(r); put(r); print("HANDED", r["id"], a.session)
+        r["session"], r["handed"], r["edit_seen"] = a.session, turn(r), r.get("edited_at"); put(r); print("HANDED", r["id"], a.session)
         return
     if a.cmd == "pull": return pull(a.id, a.arg)
     if a.cmd == "refilm": return refilm(r, a.arg, a.originals)

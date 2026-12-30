@@ -27,4 +27,6 @@ assert heard == ["The originals for Plush Heart Pillow are in Drive.", "I'm edit
 DB["x-1"].update(stage="sent", sent_at="T2"); assert "INBOX 1" in out("inbox"), "new takes must show again"
 n = len(heard); out("handed", "x-1", "--session", "s"); out("filed", "x-1"); assert len(heard) == n + 1
 DB["x-1"].update(stage="sent", sent_at="T3", deleted_at="D"); assert "INBOX 0" in out("inbox"), "deleted video picked up"; assert "DELETED_IN_APP" in out("status", "x-1", "cutting"); DB["x-1"].update(stage="sent"); assert "RESTORED" in out("restore", "x-1") and "INBOX 1" in out("inbox")
+out("handed", "x-1", "--session", "s"); assert "INBOX 0" in out("inbox"); DB["x-1"].update(stage="cutting", edited_at="E1", before=[{"until": "E1", "brief": ""}]); t = out("inbox"); assert "INBOX 1" in t and '"edited": ["brief", "until"]' not in t and '"edited": ["brief"]' in t, t
+out("handed", "x-1", "--session", "s"); assert "INBOX 0" in out("inbox"), "an edit is told once"
 assert all(len(h) <= 180 for h in heard); print("STORE_TEST_OK")

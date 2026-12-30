@@ -23,12 +23,13 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
 - Scripts tab (Ralph 2026-12-27: "saves the scripts with the corresponding video and product ... so she doesn't have to start from scratch"): every video this phone knows keeps its product, script and shots there. Film it again makes a new video (`from` = the first one, `redo` = the shots picked, `change` = what is different); the first video is never touched. Change the words opens a new video with the script filled in. `store.py refilm` joins a part refilm with the first video's clips.
 - New video always opens blank, and a new link clears the last name (Grace's iPhone, 2026-12-29: the old name stayed, and at exactly 80 characters the box's `maxlength` ignored every key, so it looked locked). No `maxlength` on boxes the app fills in; the name is cut to 80 on save.
 - Delete (Ralph 2026-12-30: Grace put in a wrong link and could not remove it): a bin on every video and saved product, Delete this video inside a video, an X on the link box; one confirm each. The clips on that phone go; the saved record is only hidden (`deleted_at`, `/api/list` answers 410), because anyone with the link could call it. `store.py restore <id>` brings it back.
+- Edit details and Product brief (Ralph 2026-12-30: Grace forgot the brief and had no way to add it): inside a video until it is done; changes link, name, brief and must-show, never the script, shots or clips. `/api/edit` keeps the last 5 versions in `before`; if a session already has the video, `store.py inbox` shows it again once with `edited`. The brief is pasted text only.
 
 ## Files
 `site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `test_newproduct.py` NEWPRODUCT_TEST_OK, `test_delete.py` DELETE_TEST_OK, `autocut.py` CUT_OK on real takes.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `test_newproduct.py` NEWPRODUCT_TEST_OK, `test_delete.py` DELETE_TEST_OK, `test_edit.py` EDIT_TEST_OK, `autocut.py` CUT_OK on real takes.
 
 ## Decisions
 - Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.
