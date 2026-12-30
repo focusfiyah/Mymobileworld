@@ -91,6 +91,7 @@ products follow the same rules.
   8 of 12 first-draft bodies went hook → product and had to be fixed in review).
   FOMO and urgency must be real (a season, a date, an event, a real deal, what they miss out on by waiting), never
   fake scarcity. Combine with "CTA sells more units" below (count, gift).
+- **Read Grace's own transcripts before writing any script (2026-12-30, AlphaFlow chlorophyll, Ralph: "The scripts are pretty bad ... Are you using Grace's words? ... Are you using Humanizer?"):** `grace/voice/GRACE_WORDS.md` holds 27 of her videos word for word. Round 1 was written from the rules alone: about 6 words a sentence, half of it fragments, and Humanizer was marked done without a real pass. She is typically about 13 words a sentence, joins thoughts with and / but / so, and drops in a joke or an aside. Build each hook and close on something she has really said, use the file as the Humanizer voice sample, and have a reader who did not write the scripts mark the lines that do not sound like her before Ralph sees them. The course's "max 10 words per sentence" loses to how she talks. `unlazy`: clear old EVIDENCE lines before rerunning a gate after an edit, or it reports the old result.
 - What fills the bodies, by product type:
   - **Product / tips (Fungix, Carpe):** clarity → claim (exact wording) → how to use (what / how / how often) → sell-side confession (§1).
   - **Fashion:** fit facts (height, size, how it runs, where it hits) → proof (back turn, phone in pocket, sit-down,

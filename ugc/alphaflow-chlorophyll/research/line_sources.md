@@ -1,56 +1,31 @@
-# Source of every line
+# Source of every line, round 2
 
-## V1 The private worry
-- You know that moment when you catch a whiff and think, is that me? <- H062, looser wording; Reddit 'I'll catch a whiff of something and immediately assume it's me'
-- You showered. You put on deodorant. You still keep checking. <- Reddit 'I shower every day, use deodorant, wear clean clothes'
-- You're not dirty. Plenty of clean people do this. <- Big Fish: take the shame off
-- It's why so many people are trying chlorophyll. <- TikTok Shop: the top chlorophyll pill shows 499,560 sold
-- This is Alpha Flow. Two capsules a day, for body odor support. <- Listing: 2 capsules a day; front of jar: Body Odor Support*
-- It's got chlorophyll, spirulina and chlorella in it. <- Supplement panel
-- Take them with water before you leave the house. <- Listing: with water
-- You've got better things to think about than your shirt. <- The desire: stop checking
-- It's in the orange cart. <- House close
+## V1 Nobody's going to tell you
+- HOOK: Listen, nobody is going to tell you that you smell. They'll just crack a window. <- NEW hook. 'Listen,' is her mice video opener (https://www.tiktok.com/@shewiththeglow/video/7696617399759555871); the idea is the 2.7M chlorophyll winner @notgabbysanmiguel
+- BODY: And the worst part is, you showered, you put on your deodorant, you're out here hugging people, and you have no idea. <- Reddit: 'I shower every day, use deodorant'... 'Nobody has directly told me that I smell'
+- BODY: So this is Alpha Flow chlorophyll, and it's body odor support from the inside. You take two capsules a day, so your deodorant isn't out there by itself. <- Front of jar: Body Odor Support*; listing: from within, 2 a day with water
+- CTA: And nobody has to know you got it. That's between you and that orange cart. <- Her line: 'nobody has to know... That's between you and that orange' cart (https://www.tiktok.com/@shewiththeglow/video/7683324669386132767)
 
-## V2 Backup for your deodorant
-- You keep buying stronger deodorant. You really just want to stop thinking about it. <- H080, looser wording and turned to 'you'
-- So you spray. You put on more. You keep a spare in your bag. <- TikTok comment 'been spending 100s on deodorants' [98 likes]
-- All of that stays on the outside. <- Plain fact, sets up the connection
-- This is the part you swallow. <- Connection line
-- Alpha Flow is chlorophyll plus two more greens, for body odor support. <- Listing + front of jar
-- Two capsules a day, with water. <- Listing directions
-- Don't toss the deodorant. Give it some backup. <- Answers 'so I stop using deodorant?'
-- New year, new routine? Make this the easy part. <- Real season: January
-- It's in the orange cart. <- House close
+## V2 The extra deodorant
+- HOOK: This is for the people who always keep an extra deodorant in their bag, just in case. <- H061; same opener as her Mute video that sold (https://www.tiktok.com/@shewiththeglow/video/7696231728855223582)
+- BODY: You showered, you already put some on, and you're still in the bathroom at lunch putting on more. <- TikTok comment [98 likes]: 'been spending 100s on deodorants'
+- BODY: You can add chlorophyll to that. This one is by Alpha Flow, it's for body odor support, and you just swallow two a day with water. Still wear your deodorant, please. <- Front of jar + listing
+- CTA: One jar lasts two whole months, and I linked it in the orange cart for you. <- Listing: 60-day supply; her close: 'I linked it in the orange cart for you'
 
-## V3 Greens without the drink
-- You want your greens without having to drink them. <- H017, looser wording and turned to 'you'
-- The powder clumps. It tastes like grass. Then the shaker sits in the sink. <- TikTok comment 'drinking a whole water bottle of it is just too much for me'
-- By Friday, that tub is behind the cereal. <- Relatable moment, written for this script
-- So skip the shaker. <- Bridge line
-- Alpha Flow has chlorophyll, spirulina and chlorella in two capsules. <- Supplement panel
-- No blender. No grassy taste. <- Listing: no grassy taste, no blending
-- It helps support fresher breath, too. <- Listing: support fresher breath*
-- Starting over in January? Start with something you'll really do. <- Real season: January
-- It's in the orange cart. <- House close
+## V3 A cup of grass
+- HOOK: I want my greens, but you could not pay me to drink a cup of grass every morning. <- H017 + her line 'You could not pay me to drink an energy drink like this' (https://www.tiktok.com/@shewiththeglow/video/7652914939320880415)
+- BODY: You buy the big tub of powder, you're good for about four days, and then it just sits on top of the fridge. <- Her greens video: 'people fall off because it's not realistic' (https://www.tiktok.com/@shewiththeglow/video/7622311561188740383)
+- BODY: Alpha Flow put chlorophyll, spirulina, and chlorella in a capsule, so there's no shaker to wash and no grassy taste. Take your two and go on about your day. <- Listing: no grassy taste, no blending; panel: chlorophyll, spirulina, chlorella
+- CTA: So if that tub is still on top of your fridge, this is linked in the orange cart for you. <- Calls back to the fridge line; her close
 
-## V4 Open it or swallow it?
-- If you're wondering whether you open these or swallow them, watch. <- H028, looser wording; comment 'i thought u had to open the capsule' [80 likes]
-- People keep asking this about chlorophyll pills. <- TikTok comments [92, 80 and 14 likes]
-- Some pour the powder in water and drink it green. <- @daqueenceecee pours hers in water
-- You don't have to do that. <- Answer
-- With Alpha Flow, you swallow two, once a day, with water. <- Listing directions
-- You get chlorophyll, spirulina and chlorella, for body odor support. <- Supplement panel + front of jar
-- One jar is sixty days for one person. <- Listing: 60-day supply
-- Two people in your house? That's two jars. <- Sells more units, same 60-day fact
-- It's in the orange cart. <- House close
+## V4 Please don't open them
+- HOOK: Please do not open these capsules up and pour them in your water. Don't do that to yourself. <- NEW hook; TikTok comment [80 likes] 'i thought u had to open the capsule and pour them in water'
+- BODY: People really think that's how you take chlorophyll, and now they're standing in the kitchen trying to get down a cup of something green. <- TikTok comment [14 likes] 'I thought you had to pour it out from the pill'
+- BODY: Just swallow two a day and go about your business. This is Alpha Flow, and it's for body odor support and fresher breath, so keep the jar right by your toothbrush. <- Listing: 2 once a day; support fresher breath*
+- CTA: And if you share a bathroom, grab two jars, because somebody is going to be in yours. They're in the orange cart. <- Her two-unit closes ('grab two bags and do the whole house'); the sharing joke is new
 
-## V5 Turn the jar around
-- Before you buy any chlorophyll pill, turn the jar around. <- H027, looser wording
-- The big number on the front only tells you so much. <- @herfantasybox 'not every brand is the same' angle
-- This one is six hundred milligrams. Here's what that is. <- 600 mg is the total complex
-- Two hundred chlorophyll. Two hundred spirulina. Two hundred chlorella. <- Supplement panel: 200 mg each
-- Every batch gets tested by an outside lab. <- Listing: every batch third-party lab tested
-- It's vegan, with no gluten, dairy or soy. <- Listing: free-from list
-- You take two a day, for body odor support. <- Listing directions + front of jar
-- You should know what you're swallowing. <- Trust line
-- This one's Alpha Flow. It's in the orange cart. <- House close
+## V5 You forgot one thing
+- HOOK: You've got the body wash, you've got the scrub, you've got the lotion, and you've got the perfume. But all of that goes on the outside. <- NEW hook, built like her wag bag video: 'You brought the water, you brought the batteries... But you forgot' (https://www.tiktok.com/@shewiththeglow/video/7688848730010766622, 17.4K views)
+- BODY: And I love smelling good, so don't put any of it down. Just add this to the lineup. <- Search data: 'how to smell good all day' is a top question on 3 sites
+- BODY: It's chlorophyll from Alpha Flow, and it's for body odor support and fresher breath. You swallow two, once a day, and that's it. You're done. <- Front of jar + listing; her greens video: 'that's it. I'm done.'
+- CTA: Tap that orange cart if you want it in your routine too. <- Her close: 'Tap that orange car[t] if you wanna add this to your routine' (https://www.tiktok.com/@shewiththeglow/video/7622311561188740383)

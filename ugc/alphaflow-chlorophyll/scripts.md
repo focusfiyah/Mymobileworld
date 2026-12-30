@@ -1,56 +1,31 @@
-# AlphaFlow Chlorophyll Complex: 5 script angles (Grace on camera)
+# AlphaFlow Chlorophyll Complex: 5 script angles, round 2 (Grace on camera)
 
-## V1 The private worry
-You know that moment when you catch a whiff and think, is that me?
-You showered. You put on deodorant. You still keep checking.
-You're not dirty. Plenty of clean people do this.
-It's why so many people are trying chlorophyll.
-This is Alpha Flow. Two capsules a day, for body odor support.
-It's got chlorophyll, spirulina and chlorella in it.
-Take them with water before you leave the house.
-You've got better things to think about than your shirt.
-It's in the orange cart.
+## V1 Nobody's going to tell you
+HOOK: Listen, nobody is going to tell you that you smell. They'll just crack a window.
+BODY: And the worst part is, you showered, you put on your deodorant, you're out here hugging people, and you have no idea.
+BODY: So this is Alpha Flow chlorophyll, and it's body odor support from the inside. You take two capsules a day, so your deodorant isn't out there by itself.
+CTA: And nobody has to know you got it. That's between you and that orange cart.
 
-## V2 Backup for your deodorant
-You keep buying stronger deodorant. You really just want to stop thinking about it.
-So you spray. You put on more. You keep a spare in your bag.
-All of that stays on the outside.
-This is the part you swallow.
-Alpha Flow is chlorophyll plus two more greens, for body odor support.
-Two capsules a day, with water.
-Don't toss the deodorant. Give it some backup.
-New year, new routine? Make this the easy part.
-It's in the orange cart.
+## V2 The extra deodorant
+HOOK: This is for the people who always keep an extra deodorant in their bag, just in case.
+BODY: You showered, you already put some on, and you're still in the bathroom at lunch putting on more.
+BODY: You can add chlorophyll to that. This one is by Alpha Flow, it's for body odor support, and you just swallow two a day with water. Still wear your deodorant, please.
+CTA: One jar lasts two whole months, and I linked it in the orange cart for you.
 
-## V3 Greens without the drink
-You want your greens without having to drink them.
-The powder clumps. It tastes like grass. Then the shaker sits in the sink.
-By Friday, that tub is behind the cereal.
-So skip the shaker.
-Alpha Flow has chlorophyll, spirulina and chlorella in two capsules.
-No blender. No grassy taste.
-It helps support fresher breath, too.
-Starting over in January? Start with something you'll really do.
-It's in the orange cart.
+## V3 A cup of grass
+HOOK: I want my greens, but you could not pay me to drink a cup of grass every morning.
+BODY: You buy the big tub of powder, you're good for about four days, and then it just sits on top of the fridge.
+BODY: Alpha Flow put chlorophyll, spirulina, and chlorella in a capsule, so there's no shaker to wash and no grassy taste. Take your two and go on about your day.
+CTA: So if that tub is still on top of your fridge, this is linked in the orange cart for you.
 
-## V4 Open it or swallow it?
-If you're wondering whether you open these or swallow them, watch.
-People keep asking this about chlorophyll pills.
-Some pour the powder in water and drink it green.
-You don't have to do that.
-With Alpha Flow, you swallow two, once a day, with water.
-You get chlorophyll, spirulina and chlorella, for body odor support.
-One jar is sixty days for one person.
-Two people in your house? That's two jars.
-It's in the orange cart.
+## V4 Please don't open them
+HOOK: Please do not open these capsules up and pour them in your water. Don't do that to yourself.
+BODY: People really think that's how you take chlorophyll, and now they're standing in the kitchen trying to get down a cup of something green.
+BODY: Just swallow two a day and go about your business. This is Alpha Flow, and it's for body odor support and fresher breath, so keep the jar right by your toothbrush.
+CTA: And if you share a bathroom, grab two jars, because somebody is going to be in yours. They're in the orange cart.
 
-## V5 Turn the jar around
-Before you buy any chlorophyll pill, turn the jar around.
-The big number on the front only tells you so much.
-This one is six hundred milligrams. Here's what that is.
-Two hundred chlorophyll. Two hundred spirulina. Two hundred chlorella.
-Every batch gets tested by an outside lab.
-It's vegan, with no gluten, dairy or soy.
-You take two a day, for body odor support.
-You should know what you're swallowing.
-This one's Alpha Flow. It's in the orange cart.
+## V5 You forgot one thing
+HOOK: You've got the body wash, you've got the scrub, you've got the lotion, and you've got the perfume. But all of that goes on the outside.
+BODY: And I love smelling good, so don't put any of it down. Just add this to the lineup.
+BODY: It's chlorophyll from Alpha Flow, and it's for body odor support and fresher breath. You swallow two, once a day, and that's it. You're done.
+CTA: Tap that orange cart if you want it in your routine too.

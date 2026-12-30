@@ -1,65 +1,30 @@
 [
  {
-  "direction": "Living room table. One capsule in each hand, close to the lens.",
-  "line": "If you're wondering whether you open these or swallow them, watch.",
+  "direction": "Pretend to pull a capsule apart, then stop.",
+  "line": "Please do not open these capsules up and pour them in your water. Don't do that to yourself.",
   "frame": "close",
   "hand": true,
-  "seconds": 4
+  "seconds": 6
  },
  {
-  "direction": "Look at the camera and nod, hands free.",
-  "line": "People keep asking this about chlorophyll pills.",
+  "direction": "Hold up a glass of plain water and make a face.",
+  "line": "People really think that's how you take chlorophyll, and now they're standing in the kitchen trying to get down a cup of something green.",
   "frame": "medium",
-  "hand": false,
-  "seconds": 3
+  "hand": true,
+  "seconds": 8
  },
  {
-  "direction": "Point at a glass of plain water. Do not open a capsule.",
-  "line": "Some pour the powder in water and drink it green.",
+  "direction": "Take two with water, then set the jar by your toothbrush.",
+  "line": "Just swallow two a day and go about your business. This is Alpha Flow, and it's for body odor support and fresher breath, so keep the jar right by your toothbrush.",
   "frame": "close",
   "hand": true,
-  "seconds": 3
+  "seconds": 10
  },
  {
-  "direction": "Shake your head and smile.",
-  "line": "You don't have to do that.",
-  "frame": "close",
-  "hand": false,
-  "seconds": 2
- },
- {
-  "direction": "Tip two capsules into your palm and pick up the water.",
-  "line": "With Alpha Flow, you swallow two, once a day, with water.",
-  "frame": "close",
+  "direction": "Pull the jar in close like you're guarding it.",
+  "line": "And if you share a bathroom, grab two jars, because somebody is going to be in yours. They're in the orange cart.",
+  "frame": "medium",
   "hand": true,
-  "seconds": 4
- },
- {
-  "direction": "Turn the jar so the front faces the camera.",
-  "line": "You get chlorophyll, spirulina and chlorella, for body odor support.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Put the lid on and set the jar down.",
-  "line": "One jar is sixty days for one person.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Slide a second jar into frame. If you have one jar, hold up two fingers.",
-  "line": "Two people in your house? That's two jars.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Hold the jar to the camera.",
-  "line": "It's in the orange cart.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 2
+  "seconds": 7
  }
 ]

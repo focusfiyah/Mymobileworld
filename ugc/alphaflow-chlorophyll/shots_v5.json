@@ -1,65 +1,30 @@
 [
  {
-  "direction": "Parked car, daylight. Hold the jar and start turning it.",
-  "line": "Before you buy any chlorophyll pill, turn the jar around.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Tap the big gold 600 on the front.",
-  "line": "The big number on the front only tells you so much.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 4
- },
- {
-  "direction": "Look from the jar to the camera.",
-  "line": "This one is six hundred milligrams. Here's what that is.",
+  "direction": "Point at each bottle as you name it, brands turned away.",
+  "line": "You've got the body wash, you've got the scrub, you've got the lotion, and you've got the perfume. But all of that goes on the outside.",
   "frame": "medium",
   "hand": true,
-  "seconds": 3
+  "seconds": 8
  },
  {
-  "direction": "Point to each line on the back as you say it.",
-  "line": "Two hundred chlorophyll. Two hundred spirulina. Two hundred chlorella.",
+  "direction": "Wave your hand over the bottles.",
+  "line": "And I love smelling good, so don't put any of it down. Just add this to the lineup.",
+  "frame": "medium",
+  "hand": true,
+  "seconds": 6
+ },
+ {
+  "direction": "Hold the jar up. Tip out two capsules.",
+  "line": "It's chlorophyll from Alpha Flow, and it's for body odor support and fresher breath. You swallow two, once a day, and that's it. You're done.",
   "frame": "close",
   "hand": true,
-  "seconds": 3
+  "seconds": 8
  },
  {
-  "direction": "Tap the lab test badge on the front.",
-  "line": "Every batch gets tested by an outside lab.",
-  "frame": "close",
+  "direction": "Set the jar in the middle of the bottles.",
+  "line": "Tap that orange cart if you want it in your routine too.",
+  "frame": "medium",
   "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Tip a few capsules into your palm.",
-  "line": "It's vegan, with no gluten, dairy or soy.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Put all but two capsules back.",
-  "line": "You take two a day, for body odor support.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Look straight at the camera, jar out of frame.",
-  "line": "You should know what you're swallowing.",
-  "frame": "close",
-  "hand": false,
-  "seconds": 2
- },
- {
-  "direction": "Turn the front of the jar to the camera.",
-  "line": "This one's Alpha Flow. It's in the orange cart.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
+  "seconds": 4
  }
 ]

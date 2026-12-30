@@ -3,11 +3,13 @@ from data import *
 w = sys.argv[1]
 if w == "scripts":
     L = lines(); assert len(L) == 5
-    ids = [re.match(r"H\d{3}", D[n][0][3]).group() for n in L]; assert len(set(ids)) == 5, ids
-    for n in L: assert " ".join(s["line"] for s in shots(n)) == " ".join(L[n][1]) and L[n][1][-1].endswith("It's in the orange cart.")
-    t = " ".join(" ".join(l) for _, l in L.values())
-    bad = re.findall(r"(?i)cardi|\$|neutrali|eliminat|7|14 days|weeks?\b|link in bio|label says|reviewer|order it|game.changer|causing|\bmy\b|\bI'", t)
-    assert not bad, bad; print("SCRIPTS_OK", ids)
+    allh = [i for n in L for i in [re.match(r"H\d{3}|NEW", D[n][0][3]).group()] + [x for x, _ in ALT[n]]]
+    lib = [i for i in allh if i != "NEW"]; assert len(lib) == len(set(lib)), lib
+    for n in L: assert [k for k, _ in L[n][1]] == ["HOOK", "BODY", "BODY", "CTA"] and "orange cart" in L[n][1][-1][1] and 60 <= words(n) <= 95, n
+    t = " ".join(l for _, x in L.values() for _, l in x) + " ".join(x for a in ALT.values() for _, x in a)
+    bad = re.findall(r"(?i)cardi|\$|neutrali|eliminat|\d+ days|weeks?\b|link in bio|label says|reviewer|order it|game.changer|\bgirls?\b|ladies|sell(ing)? out|I (use|take|tried)", t)
+    s = [q for q in re.split(r"(?<=[.!?])\s+", t) if q]; avg = sum(len(q.split()) for q in s) / len(s)
+    assert not bad and avg >= 10, (bad, avg); print("SCRIPTS_OK", allh, round(avg, 1))
 elif w == "page":
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:

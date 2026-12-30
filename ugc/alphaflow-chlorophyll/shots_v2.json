@@ -1,65 +1,30 @@
 [
  {
-  "direction": "Bedroom. Pack your bag and look up at the camera.",
-  "line": "You keep buying stronger deodorant. You really just want to stop thinking about it.",
+  "direction": "Pull a deodorant out of your bag, brand turned away.",
+  "line": "This is for the people who always keep an extra deodorant in their bag, just in case.",
   "frame": "medium",
   "hand": true,
   "seconds": 5
  },
  {
-  "direction": "Drop a deodorant into the bag, brand turned away.",
-  "line": "So you spray. You put on more. You keep a spare in your bag.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 5
- },
- {
-  "direction": "Lean in and talk to the camera, hands free.",
-  "line": "All of that stays on the outside.",
+  "direction": "Talk with your hands, like you've had enough.",
+  "line": "You showered, you already put some on, and you're still in the bathroom at lunch putting on more.",
   "frame": "close",
   "hand": false,
-  "seconds": 3
+  "seconds": 6
  },
  {
-  "direction": "Hold up two capsules between your fingers.",
-  "line": "This is the part you swallow.",
+  "direction": "Hold the jar up. Tip out two capsules.",
+  "line": "You can add chlorophyll to that. This one is by Alpha Flow, it's for body odor support, and you just swallow two a day with water. Still wear your deodorant, please.",
   "frame": "close",
   "hand": true,
-  "seconds": 2
+  "seconds": 10
  },
  {
-  "direction": "Turn the jar so the front faces the camera.",
-  "line": "Alpha Flow is chlorophyll plus two more greens, for body odor support.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 4
- },
- {
-  "direction": "Tip two capsules into your palm, water beside you.",
-  "line": "Two capsules a day, with water.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 2
- },
- {
-  "direction": "Put the jar in the bag next to the deodorant.",
-  "line": "Don't toss the deodorant. Give it some backup.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Zip the bag and look up.",
-  "line": "New year, new routine? Make this the easy part.",
+  "direction": "Drop the jar in the bag.",
+  "line": "One jar lasts two whole months, and I linked it in the orange cart for you.",
   "frame": "medium",
   "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Pull the jar back out and hold it to the camera.",
-  "line": "It's in the orange cart.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 2
+  "seconds": 5
  }
 ]

@@ -1,65 +1,30 @@
 [
  {
-  "direction": "Bathroom mirror. Sniff your shirt collar, then look at the camera.",
-  "line": "You know that moment when you catch a whiff and think, is that me?",
+  "direction": "Lean in like you're telling a friend a secret. Jar in your hand, down low.",
+  "line": "Listen, nobody is going to tell you that you smell. They'll just crack a window.",
   "frame": "close",
   "hand": true,
   "seconds": 5
  },
  {
-  "direction": "Same spot. Put your deodorant down on the counter, brand turned away.",
-  "line": "You showered. You put on deodorant. You still keep checking.",
-  "frame": "medium",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Step closer to the camera. Say it softly, like to a friend.",
-  "line": "You're not dirty. Plenty of clean people do this.",
-  "frame": "close",
-  "hand": false,
-  "seconds": 3
- },
- {
-  "direction": "Reach for the jar at the edge of the frame.",
-  "line": "It's why so many people are trying chlorophyll.",
-  "frame": "medium",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Hold the jar up, front of the label to the camera.",
-  "line": "This is Alpha Flow. Two capsules a day, for body odor support.",
+  "direction": "Shake your head a little.",
+  "line": "And the worst part is, you showered, you put on your deodorant, you're out here hugging people, and you have no idea.",
   "frame": "close",
   "hand": true,
-  "seconds": 4
+  "seconds": 7
  },
  {
-  "direction": "Tip two capsules into your palm, close to the lens.",
-  "line": "It's got chlorophyll, spirulina and chlorella in it.",
-  "frame": "close",
-  "hand": true,
-  "seconds": 3
- },
- {
-  "direction": "Pick up a glass of water and turn toward the door.",
-  "line": "Take them with water before you leave the house.",
+  "direction": "Bring the jar up next to your face. Tip out two capsules on 'two.'",
+  "line": "So this is Alpha Flow chlorophyll, and it's body odor support from the inside. You take two capsules a day, so your deodorant isn't out there by itself.",
   "frame": "medium",
   "hand": true,
-  "seconds": 3
+  "seconds": 9
  },
  {
-  "direction": "Fix your collar once, then drop your hands and smile.",
-  "line": "You've got better things to think about than your shirt.",
-  "frame": "medium",
-  "hand": false,
-  "seconds": 3
- },
- {
-  "direction": "Set the jar down in front of the camera.",
-  "line": "It's in the orange cart.",
+  "direction": "Drop your voice, look around, then point down.",
+  "line": "And nobody has to know you got it. That's between you and that orange cart.",
   "frame": "close",
   "hand": true,
-  "seconds": 2
+  "seconds": 5
  }
 ]

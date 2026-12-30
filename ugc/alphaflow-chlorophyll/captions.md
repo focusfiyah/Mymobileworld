@@ -1,5 +1,5 @@
-V1: Clean people check too. #ad #chlorophyll #bodyodor #freshallday #tiktokshop
-V2: Your deodorant could use some help. #ad #chlorophyll #deodorant #morningroutine #tiktokshop
-V3: Greens, minus the shaker. #ad #chlorophyll #dailygreens #spirulina #tiktokshop
-V4: Open it or swallow it? #ad #chlorophyll #chlorophyllpills #howto #tiktokshop
-V5: Read the back first. #ad #chlorophyll #chlorella #spirulina #tiktokshop
+V1: They're not going to say it, so I will 😭 #ad #bodyodor #chlorophyll #hygienetips #tiktokshop
+V2: The backup deodorant people know who they are 😂 #ad #deodorant #chlorophyll #bodyodor #tiktokshop
+V3: Greens, but make it easy 🌿 #ad #dailygreens #chlorophyll #spirulina #tiktokshop
+V4: Do you open them or swallow them? 👀 #ad #chlorophyllpills #chlorophyll #howto #tiktokshop
+V5: How to smell good all day, but don't forget the inside ✨ #ad #howtosmellgood #chlorophyll #hygieneroutine #tiktokshop
