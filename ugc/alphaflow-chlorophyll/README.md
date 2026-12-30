@@ -1,6 +1,6 @@
 # AlphaFlow Chlorophyll Complex capsules: 5 script angles (Grace, on camera, Shot Cam)
 
-Status: 2026-12-30, round 2: Ralph called the first five "pretty bad". All five rewritten from 27 of Grace's own transcripts (grace/voice/GRACE_WORDS.md), Humanizer run properly, outside reviewer's notes applied. On Ralph's review page https://claude.ai/artifact/KGhvjAieQvTbuzqPzMTcAQ, waiting on Ralph. Grace still has the round 1 doc (Telegram 1625). Nothing in Shot Cam. $0.
+Status: 2026-12-30: round 2 (all five rewritten from 27 of Grace's own transcripts, grace/voice/GRACE_WORDS.md) sent to Grace for review on Ralph's word, new doc https://docs.google.com/document/d/1YQBwwZI0IQdSYUMHcWvcA51roe50JzGDslIprAqjqVQ/edit; round 1 doc moved to Older versions. Waiting on Grace's notes, then Ralph's OK on the final scripts. Nothing in Shot Cam. $0. Ralph's page: https://claude.ai/artifact/KGhvjAieQvTbuzqPzMTcAQ
 
 Shot Cam record: alpha-flow-chlorophyll-complex-4585-script (type script, voice camera). Session session_01Y1Pt3rcjRNUpis8H7Rf3Rf.
 
