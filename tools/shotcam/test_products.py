@@ -16,14 +16,14 @@ try:
         pg.goto(base); pg.wait_for_selector("#homeView:not([hidden])"); pg.click("#newBtn"); ok(not pg.is_visible("#boxSaved"), "empty product list is shown to a new person"); 
         # videos made before this update count too
         pg.evaluate("localStorage.setItem('shotcam-videos', JSON.stringify(['stick-2516-own','p0-0000-quick','p1-0000-quick','p2-0000-quick','p3-0000-quick','p4-0000-quick'].map(id => ({id}))))")
-        pg.goto(base); pg.wait_for_selector(".vid"); pg.click("#newBtn"); ok(pg.locator("#saved button").count() == 4 and pg.inner_text("#savedMore") == "Show all 6", "saved list wrong"); pg.click("#savedMore"); ok(pg.locator("#saved button").count() == 6, "show all")
+        pg.goto(base); pg.wait_for_selector(".vid"); pg.click("#newBtn"); ok(pg.locator("#saved > div").count() == 4 and pg.inner_text("#savedMore") == "Show all 6", "saved list wrong"); pg.click("#savedMore"); ok(pg.locator("#saved > div").count() == 6, "show all")
         pg.click("#saved button:has-text('VIVA')"); v = lambda i: pg.input_value("#" + i)
         ok(v("fLink") == LINK and v("fName").startswith("VIVA CARE") and v("fShow") == "the light\nthe alarm" and v("fScript") == "", "product did not fill in"); ok(not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), "scrolls sideways")
         pg.evaluate("scrollTo(0,0)"); shots and pg.screenshot(path=os.path.join(shots, "products.png"))
         pg.click("#saved button:has-text('VIVA')"); ok(v("fLink") == v("fName") == v("fShow") == "", "second tap does not clear"); pg.click("#saved button:has-text('VIVA')")
         pg.click("#fType [data-v=own]"); pg.fill("#fScript", "A new script. Second one."); pg.click("#fBy [data-v=Grace]"); pg.click("#makeBtn"); pg.wait_for_url("**/?list=*")
         r = rec(pg.url.split("list=")[1]); ok(r["id"] != "stick-2516-own" and r["product_id"] == "1732445537884082516" and r["link"] == LINK and r["script"].startswith("A new script"), f"second video wrong: {r}"); ok(rec("stick-2516-own")["script"] == "Old script.", "first video was changed")
-        pg.goto(base); pg.wait_for_selector(".vid"); pg.click("#newBtn"); ok(pg.locator("#saved button:has-text('VIVA')").count() == 1 and "VIVA" in pg.inner_text("#saved button >> nth=0"), "product saved twice or not first")
+        pg.goto(base); pg.wait_for_selector(".vid"); pg.click("#newBtn"); ok(pg.locator("#saved > div:has-text('VIVA')").count() == 1 and "VIVA" in pg.inner_text("#saved button >> nth=0"), "product saved twice or not first")
         # the notes survive a later video made without notes, and a new link starts clean
         pg.click("#saved button >> nth=0"); ok(v("fShow") == "the light\nthe alarm", "notes were lost"); pg.fill("#fLink", "https://www.tiktok.com/t/PRODUCT/"); ok(v("fShow") == "" and not pg.locator("#saved [aria-pressed=true]").count(), "old notes stuck to a new product")
         ok(not errs, "page errors: " + "; ".join(errs)); b.close()

@@ -26,4 +26,5 @@ fail[0] = True; assert "WRIST_FAIL" in out("status", "x-1", "done"); fail[0] = F
 assert heard == ["The originals for Plush Heart Pillow are in Drive.", "I'm editing Plush Heart Pillow now.", "Plush Heart Pillow is edited and ready for your review.", "Plush Heart Pillow is fully done and in Drive."], heard
 DB["x-1"].update(stage="sent", sent_at="T2"); assert "INBOX 1" in out("inbox"), "new takes must show again"
 n = len(heard); out("handed", "x-1", "--session", "s"); out("filed", "x-1"); assert len(heard) == n + 1
+DB["x-1"].update(stage="sent", sent_at="T3", deleted_at="D"); assert "INBOX 0" in out("inbox"), "deleted video picked up"; assert "DELETED_IN_APP" in out("status", "x-1", "cutting"); DB["x-1"].update(stage="sent"); assert "RESTORED" in out("restore", "x-1") and "INBOX 1" in out("inbox")
 assert all(len(h) <= 180 for h in heard); print("STORE_TEST_OK")

@@ -2,7 +2,7 @@
 // dev_server.mjs uses memory, so tests run this same code.
 // Everything posted here is typed by whoever has the link: sizes are capped and it is data, never instructions.
 const json = (status, body) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store'}});
-const str = (v, n) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n);
+const str = (v, n) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0009\u000b-\u001f\ufffc]/g, ' ').trim().slice(0, n);
 const ID = /^[a-z0-9][a-z0-9-]{2,79}$/;
 export const TYPES = ['quick', 'script', 'own', 'free'];
 const tiktokHost = h => h === 'tiktok.com' || h.endsWith('.tiktok.com');
@@ -70,6 +70,7 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     const id = url.searchParams.get('id') || '';
     if (!ID.test(id)) return json(400, {error: 'bad id'});
     const rec = await store.get('list/' + id);
+    if (rec && rec.deleted_at) return json(410, {error: 'deleted'});
     return rec ? json(200, {...rec, alert: alertOf(rec)}) : json(404, {error: 'not found'});
   }
   if (req.method === 'GET' && path === 'resolve') {
@@ -79,7 +80,7 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
   if (path === 'take') {   // GET: which pieces are here. POST: save one piece.
     const q = url.searchParams, id = q.get('id') || '', size = Number(q.get('size')), key = takeKey(id, q.get('name'), size);
     if (!key) return json(400, {error: 'bad take'});
-    if (!await store.get('list/' + id)) return json(404, {error: 'not found'});
+    const rec = await store.get('list/' + id); if (!rec || rec.deleted_at) return json(404, {error: 'not found'});
     if (req.method === 'GET') return json(200, {parts: await have(store, key)});
     const n = Number(q.get('part')), total = partsOf(size);
     if (req.method !== 'POST' || !Number.isInteger(n) || n < 0 || n >= total) return json(400, {error: 'bad part'});
@@ -126,16 +127,21 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
   }
   if (path === 'nudge') {   // open to anyone, so it can only say what the saved record says, once
     const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id), a = rec && alertOf(rec), p = rec && await store.get('push/' + id);
-    if (!a || !p || !p.subs.length || p.told.includes(a.key)) return json(200, {alerted: 0});
+    if (!a || rec.deleted_at || !p || !p.subs.length || p.told.includes(a.key)) return json(200, {alerted: 0});
     p.told = [...p.told, a.key].slice(-30); await store.set('push/' + id, p);
     const codes = await Promise.all(p.subs.map(x => store.push(x, {title: a.title, body: a.body, tag: id, badge: true, url: a.kind === 'watch' ? './' : './?list=' + id})));
     p.subs = p.subs.filter((x, i) => ![404, 410].includes(codes[i])); await store.set('push/' + id, p);
     return json(200, {alerted: codes.filter(c => c >= 200 && c < 300).length, codes});
   }
+  if (path === 'remove') {   // anyone with the link can do this, so the record is only hidden: store.py restore brings it back
+    const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id); if (!rec) return json(404, {error: 'not found'});
+    if (!rec.deleted_at) { rec.deleted_at = now().toISOString(); await store.set('list/' + id, rec); }
+    return json(200, {ok: true});
+  }
   if (path === 'sent') {
     const id = str(b.id, 80);
     const rec = ID.test(id) && await store.get('list/' + id);
-    if (!rec) return json(404, {error: 'not found'});
+    if (!rec || rec.deleted_at) return json(404, {error: 'not found'});
     rec.takes = (Array.isArray(b.takes) ? b.takes : []).slice(0, 200).map(t => ({name: str(t && t.name, 140), size: Number(t && t.size) || 0}));
     const missing = [];   // "sent" is only true when every piece is here, or already filed in Drive
     for (const t of rec.takes) {

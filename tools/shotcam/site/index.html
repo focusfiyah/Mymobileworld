@@ -146,7 +146,12 @@ h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 .askbox button{background:var(--accent);color:#2a1a00;font-weight:700;border-radius:12px;min-height:46px;padding:10px 16px;flex:none}
 .step .watch{display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#06210f;font-weight:700;border-radius:12px;padding:10px 18px;min-height:46px;text-decoration:none;margin-top:8px}
 .clearable{position:relative}.clearable input[type=text]{padding-right:50px}.clearable button{position:absolute;right:0;top:0;bottom:0;width:48px;display:grid;place-items:center;background:none;color:var(--muted)}
-.saved{display:flex;flex-direction:column;gap:8px}
+.saved{display:flex;flex-direction:column;gap:8px}.saved div{position:relative}.saved div>button:first-child{padding-right:54px}
+.saved .rm{position:absolute;right:0;top:0;bottom:0;width:50px;min-height:0;padding:0;display:grid;place-items:center;background:none;box-shadow:none}.saved .rm .ico{visibility:visible;color:var(--muted)}
+.vidtop{display:flex;align-items:flex-start;gap:4px}.vidtop .open{flex:1;min-width:0}.bin{background:none;color:var(--muted);width:46px;height:46px;display:grid;place-items:center;flex:none;margin:-10px -12px 0 0}
+.del{display:block;margin:18px auto 0;background:none;color:#ff8b9b;font-weight:700;min-height:46px;padding:10px 18px}
+.ask{border:0;border-radius:18px;background:var(--panel);color:var(--fg);padding:22px;width:min(340px,calc(100vw - 40px))}.ask::backdrop{background:#000a}
+.ask b{display:block;font:700 24px/1.15 var(--head);text-wrap:balance}.ask p{margin:8px 0 18px;color:var(--muted)}.ask .row{display:flex;gap:10px}.ask .danger{background:#e0364c;color:#fff}
 .saved button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;text-align:left;background:var(--panel);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
 .saved button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .saved b{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -202,6 +207,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6 7l1 12.500h10L18 7M10 11v5M14 11v5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.5L20 8M20 4v4h-4M20 13a8 8 0 0 1-14 4.500L4 16M4 20v-4h4"/></symbol>
@@ -228,7 +234,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   <h1>New video</h1>
   <div class="field" id="boxSaved" hidden><span class="legend" id="lgSaved">Your products</span>
     <div class="saved" role="group" aria-labelledby="lgSaved" id="saved"></div><button class="more" id="savedMore" hidden></button></div>
-  <label class="field"><b>Product link</b><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"></label>
+  <div class="field"><label class="legend" for="fLink">Product link</label><div class="clearable"><input type="text" id="fLink" inputmode="url" autocomplete="off" placeholder="Paste the TikTok Shop link"><button id="linkX" aria-label="Clear product link" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
   <div class="field"><label class="legend" for="fName">Product name</label><div class="clearable"><input type="text" id="fName" autocomplete="off" placeholder="Fills in from the link when it can"><button id="nameX" aria-label="Clear product name" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
   <div class="field"><span class="legend" id="lgType">What kind of video?</span>
     <div class="opts" role="group" aria-labelledby="lgType" id="fType">
@@ -277,6 +283,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     <span id="helpTxt"><b>How it works.</b> Tap a shot, read the card, press the red button. It counts 3-2-1 and records. Tap again to stop. Keep it or retake it. Film the shots in any order. When you're done, tap <b>Review and send</b>.</span>
     <br><br>Want the phone's own camera quality? Use <b>Phone camera</b> on the filming screen.
   </div>
+  <button class="del" id="delBtn">Delete this video</button>
   <div class="bottombar">
     <button class="btn primary" id="sendBtn" disabled>Review and send</button>
   </div>
@@ -352,6 +359,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   </div>
 </section>
 
+<dialog class="ask" id="ask" aria-labelledby="askT"><b id="askT"></b><p id="askP"></p><div class="row"><button class="btn" id="askNo">Keep it</button><button class="btn danger" id="askYes">Delete</button></div></dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -401,11 +409,13 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     if (old) { const c = LS.get('shotcam-list-' + id, null); if (c && c.stage === 'done') return c; }   // finished long ago: this phone's copy will do
     try {
       const r = await fetch('/api/list?id=' + encodeURIComponent(id), {cache: 'no-store'});
+      if (r.status === 410) { forget(id); return null; }
       if (r.ok) { const d = await r.json(); LS.set('shotcam-list-' + id, d); return Object.assign(d, {live: true}); }
     } catch (e) {}
     try { const r = await fetch('lists/' + id + '.json', {cache: 'no-store'}); if (r.ok) return await r.json(); } catch (e) {}
     return LS.get('shotcam-list-' + id, null);
   }
+  function forget(id) { LS.set('shotcam-videos', LS.get('shotcam-videos', []).filter(x => x.id !== id)); try { localStorage.removeItem('shotcam-list-' + id); } catch (e) {} }
   function remember(l) {
     const v = LS.get('shotcam-videos', []).filter(x => x.id !== listId); v.unshift({id: listId, title: l.title, type: l.type || ''});
     LS.set('shotcam-videos', v.slice(0, 200));
@@ -415,7 +425,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     show('listView');
     list = await fetchList(listId);
     if (!list) {
-      $('title').textContent = 'Shot list not found';
+      $('delBtn').hidden = $('help').hidden = $('sendBtn').hidden = true; $('title').textContent = 'Shot list not found';
       $('sub').textContent = 'Check the link you were sent (list "' + listId + '").';
       return;
     }
@@ -475,6 +485,26 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     };
     d.append(t, b); box.append(d);
   }
+  // ---------- delete ----------
+  function confirmDelete(title, text) {
+    return new Promise(res => { const d = $('ask'); let yes = false; $('askT').textContent = title; $('askP').textContent = text;
+      $('askYes').onclick = () => { yes = true; d.close(); }; $('askNo').onclick = () => d.close(); d.onclose = () => res(yes); d.showModal(); });
+  }
+  const takeKeys = id => tx('readonly', s => s.index('list').getAllKeys(id)).then(k => k || []);
+  async function deleteVideo(id, l) {   // gone from the app and from this phone; a finished video stays in Drive
+    const keys = await takeKeys(id), n = keys.length, done = l.stage === 'done', sent = !!l.sent_at;
+    const what = done ? 'It leaves the app. The finished video stays in Drive.' : sent ? 'We stop editing it. The clips you already sent are safe.' : n ? 'The ' + (n > 1 ? n + ' clips' : 'clip') + ' you filmed for it will be deleted from this phone.' : 'Its link, script and shots will be removed.';
+    if (!await confirmDelete('Delete ' + (l.product || l.title || 'this video') + '?', what)) return false;
+    if (id !== 'sample') {
+      try { const r = await fetch('/api/remove', {method: 'POST', body: JSON.stringify({id})}); if (!r.ok && r.status !== 404) throw new Error(r.status); }
+      catch (e) { toast('That didn\u2019t delete. Check your internet and try again.', 4000); return false; }
+    }
+    for (const k of keys) await delTake(k);
+    forget(id); const p = pkey({name: l.product || '', link: l.link || '', product_id: l.product_id || ''});   // its product goes too, unless another video uses it
+    const kept = LS.get('shotcam-videos', []).map(x => LS.get('shotcam-list-' + x.id, null)).filter(Boolean);
+    if (!kept.some(x => pkey({name: x.product || '', link: x.link || '', product_id: x.product_id || ''}) === p)) LS.set('shotcam-products', LS.get('shotcam-products', []).filter(x => pkey(x) !== p));
+    return true;
+  }
   const EMPTY = {film: ['Nothing to film', 'Tap New video and paste a product link.'], edit: ['Nothing being edited', 'Videos land here once you send your takes.'], ready: ['No finished videos yet', 'Your first cut shows up here to watch.'], script: ['No scripts yet', 'Every video you start saves its script and shots here.']};
   let tab = '', vids = [];
   // shots already filmed on this phone, read from the saved keys so no video is loaded
@@ -485,7 +515,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     vids = (await Promise.all(LS.get('shotcam-videos', []).filter(x => x.id !== 'sample').map(async (x, i) => { const [l, f] = await Promise.all([fetchList(x.id, i >= 30), filmedOn(x.id)]); return l && {id: x.id, l, f, tab: tabOf(l)}; }))).filter(Boolean);
     const news = vids.filter(v => isNew(v.l) && !told.has(v.l.alert.key));
     if (news.length) { if (tab) toast(news.length > 1 ? 'You have new videos to watch.' : 'Your video is ready to watch.', 5000); news.forEach(v => told.add(v.l.alert.key)); tab = 'ready'; }
-    vids.forEach(v => keepProduct(v.l)); badge(); askAlerts('homeAsk'); syncAlerts().catch(() => {});
+    const gone = LS.get('shotcam-gone', []); vids.forEach(v => { if (!gone.includes(pkey({name: v.l.product || '', link: v.l.link || '', product_id: v.l.product_id || ''}))) keepProduct(v.l); }); badge(); askAlerts('homeAsk'); syncAlerts().catch(() => {});
     if (!tab) tab = (['film', 'edit', 'ready'].find(t => vids.some(v => v.tab === t))) || 'film';
     drawTab();
   }
@@ -503,7 +533,9 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       if (fresh) row.append(el('span', 'newtag', 'New'));
       open.append(el('b', '', l.title), icon('go'), el('span', 'kind', (KIND[l.type] || 'Shot list') + (l.from ? (l.redo && l.redo.length ? ', ' + n + (n > 1 ? ' shots' : ' shot') + ' again' : ', filmed again') : '') + (l.length ? ', ' + l.length + ' seconds' : '') + (l.by ? ', ' + l.by : '')));
       open.onclick = () => { location.search = '?list=' + id; };
-      row.append(open);
+      const top = el('div', 'vidtop'), bin = el('button', 'bin'); bin.setAttribute('aria-label', 'Delete ' + l.title); bin.append(icon('bin'));
+      bin.onclick = async () => { if (await deleteVideo(id, l)) { vids = vids.filter(v => v.id !== id); badge(); drawTab(); toast('Deleted.'); } };
+      top.append(open, bin); row.append(top);
       const fr = l.type === 'free', cells = fr ? f : n;
       if (cells) { const s = el('div', 'strip'); for (let i = 0; i < cells; i++) s.append(el('i', i < f ? 'on' : '')); s.setAttribute('aria-hidden', 'true'); row.append(s); }
       row.append(el('div', 'state', st === 'waiting' ? 'Script being written' : tab === 'film' && fr ? (f ? f + (f > 1 ? ' clips' : ' clip') + ' filmed. Send when you\'re done.' : 'Film it your way') : tab === 'film' ? (f ? f >= n ? 'All filmed. Review and send.' : f + ' of ' + n + ' shots filmed' : n + (n > 1 ? ' shots' : ' shot') + ' to film')
@@ -586,7 +618,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   }
   const keepProduct = l => saveProduct({name: l.product || '', link: l.link || '', product_id: l.product_id || '', show: l.show || '', at: l.created || ''});
   let allSaved = false, using = '';
-  const syncX = () => { $('nameX').hidden = !$('fName').value; };
+  const syncX = () => { $('nameX').hidden = !$('fName').value; $('linkX').hidden = !$('fLink').value; };
   function drawSaved() {
     const all = LS.get('shotcam-products', []), rows = allSaved ? all : all.slice(0, 4);
     $('boxSaved').hidden = !all.length; $('savedMore').hidden = allSaved || all.length <= 4; $('savedMore').textContent = 'Show all ' + all.length;
@@ -597,7 +629,13 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
         prod = off ? {} : {product_id: p.product_id, url: p.link};
         $('fLink').value = off ? '' : p.link; $('fName').value = off ? '' : p.name; $('fShow').value = off ? '' : p.show; formErr(''); drawSaved(); syncX();
       };
-      return b;
+      const wrap = el('div'), x = el('button', 'rm'); x.setAttribute('aria-label', 'Remove ' + p.name); x.append(icon('bin'));
+      x.onclick = async () => {
+        if (!await confirmDelete('Remove this product?', p.name + ' leaves your saved products. Videos you made with it stay.')) return;
+        if (using === pkey(p)) { using = ''; prod = {}; ['fLink', 'fName', 'fShow'].forEach(i => $(i).value = ''); }
+        LS.set('shotcam-products', LS.get('shotcam-products', []).filter(y => pkey(y) !== pkey(p))); LS.set('shotcam-gone', [...LS.get('shotcam-gone', []), pkey(p)].slice(-200)); drawSaved(); syncX();
+      };
+      wrap.append(b, x); return wrap;
     }));
   }
   const findUrl = t => (t.match(/https:\/\/[^\s]+/) || [''])[0];
@@ -643,7 +681,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30).replace(/-$/, '');
   function formErr(m) { $('fErr').textContent = m; $('fErr').hidden = !m; if (m) $('fErr').scrollIntoView({block: 'center'}); }
   async function makeVideo() {
-    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.trim().slice(0, 80).trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
+    const type = pick('fType'), by = pick('fBy'), name = $('fName').value.replace(/\uFFFC/g, '').trim().slice(0, 80).trim(), script = $('fScript').value.trim(), voice = type === 'free' ? pick('fSound') : pick('fVoice');
     const must = $('fShow').value.split('\n').map(x => x.trim()).filter(Boolean);
     if (!name) return formErr('Add the product name.');
     if (type === 'own' && !script) return formErr('Paste your script first.');
@@ -659,7 +697,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
         const r = await fetch('/api/new', {method: 'POST', body: JSON.stringify({id, product: name, product_id: prod.product_id || '', link: prod.url || findUrl($('fLink').value), type, voice, length: len, by, show: must.join('\n'), script: type === 'own' ? script : '', shots})});
         if (r.status === 409) continue;
         if (!r.ok) throw new Error(r.status);
-        keepProduct(await r.json());
+        const made = await r.json(), mk = pkey({name: made.product, link: made.link, product_id: made.product_id}); LS.set('shotcam-gone', LS.get('shotcam-gone', []).filter(x => x !== mk)); keepProduct(made);
         for (let i = 0; i < files.length; i++) {
           const f = files[i], t = f.type || 'video/mp4', ext = /quicktime/.test(t) ? 'mov' : /webm/.test(t) ? 'webm' : 'mp4';
           await putTake({id: id + ':' + (i + 1) + ':1:' + Date.now(), list: id, n: i + 1, take: 1, name: id + ' S' + pad(i + 1) + ' take1 phone.' + ext, type: t, blob: f, size: f.size, source: 'roll', res: '', ts: Date.now(), sent: false});
@@ -1028,8 +1066,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('savedMore').onclick = () => { allSaved = true; drawSaved(); };
   $('newBack').onclick = renderHome;
   $('homeBtn').onclick = () => { location.href = location.pathname; };
+  $('delBtn').onclick = async () => { if (await deleteVideo(listId, list)) location.href = location.pathname; };
   $('makeBtn').onclick = makeVideo;
-  $('fLink').oninput = readLink;
+  $('fLink').oninput = () => { syncX(); return readLink(); };
+  $('linkX').onclick = () => { $('fLink').value = ''; readLink(); syncX(); $('fLink').focus(); };
   $('fName').oninput = syncX;
   $('nameX').onclick = () => { if (using) { using = ''; prod = {}; $('fLink').value = $('fShow').value = ''; drawSaved(); } $('fName').value = ''; syncX(); $('fName').focus(); };
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });   // swiping back brings up an old copy of the page

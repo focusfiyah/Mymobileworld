@@ -140,14 +140,14 @@ def nudge(i):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["inbox", "list", "get", "shots", "status", "handed", "pull", "refilm", "filed", "alertkey", "delete"]); ap.add_argument("id", nargs="?"); ap.add_argument("arg", nargs="?")
+    ap.add_argument("cmd", choices=["inbox", "list", "get", "shots", "status", "handed", "pull", "refilm", "filed", "alertkey", "delete", "restore"]); ap.add_argument("id", nargs="?"); ap.add_argument("arg", nargs="?")
     ap.add_argument("--note"); ap.add_argument("--url"); ap.add_argument("--session"); ap.add_argument("--originals"); ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     if a.cmd in ("inbox", "list"):
         recs = sorted(filter(None, map(get, ids())), key=lambda r: r["created"], reverse=True)
-        if a.cmd == "inbox": recs = [r for r in recs if r["stage"] in ("waiting", "sent") and r.get("handed") != turn(r)]
+        if a.cmd == "inbox": recs = [r for r in recs if not r.get("deleted_at") and r["stage"] in ("waiting", "sent") and r.get("handed") != turn(r)]
         for r in recs:
-            print(json.dumps({k: r.get(k) for k in ("id", "stage", "type", "voice", "product", "product_id", "link", "length", "by", "session", "sent_at", "created", "from", "redo", "change") if k in r or k not in ("from", "redo", "change")} | {"takes": len(r.get("takes") or [])}))
+            print(json.dumps({k: r.get(k) for k in ("id", "stage", "type", "voice", "product", "product_id", "link", "length", "by", "session", "sent_at", "created", "from", "redo", "change", "deleted_at") if k in r or k not in ("from", "redo", "change", "deleted_at")} | {"takes": len(r.get("takes") or [])}))
         print(f"{'INBOX' if a.cmd == 'inbox' else 'VIDEOS'} {len(recs)}"); return
     if a.cmd == "alertkey":
         code, _ = curl(signed("GET", "vapid"))
@@ -157,6 +157,9 @@ def main():
     if a.cmd == "delete":
         code, _ = curl("-X", "DELETE", f"{BASE}/{urllib.parse.quote('list/' + a.id)}"); print("DELETED" if code in (200, 204) else f"STORE_ERROR {code}"); return
     r = get(a.id) or sys.exit("NOT_FOUND " + str(a.id))
+    if a.cmd == "restore":
+        r.pop("deleted_at", None); put(r); print("RESTORED", r["id"], f"https://shotcam-azariah.netlify.app/?list={r['id']}"); return
+    if r.get("deleted_at"): print("DELETED_IN_APP", r["deleted_at"], "whoever filmed it deleted it: stop and tell Ralph")
     if a.cmd == "get":
         t = json.dumps(r, indent=1); open(a.arg, "w").write(t) if a.arg else print(t); return
     if a.cmd == "handed":
