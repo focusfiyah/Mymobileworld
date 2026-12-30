@@ -1,10 +1,10 @@
 # AlphaFlow Chlorophyll Complex capsules: 5 script angles (Grace, on camera, Shot Cam)
 
-Status: 2026-12-30: five scripts written and on Ralph's review page https://claude.ai/artifact/KGhvjAieQvTbuzqPzMTcAQ. Waiting on Ralph. Nothing is in Shot Cam and nothing went to Grace. $0.
+Status: 2026-12-30: Ralph said "Send to Grace for review". All five sent to her in the Telegram group as a Google Doc (https://docs.google.com/document/d/1xq4-s4LRF6FQyj-M-6F9ro-Do2Aserh3JXfD6LAwEkg/edit), product folder https://drive.google.com/drive/folders/1Rt7Ol6xZErdvOya4niA1ujqlN99R1bQS. Waiting on Grace's notes. Shot Cam still has no shots. $0. Ralph's page: https://claude.ai/artifact/KGhvjAieQvTbuzqPzMTcAQ
 
 Shot Cam record: alpha-flow-chlorophyll-complex-4585-script (type script, voice camera). Session session_01Y1Pt3rcjRNUpis8H7Rf3Rf.
 
-After Ralph's OK:
+After Grace's notes and Ralph's OK on the final scripts:
 1. Read the record again (`store.py get`): the brief may have changed.
 2. First approved script: `store.py shots <id> ugc/alphaflow-chlorophyll/shots_vN.json`.
 3. Each other approved script: its own record (POST /api/new, same product fields, by Grace), then its shots. Grace needs its https://shotcam-azariah.netlify.app/?list=<id> link, because a video only shows on a phone that has opened it.
