@@ -100,7 +100,8 @@ h1{font-size:32px;line-height:1.1;margin:4px 0 6px}
 .nowplay button{background:var(--panel2);font-weight:700;border-radius:12px;min-height:46px;padding:10px 16px;flex:none}
 .take.cur{box-shadow:inset 0 0 0 2px var(--accent)}.take button.n{background:none;text-align:left;padding:8px 0;min-height:40px}
 #sendView{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px + var(--badge))}
-.sending .watchbox,.sending .nowplay,.sending .takes{pointer-events:none;opacity:.5}
+.sending #npRedo,.sending .take button:not(.n){pointer-events:none;opacity:.4}
+.playmsg{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:10px;background:#101318e6;color:#fff;font-size:15px;text-align:center;pointer-events:none}
 .takes{display:flex;flex-direction:column;gap:8px;margin:14px 0}
 .take{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 12px}
 .take .n{flex:1;min-width:0;font:600 14px var(--font);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -332,7 +333,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
 <section id="sendView" hidden>
   <h1>Check your clips</h1>
   <p class="sub">Watch them all in order. Nothing is sent until you tap Send.</p>
-  <div class="watchbox" id="watchBox"><video id="allVid" playsinline preload="auto"></video><button id="allPlay" aria-label="Play all clips"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+  <div class="watchbox" id="watchBox"><video id="allVid" playsinline preload="auto"></video><button id="allPlay" aria-label="Play all clips"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button><div class="playmsg" id="playMsg" role="status" hidden></div></div>
   <div class="nowplay"><div><b id="npK"></b><span id="npD"></span></div><button id="npRedo">Film again</button></div>
   <div class="progress" id="upBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Clips sent" hidden><i id="upFill"></i></div>
   <div class="takes" id="takes"></div>
@@ -982,13 +983,47 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   // ---------- send ----------
   // The last look before sending: every clip back to back in one player. What plays here is exactly what gets sent.
   let reel = [], at = 0, swap = null;   // swap: the take being filmed again, deleted only once the new one is saved
+  // iPhone: a clip read straight from storage, or an address with #t=, can refuse to start without a word. So each clip plays
+  // from a fresh copy in memory; if it still doesn't move it is tried once more from storage, and then the page says so.
+  let cueNo = 0, ready = Promise.resolve(), watch = 0;
+  const playMsg = t => { $('playMsg').textContent = t || ''; $('playMsg').hidden = !t; };
+  function setSrc(url) { const v = $('allVid'), old = v.src; v.src = url; v.load(); if (old) URL.revokeObjectURL(old); }
+  async function loadClip(blob, no, copy) {
+    let b = blob;
+    if (copy && blob.size < 150e6) try { b = new Blob([await blob.arrayBuffer()], {type: (blob.type || 'video/mp4').split(';')[0]}); } catch (e) {}
+    if (no === cueNo) setSrc(URL.createObjectURL(b));
+  }
   function cue(i, play) {
-    at = i; const t = reel[i], v = $('allVid'); if (v.src) URL.revokeObjectURL(v.src.split('#')[0]);
+    at = i; const t = reel[i], v = $('allVid'), no = ++cueNo; clearTimeout(watch); playMsg('');
     if (!t) { v.removeAttribute('src'); return; }
-    v.src = URL.createObjectURL(t.blob) + '#t=0.001'; const x = list.shots.find(y => y.n === t.n) || {};
+    ready = loadClip(t.blob, no, true); const x = list.shots.find(y => y.n === t.n) || {};
     $('npK').textContent = 'Clip ' + (i + 1) + ' of ' + reel.length; $('npD').textContent = free() ? '' : x.line || x.direction || '';
     document.querySelectorAll('#takes .take').forEach((r, k) => r.classList.toggle('cur', k === i));
-    if (play) v.play().catch(() => {});
+    if (play) playClip();
+  }
+  const played = {};
+  function playLog(ok, why) {   // one line per video, so we can see from here whether it really played on her phone
+    const k = listId + ok; if (played[k] || !list.live) return; played[k] = 1; const t = reel[at] || {};
+    fetch('/api/played', {method: 'POST', body: JSON.stringify({id: listId, ok, why: [why, t.type, t.size].join(' '), ua: navigator.userAgent})}).catch(() => {});
+  }
+  async function playClip(second) {
+    const v = $('allVid'), no = cueNo, t = reel[at]; if (!t) return; if (!second) playMsg('');
+    if (v.error && !second) ready = loadClip(t.blob, no, true);
+    if (!v.src || v.error || !v.dataset.no || +v.dataset.no !== no) await ready;   // already loaded: play inside the tap itself
+    if (no !== cueNo) return; v.dataset.no = no;
+    const from = v.currentTime, bad = async why => {
+      clearTimeout(watch); if (no !== cueNo) return; v.onerror = null;
+      if (!second) { ready = loadClip(t.blob, no, false); return playClip(true); }
+      v.pause(); playMsg('This clip won\u2019t play here. It\u2019s saved, and you can still send it.'); playLog(false, why);
+    };
+    clearTimeout(watch); v.onerror = () => bad('error ' + (v.error ? v.error.code + ' ' + v.error.message : ''));
+    v.ontimeupdate = () => { if (no === cueNo && v.currentTime > from) { clearTimeout(watch); v.ontimeupdate = null; playMsg(''); playLog(true, second ? 'second try' : 'first try'); } };
+    watch = setTimeout(() => bad('no movement, ready ' + v.readyState), 4000);
+    try { await v.play(); } catch (e) {
+      if (no !== cueNo || e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') { clearTimeout(watch); playMsg('Tap play once more.'); return; }
+      if (!v.error) bad(e.name);
+    }
   }
   function filmAgain() { const t = reel[at], i = t ? list.shots.findIndex(x => x.n === t.n) : -1; if (i < 0) return; $('allVid').pause(); swap = t; openCam(i); }
   async function openSend() {
@@ -1111,7 +1146,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
   $('clearBtn').onclick = clearSent;
   $('againBtn').onclick = openSend;
   window.__shotcam_done = openDone;
-  $('allPlay').onclick = () => { const v = $('allVid'); v.paused ? v.play().catch(() => {}) : v.pause(); };
+  $('allPlay').onclick = () => { const v = $('allVid'); if (v.paused) playClip(); else { clearTimeout(watch); v.pause(); } };
   $('allVid').onplay = $('allVid').onpause = () => $('watchBox').classList.toggle('on', !$('allVid').paused);
   $('allVid').onended = () => at < reel.length - 1 ? cue(at + 1, true) : cue(0);
   $('npRedo').onclick = filmAgain;

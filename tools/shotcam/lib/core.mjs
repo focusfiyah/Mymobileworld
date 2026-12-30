@@ -141,6 +141,10 @@ export async function handle(req, store, fetcher = fetch, now = () => new Date()
     if (Object.keys(old).length) { Object.assign(rec, next, {edited_at: now().toISOString()}); rec.before = [...(rec.before || []), {until: rec.edited_at, ...old}].slice(-5); await store.set('list/' + id, rec); }
     return json(200, rec);
   }
+  if (path === 'played') {   // did the clips play on the phone? Kept apart from the record, so it can never touch it.
+    const id = str(b.id, 80); if (!ID.test(id) || !await store.get('list/' + id)) return json(404, {error: 'not found'});
+    await store.set('played/' + id, {ok: !!b.ok, why: str(b.why, 200), ua: str(b.ua, 220), at: now().toISOString()}); return json(200, {ok: true});
+  }
   if (path === 'remove') {   // anyone with the link can do this, so the record is only hidden: store.py restore brings it back
     const id = str(b.id, 80), rec = ID.test(id) && await store.get('list/' + id); if (!rec) return json(404, {error: 'not found'});
     if (!rec.deleted_at) { rec.deleted_at = now().toISOString(); await store.set('list/' + id, rec); }

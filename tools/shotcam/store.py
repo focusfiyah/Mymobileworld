@@ -145,7 +145,7 @@ def nudge(i):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["inbox", "list", "get", "shots", "status", "handed", "pull", "refilm", "filed", "alertkey", "delete", "restore"]); ap.add_argument("id", nargs="?"); ap.add_argument("arg", nargs="?")
+    ap.add_argument("cmd", choices=["inbox", "list", "get", "shots", "status", "handed", "pull", "refilm", "filed", "alertkey", "delete", "restore", "played"]); ap.add_argument("id", nargs="?"); ap.add_argument("arg", nargs="?")
     ap.add_argument("--note"); ap.add_argument("--url"); ap.add_argument("--session"); ap.add_argument("--originals"); ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     if a.cmd in ("inbox", "list"):
@@ -162,6 +162,8 @@ def main():
     if a.cmd == "delete":
         code, _ = curl("-X", "DELETE", f"{BASE}/{urllib.parse.quote('list/' + a.id)}"); print("DELETED" if code in (200, 204) else f"STORE_ERROR {code}"); return
     r = get(a.id) or sys.exit("NOT_FOUND " + str(a.id))
+    if a.cmd == "played":   # did the clips play on the phone that filmed them?
+        u = signed("GET", "played/" + r["id"]); code, body = curl(u) if u else (404, ""); print("PLAYED", body if code == 200 else "no report yet"); return
     if a.cmd == "restore":
         r.pop("deleted_at", None); put(r); print("RESTORED", r["id"], f"https://shotcam-azariah.netlify.app/?list={r['id']}"); return
     if r.get("deleted_at"): print("DELETED_IN_APP", r["deleted_at"], "whoever filmed it deleted it: stop and tell Ralph")
