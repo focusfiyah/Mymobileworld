@@ -8,7 +8,7 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
 
 ## What it does
 - Home: To film, Editing, Ready tabs. New video: paste the product link, pick a kind.
-  - **Quick cuts**: silent, 7 or 10 s, music added in TikTok. Shots start and stop by themselves (4 s each).
+  - **Quick cuts**: silent, 7, 15 or 25 s with 6, 10 or 14 shots (Ralph 2026-12-30), music added in TikTok. Shots start and stop by themselves (4 s each). Videos made at 10 s before then stay 10 s. Freestyle with no sound has the same three lengths.
   - **I have my own script**: pasted, kept word for word, on camera or voiceover.
   - **Freestyle**: filmed any way they like, in the app or picked from the camera roll (up to 20), with their voice or silent; we make the best version of it.
   - **Tell me what to film**: Azariah writes the script and shots, the shots then appear in the app.
@@ -30,7 +30,7 @@ Status (2026-12-26): app, editor and stage notes built and live, $0. Freestyle l
 `site/` page, `functions/` + `lib/core.mjs` API, saved videos in Netlify Blobs (`store.py`), `deploy.sh` publishes (15 of 300 monthly credits, so only when the app changes; log it in `../websites/README.md`). `dev_server.mjs` runs it all locally.
 
 ## Check
-`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `test_newproduct.py` NEWPRODUCT_TEST_OK, `test_delete.py` DELETE_TEST_OK, `test_edit.py` EDIT_TEST_OK, `test_play.py` PLAY_TEST_OK, `autocut.py` CUT_OK on real takes.
+`test_app.py` APP_TEST_OK, `test_shotcam.py` SHOTCAM_TEST_OK, `check_live.py` SHOTCAM_LIVE_OK, `test_store.py` STORE_TEST_OK, `test_alerts.py` ALERTS_TEST_OK, `test_products.py` PRODUCTS_TEST_OK, `test_review.py` REVIEW_TEST_OK, `test_tries.py` TRIES_TEST_OK, `test_scripts.py` SCRIPTS_TEST_OK, `test_newproduct.py` NEWPRODUCT_TEST_OK, `test_delete.py` DELETE_TEST_OK, `test_edit.py` EDIT_TEST_OK, `test_play.py` PLAY_TEST_OK, `test_lengths.py` LENGTHS_TEST_OK, `autocut.py` CUT_OK on real takes.
 
 ## Decisions
 - Page camera (red button) for most shots; Phone camera button for hero close-ups (Ralph 2026-11-11). Measured on his OnePlus: page 1080x1920 28.8 fps 11.6 Mbit/s, phone camera 29.6 fps 17.5 Mbit/s.

@@ -246,7 +246,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
     </div></div>
   <div class="field" id="boxLen"><span class="legend" id="lgLen">How long?</span>
     <div class="opts across" role="group" aria-labelledby="lgLen" id="fLen">
-      <button class="opt" data-v="7" aria-pressed="true"><b>7 seconds</b></button><button class="opt" data-v="10" aria-pressed="false"><b>10 seconds</b></button></div></div>
+      <button class="opt" data-v="7" aria-pressed="true"><b>7 seconds</b></button><button class="opt" data-v="15" aria-pressed="false"><b>15 seconds</b></button><button class="opt" data-v="25" aria-pressed="false"><b>25 seconds</b></button></div></div>
   <div class="field" id="boxSound" hidden><span class="legend">Are you talking in it?</span><div class="opts across" role="group" aria-labelledby="lgLen" id="fSound"><button class="opt" data-v="camera" aria-pressed="true"><b>Yes, keep my voice</b></button><button class="opt" data-v="none" aria-pressed="false"><b>No sound</b></button></div></div>
   <div class="field" id="boxRoll" hidden><span class="legend">Already filmed it? (optional)</span><button class="btn" id="rollBtn" style="width:100%">Choose videos</button><input type="file" id="fRoll" accept="video/*" multiple hidden><small id="rollTxt">Leave this empty to film it here.</small></div>
   <label class="field" id="boxScript" hidden><b>Your script</b><textarea id="fScript" maxlength="6000" placeholder="Paste or type it here"></textarea></label>
@@ -666,8 +666,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outli
       {direction: 'Super close on the best detail. Move the phone slowly.', frame: 'close', hand: false},
       {direction: 'Use it the way you really would.', frame: 'medium', hand: true},
       {direction: 'Slide the phone slowly past the side of it.', frame: 'close', hand: false},
-      {direction: 'Phone up high, looking straight down at it. Turn slowly.', frame: 'medium', hand: false}];
-    const want = (len >= 10 ? 8 : 6) - 3;
+      {direction: 'Phone up high, looking straight down at it. Turn slowly.', frame: 'medium', hand: false},
+      {direction: 'Show the size: hold it next to something you use every day.', frame: 'medium', hand: true},
+      {direction: 'Put the phone down low and look up at it. Move in slowly.', frame: 'close', hand: false},
+      {direction: 'Step back and show it being used, from further away.', frame: 'wide', hand: true},
+      {direction: 'Show everything you get, laid out together.', frame: 'medium', hand: false},
+      {direction: 'Bring it right up to the phone, then pull it back.', frame: 'close', hand: true},
+      {direction: 'Put it where it lives in your home.', frame: 'wide', hand: true}];
+    const want = (len >= 25 ? 14 : len >= 15 ? 10 : 6) - 3;   // about 1.2 to 1.8 seconds a shot, so the longer ones stay quick
     const own = must.slice(0, 12).map((m, i) => ({direction: 'Show this: ' + m, frame: i % 2 ? 'medium' : 'close', hand: null}));
     return [{direction: 'Already moving: the product in your hand, doing its thing.', frame: 'close', hand: true},
       {direction: 'The whole product in the room. Walk slowly toward it.', frame: 'wide', hand: false},
