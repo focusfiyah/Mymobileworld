@@ -24,3 +24,5 @@
   EVIDENCE: all 10 takes read as contact sheets; only S01 take1 has the bag drop
 - [x] G10: approved v2 is CURRENT in Drive, v1 in Older versions, Grace and Ralph told, record done (manual)
   EVIDENCE: Drive size 14959229 equals local; folder lists CURRENT, Originals, Older versions (v1); both Telegram sends ok; store.py SAVED done
+- [x] G11: v3 shows both bristle strokes, keeps the bag-drop opening, 17 s, passes check, on the review page (manual)
+  EVIDENCE: end.jpg shows both strokes of S10; check() no errors at 17.0 s; artifact version 1798750669-5813; Grace answered (ok True)
