@@ -1,0 +1,21 @@
+.app{position:absolute;inset:0;container-type:inline-size;font-family:Inter,system-ui,sans-serif;color:#fff;overflow:hidden}
+.app *{box-sizing:border-box}
+.app .shade{position:absolute;inset:0;background:linear-gradient(#06071488,#06071422 26%,#06071400 40%,#0607142e)}
+.app .top{position:absolute;left:4cqw;right:4cqw;top:7cqw;display:flex;align-items:center;gap:2.2cqw}
+.app .logo{width:21cqw;height:21cqw;border:.4cqw solid #b8893c;border-radius:4.2cqw;background:#000 center/92% no-repeat;flex:none}
+.app .pill{display:flex;align-items:center;height:10cqw;padding:0 3.4cqw;border-radius:9cqw;background:#0c0b14b0;border:.2cqw solid #ffffff2e;font-size:3.1cqw;font-weight:600;white-space:nowrap}
+.app .sp{flex:1}
+.app .st{position:absolute;left:4cqw;top:33cqw;display:flex;gap:4cqw}
+.app .st div{width:15.6cqw;text-align:center;font-size:2.7cqw;text-shadow:0 0 1.4cqw #000,0 0 .5cqw #000}
+.app .st i{display:grid;place-items:center;width:15.6cqw;height:15.6cqw;border-radius:50%;border:.7cqw solid #e2ae55;margin-bottom:1.4cqw;font-style:normal;font-size:5cqw;font-weight:700}
+.app .card{position:absolute;left:4cqw;right:4cqw;background:rgba(12,11,20,.76);border:.25cqw solid #b8893c88;border-radius:4cqw;padding:4cqw}
+.app .hi{font:2.9cqw "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.3cqw;color:#d9d6e2}
+.app .row{display:flex;gap:2cqw;align-items:center}
+.app .q{font-size:4cqw;color:#a9a6b6;flex:1}
+.app .live{border:.25cqw solid #a33;background:#3a0d16;border-radius:9cqw;padding:2.6cqw 4cqw;font-size:3.4cqw;font-weight:600}
+.app .b{flex:1;text-align:center;background:#ffffff14;border:.2cqw solid #ffffff22;border-radius:3cqw;padding:2.8cqw;font-size:3.5cqw;font-weight:600}
+.app .post{background:linear-gradient(#d29a42,#b47c2a);color:#3a2708;border:0}
+.app .av{width:9.4cqw;height:9.4cqw;border-radius:50%;border:.3cqw solid #b8893c;display:grid;place-items:center;font-size:3.2cqw;font-weight:700;color:#f0b150;background:#171420;flex:none}
+.app .nav{position:absolute;left:0;right:0;bottom:0;height:17cqw;background:#0d0906f2;border-top:.25cqw solid #b8893c66;display:flex;justify-content:space-around;align-items:center;font-size:2.8cqw;color:#9b98a5}
+.app .nav svg{display:block;width:5.4cqw;height:5.4cqw;margin:0 auto 1cqw;fill:currentColor}
+.app .nav .on{color:#f0a93c}
