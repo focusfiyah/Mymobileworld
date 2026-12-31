@@ -1,5 +1,5 @@
 # Toddler Girls' Glitter Ankle Boots (Grace, Shot Cam quick cuts)
-Status: V1 is CURRENT in Drive; V2 (2026-12-31, Grace, Telegram msg 1664: show the zip going down) is on the review page, waiting on Ralph's OK. Next on OK: V2 becomes CURRENT, V1 to Older versions, tell Grace. Cost $0.
+Status: DONE 2026-12-31. Ralph approved V2 (zip-down, Grace msg 1664); CURRENT - Glitter Boots quick cuts V2.mp4 in Drive (1s7DmhPjAt2UJgVmxKoNzaoQf3ukkUHED), V1 in Older versions; Shot Cam done. Cost $0.
 V2 recipe: autocut V1 parts, shot 4 = 1.0 s, shot 5 = clip S05 from 0.3 s for 2.0 s (the zip-down).
 - Shot Cam id: toddler-girls-glitter-ankle-bo-6572-quick
 - Review page: https://claude.ai/artifact/H4U1yejHn6tNsBj5spYGpf (artifact 820e197e-ad53-4907-a42b-94bf24c3e5f0)
