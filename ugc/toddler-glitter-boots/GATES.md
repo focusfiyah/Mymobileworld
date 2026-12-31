@@ -12,3 +12,6 @@ OWNS: ugc/toddler-glitter-boots/**
   EVIDENCE: sheet.jpg and 4 fps strip viewed: same pair in every shot, no dead or thumb shot; shot 8 has no size comparison
 - [x] G4: cut playable on a private dark review page; status ready; phone push sent
   EVIDENCE: artifact H4U1yejHn6tNsBj5spYGpf published dark; SAVED ready; Mobile push requested
+
+- [x] G5: V2 shows the zipper going all the way down; 15 s, silent, autocut check clean
+  EVIDENCE: S05 8 fps strip shows the pull travel 0.4-1.75 s; autocut.check returned no problems, 15.0 s; 4 fps strip of V2 viewed

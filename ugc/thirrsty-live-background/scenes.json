@@ -1,0 +1,140 @@
+{
+ "sunny": {
+  "id": "27023323",
+  "ss": 0.1,
+  "len": 5.0,
+  "band": [
+   0.5,
+   0.6
+  ],
+  "label": "Sunny day"
+ },
+ "cloudy": {
+  "id": "34264736",
+  "ss": 0.2,
+  "len": 6.2,
+  "band": [
+   0.18,
+   0.56
+  ],
+  "label": "Cloudy day",
+  "sway": 0.592
+ },
+ "afternoon": {
+  "id": "36240086",
+  "ss": 0.5,
+  "len": 8.0,
+  "band": [
+   0.08,
+   0.5
+  ],
+  "label": "Late afternoon"
+ },
+ "sunset": {
+  "id": "35657180",
+  "ss": 0.5,
+  "len": 8.0,
+  "band": [
+   0.44,
+   0.6
+  ],
+  "label": "Sunset",
+  "sway": 0.652
+ },
+ "moon": {
+  "id": "35985450",
+  "ss": 0.05,
+  "len": 4.3,
+  "band": [
+   0.28,
+   0.6
+  ],
+  "label": "Night, moon out",
+  "moon": {
+   "x": 0.66,
+   "y": 0.098,
+   "d": 120
+  },
+  "crop": [
+   1.13,
+   0.0,
+   0.0
+  ]
+ },
+ "night": {
+  "id": "12231420",
+  "ss": 0.1,
+  "len": 5.2,
+  "band": [
+   0.05,
+   0.42
+  ],
+  "label": "Clear night"
+ },
+ "cloudynight": {
+  "id": "41379216",
+  "ss": 3.0,
+  "len": 8.0,
+  "band": [
+   0.28,
+   0.62
+  ],
+  "label": "Cloudy night"
+ },
+ "rainday": {
+  "id": "36207174",
+  "ss": 2.0,
+  "len": 8.0,
+  "band": null,
+  "label": "Rainy day"
+ },
+ "rainnight": {
+  "id": "35213341",
+  "ss": 1.0,
+  "len": 8.0,
+  "band": null,
+  "label": "Rainy night"
+ },
+ "storm": {
+  "id": "32410878",
+  "ss": 0.0,
+  "len": 8.0,
+  "band": [
+   0.85,
+   1.0
+  ],
+  "label": "Storm"
+ },
+ "snowday": {
+  "id": "34677974",
+  "ss": 0.2,
+  "len": 6.8,
+  "band": [
+   0.1,
+   0.9
+  ],
+  "label": "Snowy day"
+ },
+ "snownight": {
+  "id": "41379216",
+  "ss": 8.0,
+  "len": 8.0,
+  "band": [
+   0.28,
+   0.62
+  ],
+  "label": "Snowy night",
+  "snow": "35573084"
+ },
+ "fog": {
+  "id": "35146151",
+  "ss": 0.1,
+  "len": 5.9,
+  "band": [
+   0.1,
+   0.9
+  ],
+  "label": "Fog",
+  "crf": 20
+ }
+}

@@ -1,0 +1,2 @@
+- S01 (phone on the floor looking up: ceiling, bag, face, no shoe) - dropped 2026-12-31
+- S10 take1 (wide walk, repeats S02/S09) - not used
