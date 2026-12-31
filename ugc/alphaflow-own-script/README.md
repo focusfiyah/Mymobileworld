@@ -1,6 +1,6 @@
 # AlphaFlow Chlorophyll: Grace's own script on camera (Shot Cam)
 
-Status: 2026-12-31: first cut ready, waiting on Ralph. Two versions (with her opening text / no text) on https://claude.ai/artifact/G91cHR8vHfKh1ddHs9x4RR. $0. Next: Ralph's OK on one version, then Drive "Grace Tiktok assets / AlphaFlow Chlorophyll Capsules" as CURRENT, move the clip folder into its Originals, `store.py status ... done --url`.
+Status: 2026-12-31: DONE. Ralph approved the text version ("Use the text version"). CURRENT - AlphaFlow V1 (HD).mp4 https://drive.google.com/file/d/1xtH09ZX51jBA4-tFVBKqIvsOnlW8MSIM/view, in Grace Tiktok assets / AlphaFlow Chlorophyll Capsules (1Rt7Ol6xZErdvOya4niA1ujqlN99R1bQS), clips in its Originals. $0. Review page: https://claude.ai/artifact/G91cHR8vHfKh1ddHs9x4RR
 
 Record: alpha-flow-chlorophyll-complex-4585-own. Originals (11, sizes checked): Shot Cam takes / AlphaFlow Chlorophyll Capsules / 2026-12-31 own script (1M7TXInrVCxbd9sgPOQqMHVjS4qTpJ7sh).
 Rebuild: recut.py TAKES OUT, then the text overlay (classic_caption 64 px, y 400, 0-3.2 s) and a treble lift (+5 dB shelf at 3.2 kHz, loudnorm -14).
