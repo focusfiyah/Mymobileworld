@@ -1,6 +1,6 @@
 # AlphaFlow Chlorophyll: Grace's own script on camera (Shot Cam)
 
-Status: 2026-12-31: Grace (Telegram 1645) asked for no text and a fix to the beginning. V1 fixed (played as filmed, no cover shot, no text) and V2 cut from her second set of clips (own2, 8 clips filed in Shot Cam takes / AlphaFlow Chlorophyll Capsules / 2026-12-31 own script 2, 18rM_Fg7a-gFxxXA6zNRDajH1ubadQbwm). Both WAITING ON RALPH: https://claude.ai/artifact/G91cHR8vHfKh1ddHs9x4RR. The old V1 with text is still CURRENT in Drive until he OKs (then move it to Older versions). $0.
+Status: 2026-12-31: DONE. Ralph tapped "Approve V1 and V2". In Grace Tiktok assets / AlphaFlow Chlorophyll Capsules (1Rt7Ol6xZErdvOya4niA1ujqlN99R1bQS): CURRENT - AlphaFlow V1 (HD).mp4 (1fAWJ-7Mi09axJj0ZiNgu56s-CcOL4fne, 36.5 s) and V2 (1aUqSNqyKKJkYy6sp5_ndOeBivNWQrK92, 35.9 s), no text. Old text version in Older versions; both clip sets in Originals. Grace has the links. $0.
 
 Record: alpha-flow-chlorophyll-complex-4585-own. Originals (11, sizes checked): Shot Cam takes / AlphaFlow Chlorophyll Capsules / 2026-12-31 own script (1M7TXInrVCxbd9sgPOQqMHVjS4qTpJ7sh).
 Rebuild: recut.py TAKES OUT, then the text overlay (classic_caption 64 px, y 400, 0-3.2 s) and a treble lift (+5 dB shelf at 3.2 kHz, loudnorm -14).
