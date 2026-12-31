@@ -16,3 +16,5 @@
   EVIDENCE: artifact 56p4HZfrtdqywyC5YJK2R2; body rgb(17, 17, 17) with browser in light mode
 - [x] G6: record status set ready (manual)
   EVIDENCE: store.py printed SAVED ... ready
+- [x] G7: approved cut in "Grace Tiktok assets" as CURRENT, clips in its Originals, Grace told, record done (manual)
+  EVIDENCE: Drive size 14134882 equals local; 10 clips listed in the moved folder; Telegram ok message 1636; store.py SAVED done, PHONE_ALERT alerted 1
