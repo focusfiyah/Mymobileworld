@@ -18,3 +18,11 @@
   EVIDENCE: store.py printed SAVED ... ready
 - [x] G7: approved cut in "Grace Tiktok assets" as CURRENT, clips in its Originals, Grace told, record done (manual)
   EVIDENCE: Drive size 14134882 equals local; 10 clips listed in the moved folder; Telegram ok message 1636; store.py SAVED done, PHONE_ALERT alerted 1
+- [x] G8: v2 opens on the bag drop from frame 0, passes autocut check, on the review page (manual)
+  EVIDENCE: open.jpg frames show the bag dropping brushes from frame 0; check() returned no errors at 15.0 s; artifact version 1798719725-4b37
+- [x] G9: MAANGE 30pc/22pc not affected; takes checked for the bag drop (manual)
+  EVIDENCE: all 10 takes read as contact sheets; only S01 take1 has the bag drop
+- [x] G10: approved v2 is CURRENT in Drive, v1 in Older versions, Grace and Ralph told, record done (manual)
+  EVIDENCE: Drive size 14959229 equals local; folder lists CURRENT, Originals, Older versions (v1); both Telegram sends ok; store.py SAVED done
+- [x] G11: v3 shows both bristle strokes, keeps the bag-drop opening, 17 s, passes check, on the review page (manual)
+  EVIDENCE: end.jpg shows both strokes of S10; check() no errors at 17.0 s; artifact version 1798750669-5813; Grace answered (ok True)

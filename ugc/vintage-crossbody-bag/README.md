@@ -1,6 +1,6 @@
 # Vintage PU Leather Crossbody Bag (Grace, Shot Cam quick cuts)
 
-Status: done. Ralph approved cut 1 (2026-12-31); in Drive "Grace Tiktok assets" / Vintage PU Leather Crossbody Bag (Grace) (13PvviBqN6izp5hbFuSE-v-SAoOl9-g12) as "CURRENT - Crossbody Bag V1.mp4" (1oIWLuSrOtz4UyHFOC6MpH1q4pDcDoP-G), takes in its Originals; app status done. Next: nothing. Cost: $0.
+Status: done. V1 stays: Ralph approved it, and Grace chose to leave the video as is (msg 1676, 2026-12-31, relayed by the Telegram check) instead of adding a shoulder clip. In Drive "Grace Tiktok assets" / Vintage PU Leather Crossbody Bag (Grace) (13PvviBqN6izp5hbFuSE-v-SAoOl9-g12) as "CURRENT - Crossbody Bag V1.mp4", takes in Originals. Next: nothing. Cost: $0.
 
 - Shot Cam id: vintage-casual-pu-leather-cros-9906-quick
 - Review page: https://claude.ai/artifact/CKxvp1q4xX291b6GSvdoFd
