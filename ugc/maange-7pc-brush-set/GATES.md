@@ -22,3 +22,5 @@
   EVIDENCE: open.jpg frames show the bag dropping brushes from frame 0; check() returned no errors at 15.0 s; artifact version 1798719725-4b37
 - [x] G9: MAANGE 30pc/22pc not affected; takes checked for the bag drop (manual)
   EVIDENCE: all 10 takes read as contact sheets; only S01 take1 has the bag drop
+- [x] G10: approved v2 is CURRENT in Drive, v1 in Older versions, Grace and Ralph told, record done (manual)
+  EVIDENCE: Drive size 14959229 equals local; folder lists CURRENT, Originals, Older versions (v1); both Telegram sends ok; store.py SAVED done

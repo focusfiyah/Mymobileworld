@@ -1,6 +1,6 @@
 # MAANGE 7pc Makeup Brush Set (Grace, Shot Cam quick cut)
 
-Status: v2 on the review page, waiting for Ralph's OK (Grace msg 1661: open on the brushes dropping out of the bag; S01 now from 0.0 s). Drive CURRENT is still v1. On OK: upload v2 as CURRENT, move v1 to "Older versions", status done, tell Grace. $0.
+Status: DONE. Ralph approved v2 2026-12-31 ("Approved"); v2 is CURRENT in Drive, v1 in Older versions, Grace told, app done. $0.
 
 - Drive: https://drive.google.com/drive/folders/1bnmjK25NzqAmiFv06d-a6VnkgvLFMsmt (CURRENT video + Originals)
 - Record: maange-7pcs-makeup-brush-set-f-7846-quick (session_01Y1Pt3rGegecbE5fA3NdRPe)
