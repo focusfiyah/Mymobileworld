@@ -1,0 +1,77 @@
+{
+ "at": "2026-12-28T20:11:37.382061+00:00",
+ "cities": [
+  {
+   "city": "New York",
+   "time": "3:11 PM",
+   "weather": "Light Rain and Fog/Mist",
+   "f": 46,
+   "scene": "rainday",
+   "tod": "afternoon",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "Chicago",
+   "time": "2:11 PM",
+   "weather": "Mostly Clear",
+   "f": 41,
+   "scene": "afternoon",
+   "tod": "afternoon",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "Los Angeles",
+   "time": "12:11 PM",
+   "weather": "Clear",
+   "f": 66,
+   "scene": "sunny",
+   "tod": "day",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "San Francisco",
+   "time": "12:11 PM",
+   "weather": "Light Rain and Fog/Mist",
+   "f": 55,
+   "scene": "rainday",
+   "tod": "day",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "Miami",
+   "time": "3:11 PM",
+   "weather": "Mostly Clear",
+   "f": 66,
+   "scene": "sunny",
+   "tod": "day",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "Philadelphia",
+   "time": "3:11 PM",
+   "weather": "Light Rain and Fog/Mist",
+   "f": 46,
+   "scene": "rainday",
+   "tod": "afternoon",
+   "observed": "2026-12-28T19:35:00+00:00"
+  },
+  {
+   "city": "Denver",
+   "time": "1:11 PM",
+   "weather": "Clear",
+   "f": 41,
+   "scene": "sunny",
+   "tod": "day",
+   "observed": "2026-12-28T18:46:00+00:00"
+  },
+  {
+   "city": "Seattle",
+   "time": "12:11 PM",
+   "weather": "Cloudy",
+   "f": 55,
+   "scene": "cloudy",
+   "tod": "day",
+   "observed": "2026-12-28T18:05:00+00:00"
+  }
+ ]
+}

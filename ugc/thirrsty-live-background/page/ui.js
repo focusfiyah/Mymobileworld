@@ -1,0 +1,9 @@
+const HI={day:"Good afternoon",afternoon:"Good afternoon",sunset:"Good evening",night:"Good evening"};
+const TOD={sunny:"day",cloudy:"day",rainday:"day",snowday:"day",fog:"day",afternoon:"afternoon",sunset:"sunset"};
+const ico={Home:"M12 3 2 12h3v8h5v-6h4v6h5v-8h3z",Discover:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m4 6-2.6 5.4L8 16l2.6-5.4z",Scan:"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm4 4h3v3h-3z",Profile:"M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10m0 2c-5 0-9 2.600-9 6v2h18v-2c0-3.400-4-6-9-6"};
+function appUI(k){return `<div class="shade"></div>
+<div class="top"><div class="logo" style="background-image:url(logo.png)"></div><div class="pill">Tutorial</div><div class="sp"></div><div class="pill">EN</div></div>
+<div class="st"><div><i style="border-style:dashed;border-color:#6fb7c0;color:#f0b150;background:#0c0b1499">+</i>Your Story</div><div><i style="background:linear-gradient(#5a2a6b,#c0503f)">R</i>Rooftop</div><div><i style="background:linear-gradient(#1f3f6b,#2e8a8a)">D</i>DJ night</div><div><i style="background:linear-gradient(#6b4a1f,#c08a3f)">L</i>Lounge</div></div>
+<div class="card" style="top:59cqw"><div class="hi">${HI[TOD[k]||"night"]},</div><div class="row" style="margin:2.4cqw 0 3cqw"><div class="q">What's the vibe tonight?</div><div class="live">Go live</div></div><div class="row"><div class="b">Library</div><div class="b">Camera</div><div class="b post">Post</div></div></div>
+<div class="card" style="top:104cqw"><div class="row"><div class="av">SU</div><div><b style="font-size:3.6cqw">Sample user</b><div style="font-size:2.9cqw;color:#a9a6b6">2h</div></div></div><div style="font-size:3.7cqw;margin:3cqw 0">Who's out this weekend? Send me your spots.</div><div style="font-size:3.1cqw;color:#c9c6d2">12 likes · 4 comments</div></div>
+<div class="nav">${Object.entries(ico).map(([n,d],i)=>`<div class="${i?"":"on"}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</div>`).join("")}</div>`}
