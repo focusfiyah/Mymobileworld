@@ -26,3 +26,5 @@
   EVIDENCE: Drive size 14959229 equals local; folder lists CURRENT, Originals, Older versions (v1); both Telegram sends ok; store.py SAVED done
 - [x] G11: v3 shows both bristle strokes, keeps the bag-drop opening, 17 s, passes check, on the review page (manual)
   EVIDENCE: end.jpg shows both strokes of S10; check() no errors at 17.0 s; artifact version 1798750669-5813; Grace answered (ok True)
+- [x] G12: approved v3 is CURRENT in Drive, v2 in Older versions, Grace and Ralph told, record done (manual)
+  EVIDENCE: Drive size 16886266 equals local; folder lists CURRENT, Originals, Older versions (v1, v2); both Telegram sends ok; store.py SAVED done
