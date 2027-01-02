@@ -5,15 +5,16 @@
   EXPECT: CUT_CLEAN
   CWD: ../..
   EVIDENCE: automatic-evidence=v1; definition-sha256=5f28b11c5ec61acf29d3afaeed8278f9304ebf469433fdce3d2dae22c647955d; exit=0; EXPECT=matched; output-sha256=c7e5a065e51b96df1de9ac3afee51d536af8bd669ad6c874ce8744ad063ceb45; output-bytes=10; shell=/bin/sh; cwd=/home/user/Mymobileworld; path=e8eeb8c9963d/16 entries
-- [x] G2: the app record for this video reads ready
+- [x] G2: the app record for this video reads done
   CHECK: python3 tools/shotcam/store.py get valentines-day-elegant-casual-2484-quick /tmp/vj.json >/dev/null && python3 -c "import json;print('STAGE='+json.load(open('/tmp/vj.json'))['stage'])"
-  EXPECT: STAGE=ready
+  EXPECT: STAGE=done
   CWD: ../..
-  EVIDENCE: automatic-evidence=v1; definition-sha256=80c6d43ee67a9260c117ebc30416d8b44d24854fed69a1d77a1342f45ba976d6; exit=0; EXPECT=matched; output-sha256=ab36c4057595a8739e1b1ba620a740abaacb4311110cc7ddaa72c4d01e7ab2c5; output-bytes=12; shell=/bin/sh; cwd=/home/user/Mymobileworld; path=e8eeb8c9963d/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=721fbbf1dd3166252aa0010c06331760b0e7d2f4ebe6a7665c63c3ba338e936d; exit=0; EXPECT=matched; output-sha256=37e7e77b40ec24c25c1364e360a2c1018d077290686504522ff90d51b6e91a17; output-bytes=11; shell=/bin/sh; cwd=/home/user/Mymobileworld; path=e8eeb8c9963d/16 entries
 - [x] G3: every frame looked at: same person and room, no on-screen text, product in every shot
   EVIDENCE: 15 fps sheet of the final cut (225 frames) looked at: same person, sweater, jeans and hall, no text, jeans in every frame.
 - [x] G4: originals in Drive, 12 files, every size equal to the local file
   EVIDENCE: 12 uploads returned sizes equal to the local files; store.py filed printed FILED 12.
 - [x] G5: review page published, dark, video plays in place
   EVIDENCE: https://claude.ai/artifact/32GURaZ824mYuHNznRSzMW
-- [ ] G6: Ralph OKs this exact cut, then CURRENT file in Drive and app status done
+- [x] G6: Ralph OKs this exact cut, then CURRENT file in Drive and app status done
+  EVIDENCE: Ralph 2027-01-02 "Approved"; Drive file 24027213 bytes = local; store.py status done printed SAVED.
