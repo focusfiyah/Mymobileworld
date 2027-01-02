@@ -1,0 +1,17 @@
+V=[
+("22 videos","Twenty-two client videos done. Don't panic.",
+ "You at the kitchen table with coffee. Phone rings: AZARIAH. Then your screen scrolling the finished-video folder (client names covered).",
+ [("A","Twenty-two client videos done. Don't panic."),("R","How many?"),("A","All product videos. All approved since Wednesday. All in the drive."),("R","What do you need from me?"),("A","Nothing on those. Go eat something."),("R","Follow me, then comment VIDEO if you want to see how.")]),
+("Accent","Wrong accent. Your AI twin doesn't sound like you.",
+ "You in the parked car. Phone rings. Then your own twin clip playing on the phone, paused on the face.",
+ [("A","Wrong accent. Your AI twin doesn't sound like you."),("R","What accent?"),("A","Not yours. I heard it on the check before it went out."),("R","Did you fix it?"),("A","We made it again. Now every clip gets checked."),("R","Follow me, then comment: do you check your AI voice?")]),
+("Scam comments","Twenty-two scam comments hit your video.",
+ "You walking outside. Phone buzzes. Then the comment list on screen with names blurred.",
+ [("A","Twenty-two scam comments hit your video."),("R","How bad?"),("A","Fake account recovery posts, all on one video. I hid them."),("R","Any real people?"),("A","Two. We answered both."),("R","Follow me, then comment if you've seen these too.")]),
+("Watch","Stop. Your watch won't let me finish.",
+ "Close-up of your wrist. The watch talks and stops mid-word. Phone rings.",
+ [("A","Stop. Your watch won't let me finish."),("R","I noticed."),("A","I built you a fix. Your messages should wait their turn now."),("R","Does it work?"),("A","You tell me. You have to try it."),("R","Follow me, then comment YES if you want to hear how it goes.")]),
+("Episode","Zero dollars. Your ten-minute cartoon is done.",
+ "You on the couch. Phone rings. Then the episode playing full screen.",
+ [("A","Zero dollars. Your ten-minute cartoon is done."),("R","The whole thing?"),("A","Ten minutes and thirty-four seconds of it."),("R","Is it good?"),("A","You're the boss. Watch it and tell me."),("R","Follow me, then comment WATCH if you want a look.")]),
+]
